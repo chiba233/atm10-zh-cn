@@ -32,11 +32,10 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from fetch_pack import fetch                                     # noqa: E402
+from fetch_pack import fetch_file                                # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / 'build' / 'jarcache'
-DL = 'https://www.curseforge.com/api/v1/mods/%d/files/%d/download'
 
 
 def die(msg):
@@ -99,7 +98,7 @@ def main(argv):
     source = '缓存命中'
     if data is None:
         source = '已下载'
-        data, final = fetch(DL % (rec['projectID'], rec['fileID']), required=False)
+        data, final = fetch_file(rec['projectID'], rec['fileID'])
         if not data:
             die('取 %s（fileID %d）失败：%s' % (name, rec['fileID'], final))
         got = hashlib.sha256(data).hexdigest()

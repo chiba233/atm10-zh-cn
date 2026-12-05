@@ -194,6 +194,29 @@ def site_file_name(project_id, file_id):
         return None
 
 
+CDN = 'https://mediafilez.forgecdn.net/files/%d/%d/%s'
+
+
+def fetch_file(project_id, file_id):
+    """取 manifest 里的一个文件，返回 (内容, 最终 URL)，取不到时返回 (None, 原因)。
+
+    先走站点的 /download。它返回 404 时，项目可能只是从站点下架了，文件元数据与 CDN 上的字节都还在
+    （例如 NoChatReports，projectID 634062）。这时按元数据里的文件名直接从 CDN 取，路径是
+    files/<fileID 整除 1000>/<余数，不补零>/<文件名>。取到的字节由调用方按 jars.json 的 sha256 核对。
+    限速等其他失败不走 CDN，由调用方重试。
+    """
+    url = 'https://www.curseforge.com/api/v1/mods/%d/files/%d/download' % (project_id, file_id)
+    d, final = fetch(url, required=False)
+    if d or not str(final).startswith('HTTP 404'):
+        return d, final
+    name = site_file_name(project_id, file_id)
+    if not name:
+        return None, '/download %s，站点元数据里也没有文件名' % final
+    d, cdn = fetch(CDN % (file_id // 1000, file_id % 1000, urllib.parse.quote(name)),
+                   required=False)
+    return (d, cdn) if d else (None, '/download %s，CDN 也取不到：%s' % (final, cdn))
+
+
 def main(ver, out, jars=True, record=False):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
@@ -247,7 +270,7 @@ def main(ver, out, jars=True, record=False):
                               'sha256': hashlib.sha256(p.read_bytes()).hexdigest(),
                               'size': p.stat().st_size}
                 return name
-            d, final = fetch(url, required=False)
+            d, final = fetch_file(f['projectID'], f['fileID'])
             if not d or len(d) < 500:
                 errors.append('fileID %d: %s' % (f['fileID'], final))
                 return None
