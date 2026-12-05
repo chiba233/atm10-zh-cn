@@ -22,12 +22,20 @@
    "text.apotheosis.touched_by_malice": {
     "value": "受恶意侵蚀（x%s）",
     "why": "沿用 8.4、8.5：8.4 的 Apotheosis 8.9.0 与 8.3 是同一份 jar，这条英文仍带一个层数参数；公共树那份不带参数，沿用 8.3 的分叉。"
+   },
+   "book.apotheosis.landing": {
+    "value": "欢迎来到神化的世界。$(br2)神化属于 $(#8080FF)Apothic$() 系列模组，这本书把它们全写进来了。$(br2)只有装了对应的模组，相应章节才会出现。",
+    "why": "8.6 的 Apotheosis 8.9.0 里，这一页英文改成讲 Apothic 系列模组：这本书收录整个系列，装了对应的模组才显示相应章节。8.2 及以前讲的是「Modules」，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn，那边是同一份 jar。"
    }
   },
   "lootr": {
    "lootr.commands.summon": {
     "value": "已使用战利品表 %3$s 于 %2$s 处生成出了 Lootr 的%1$s。",
     "why": "沿用 8.4、8.5：8.4 的 lootr 1.11.38.127 与 8.3 是同一份 jar：种类、坐标、战利品表三个参数；公共树那份按两个参数写，沿用 8.3 的分叉。"
+   },
+   "lootr.configuration.notification_delay": {
+    "value": "通知延迟",
+    "why": "8.6 的 Lootr 1.11.38.127 里这条英文是「Notification Delay」。8.2 及以前是「Delay」，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn，那边是同一份 jar。"
    }
   },
   "integratedscripting": {
@@ -62,6 +70,22 @@
    "jei.config.client.ingredientList.overlaysEnabled.description": {
     "value": "显示或隐藏原料与书签叠加层。这项偏好在重启游戏后仍会保留。",
     "why": "沿用 8.4、8.5：8.4 的 JEI 19.70 改了这条说明：叠加层的显示状态现在会跨游戏保存。公共树那份是 8.3 及以前「只对本次游戏生效、不写入配置文件」的说法。"
+   },
+   "key.jei.cheatItemStack": {
+    "value": "作弊获得一组物品",
+    "why": "8.6 的 JEI 19.70.0.469 里这条英文是「Cheat One Stack」。8.1 及以前是「Cheat 1 Stack」，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn，那边 JEI 19.64.0.455 的英文与本版相同。"
+   },
+   "key.jei.cheatOneItem": {
+    "value": "作弊获得一个物品",
+    "why": "8.6 的 JEI 19.70.0.469 里这条英文是「Cheat One Item」。8.1 及以前是「Cheat 1 Item」，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn，那边 JEI 19.64.0.455 的英文与本版相同。"
+   },
+   "key.jei.showRecipe": {
+    "value": "显示悬停原料的配方",
+    "why": "8.6 的 JEI 19.70.0.469 里这条英文是「Show Recipe for Hovered Ingredient」。8.1 及以前是「Show Recipe」，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn，那边 JEI 19.64.0.455 的英文与本版相同。"
+   },
+   "key.jei.showUses": {
+    "value": "显示悬停原料的用途",
+    "why": "8.6 的 JEI 19.70.0.469 里这条英文是「Show Uses for Hovered Ingredient」。8.1 及以前是「Show Uses」，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn，那边 JEI 19.64.0.455 的英文与本版相同。"
    }
   },
   "mahoutsukai": {
@@ -142,6 +166,12 @@
    "item.sophisticatedstorage.advanced_pump_upgrade.tooltip": {
     "value": "在储罐和相邻方块之间泵送流体\n适用于手持流体容器和世界中的流体方块\n允许过滤泵送的流体",
     "why": "8.6 的 精妙存储 1.6.18 改了这条英文：把「储罐升级」改成「储罐」，储罐方块也能用。公共树那份是 8.5 及以前的说法。"
+   }
+  },
+  "integratedcrafting": {
+   "info_book.integratedcrafting.crafting_interface.crafting.text3": {
+    "value": "不过，&l合成接口&r &l不会&r从已绑定的机器中导入合成结果。玩家需要自行确保合成结果最终会回到网络中。合成台是个例外，使用它进行合成时只需要一个 &l合成接口&r。只有当预期输出被&l插入&r存储网络时，&l合成接口&r 才会把合成任务标记为完成。这可以通过两种方式实现：在机器上放置一个启用的 &l集成管道导入器&r，或者让机器自动将产物输出到 &l合成接口&r 中。产物若是走别的路径进了相连的存储——比如别的模组的管道或漏斗直接写进箱子或抽屉——就&l不会&r被识别到，即使终端里已经看得见产物，合成任务也会一直等下去。任何被插入到 &l合成接口&r 中的内容（物品、流体、能量）都会被插入到该已配置频道的存储网络中。",
+    "why": "8.6 的 Integrated Crafting 1.8.1 里，这一段英文把「出现在存储网络中」改成「被插入存储网络」，并加了一句：产物经别的路径进入相连的存储时不会被识别。8.1 及以前是旧英文，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn，那边 Integrated Crafting 1.8.2 的英文与本版相同。"
    }
   }
  }
