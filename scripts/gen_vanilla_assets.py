@@ -3,19 +3,16 @@
 # atm10-zh-cn — All the Mods 10 简体中文汉化补丁「绿油油版」
 # Copyright (C) 2026 星野夢華 (Hoshino Yumeka)
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""产出资源包里必须跟着原版走的那几个文件：字体覆盖 + pack.mcmeta。
+"""产出资源包里必须跟随原版的文件：字体覆盖与 pack.mcmeta。
 
-中文标点（。：。！？「」……）在原版字体里是等宽全角，挤在一起很难看，
-本包用 `include/cjk-punctuations` 换成紧凑的一套。做法是在原版的 provider 列表
-最前面插一条引用，后面的 provider 覆盖前面的，所以必须插在最前。
+中文标点（。：。！？「」……）在原版字体里是等宽全角，挤在一起不好看，本包用 `include/cjk-punctuations`
+换成紧凑的一套：在原版的 provider 列表最前面插一条引用，后面的 provider 覆盖前面的，所以必须插在最前。
 
-问题在于：这么做需要把原版的 provider 列表整份写下来。写死在仓库里的话，
-Mojang 哪天在 `default.json` 里加一个 provider，我们这份就把它整个吞掉，
-而且不会有任何报错。所以这里现取原版客户端 jar 里的那份，插一条再写出去。
+这样做需要写出原版的整份 provider 列表。写死在仓库里的话，Mojang 在 `default.json` 里加一个 provider，
+这份就会把它覆盖掉且不报错。所以从原版客户端 jar 里读取，插入一条后再写出。
 
-`pack.mcmeta` 里的 `pack_format` 同理：它由 Minecraft 版本决定，写死一个数字，
-将来整合包换 MC 版本时资源包会被判成「不兼容」并弹警告。现取客户端 `version.json`
-里的 `pack_version.resource`。
+`pack.mcmeta` 的 `pack_format` 由 Minecraft 版本决定，写死的话，整合包换 MC 版本后资源包会被判为不兼容
+并弹出警告。所以从客户端 `version.json` 的 `pack_version.resource` 读取。
 
 用法:
     python3 scripts/gen_vanilla_assets.py <整合包实例目录> <输出目录>
@@ -27,7 +24,7 @@ from pathlib import Path
 
 import vanilla
 
-# 要往哪几个原版字体前面插我们的标点 provider。这是本包的设计选择，不可推导。
+# 在哪几个原版字体前面插入本包的标点 provider。这是本包的设计选择，无法推导。
 PREPEND = {
     'default.json': {'type': 'reference', 'id': 'minecraft:include/cjk-punctuations'},
     'uniform.json': {'type': 'reference', 'id': 'minecraft:include/cjk-punctuations'},
@@ -47,8 +44,8 @@ def _client_font(inst, name):
         return json.loads(z.read('assets/minecraft/font/' + name).decode('utf-8-sig'))
 
 
-# pack.mcmeta 的模板。`@@MCVER@@` 由 build_dist.sh 按整合包版本填，
-# pack_format 由原版客户端现取，两个版本号，各有各的来源，都不许手写死。
+# pack.mcmeta 的模板。`@@MCVER@@` 由 build_dist.sh 按整合包版本填入，
+# pack_format 从原版客户端读取，两个版本号都不能写死。
 PACK_MCMETA = {
     'pack': {
         'pack_format': None,

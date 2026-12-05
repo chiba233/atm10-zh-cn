@@ -6,10 +6,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """资源树育种公式：扫描器与生成器的反例测试。
 
-每条复刻一种「本该红却可能悄悄放行」的情形。写了闸不等于有闸，
-一道从没被触发过的闸和没有闸是一回事。
-
-全部用合成 jar 与合成目录，不读真整合包也不联网：这套测试要能在 PR 阶段秒跑。
+每条复现一种可能被静默放过的情况，验证检查确实会失败。都用合成的 jar 与目录，不读真实整合包，
+不联网，PR 阶段几秒就能跑完。
 
     python3 scripts/compliance/test_productive_trees_quest_lang.py
 """
@@ -28,8 +26,8 @@ import scan_productive_trees as s                                # noqa: E402
 
 POLL, MUTATION, LOOT, MACHINE = (c * 16 for c in 'ABCD')
 
-# 章节结构：四个任务。POLL / MUTATION 各产一棵树苗。LOOT 也产树苗，但它的英文
-# 副标题是来源说明。MACHINE 压根不产树苗。
+# 章节结构：四个任务。POLL / MUTATION 各产出一棵树苗。LOOT 也产出树苗，但英文副标题是来源说明。
+# MACHINE 不产出树苗。
 CHAPTER = '{\n\tquests: [\n' + '\n'.join(
     '\t\t{\n\t\t\tid: "%s"\n\t\t\ttasks: [{\n\t\t\t\tid: "%s"\n'
     '\t\t\t\titem: { count: 1, id: "%s" }\n\t\t\t\ttype: "item"\n\t\t\t}]\n\t\t}'
@@ -102,7 +100,7 @@ def put_baseline(tmp, version, data):
 
 
 def in_sandbox(tmp, fn):
-    """把生成器的 ROOT 临时指进沙盒，跑完还原。"""
+    """把生成器的 ROOT 临时指向沙盒，运行后还原。"""
     saved = g.ROOT
     g.ROOT = tmp
     try:
@@ -128,9 +126,9 @@ def t_scan_scope(tmp):
     d = scan_one(tmp)
     return (d['subtitles'].get(POLL, {}).get('kind') == 'pollination'
             and d['subtitles'].get(MUTATION, {}).get('kind') == 'mutation'
-            # 来源说明、机器双关都归人写，一条都不许被收走
+            # 来源说明、机器双关都由人写，一条都不许被收进来
             and LOOT not in d['subtitles'] and MACHINE not in d['subtitles']
-            # 标题只在「英文标题 == 官方英文名」时才收，Sawmill 不算
+            # 标题只在英文标题等于官方英文名时才收，Sawmill 不算
             and set(d['titles']) == {POLL, MUTATION}
             and MACHINE not in d['titles'])
 
@@ -238,7 +236,7 @@ def t_versions_agree(tmp):
 @case('某版公式分叉 → 必须红，并点名是哪版哪个键')
 def t_versions_diverge(tmp):
     put_baseline(tmp, '7.0', scan_one(tmp))
-    # 7.9 把那条副标题的 " + " 拆掉：该版不再认它是育种公式，于是分叉
+    # 7.9 把那条副标题的 " + " 去掉：该版不再把它当育种公式，于是分叉
     put_baseline(tmp, '7.9', scan_one(tmp, quest_lang=QUEST_LANG.replace(
         'Parent + Oak/Other', 'Parent and Oak/Other')))
     try:
@@ -258,8 +256,8 @@ def t_refuse_src(tmp):
     rc = in_sandbox(tmp, lambda: g.main(args))
     if rc != 1 or out.exists():
         return False
-    # 换个不在 src/ 下的落点，同样的参数必须成功，否则上面那个 1
-    # 可能是别的原因（比如译名缺失），这道闸就等于没验到。
+    # 换一个不在 src/ 下的输出位置，同样的参数必须成功，否则上面的退出码 1 可能是别的原因
+    # （比如缺译名），这项检查就没有测到。
     ok_out = tmp / 'ok.snbt'
     args[-1] = str(ok_out)
     return in_sandbox(tmp, lambda: g.main(args)) == 0 and ok_out.is_file()
