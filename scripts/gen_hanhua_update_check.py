@@ -3,21 +3,20 @@
 # atm10-zh-cn — All the Mods 10 简体中文汉化补丁「绿油油版」
 # Copyright (C) 2026 星野夢華 (Hoshino Yumeka)
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""给出货树里所有带补丁版本号的文件填上这次发布的版本。
+"""给出货树里所有带补丁版本号的文件填入这次发布的版本。
 
 源码里这些文件是模板，写着 ``@@PATCHVER@@``：
 
-    kubejs/client_scripts/hanhua_update_check.js   游戏内更新提示，比对 GitHub 最新 tag
-    kubejs/client_scripts/hanhua_pack_check.js     资源包生效自检，比对下面那个探针键
+    kubejs/client_scripts/hanhua_update_check.js   游戏内更新提示，与 GitHub 最新 tag 比对
+    kubejs/client_scripts/hanhua_pack_check.js     资源包生效自检，与下面的探针键比对
     resourcepacks/<包名>/assets/atm10zhcn/lang/zh_cn.json
                                                    探针键 atm10zhcn.pack.version
 
-后两者必须由同一次替换填同一个值：自检脚本正是拿自己的版本号去比对资源包里
-读到的探针值，两边不一致就会当成「玩家启用着旧版本的资源包」报给玩家。分成两个
-脚本各填各的，早晚会因为漏调一个而让所有正常用户天天看到误报。
+后两者必须在同一次替换里填入同一个值：自检脚本用自己的版本号比对资源包里的探针值，不一致就提示玩家
+启用的是旧版本的资源包。分两个脚本填写的话，漏调一个，所有正常玩家都会看到误报。
 
-这个逻辑独立于 build_dist.sh，避免 shell 里内嵌难测的 Python，也让漏复制文件、
-占位符数量异常等情况立即失败而不是静默产出一个填了一半的包。
+这段逻辑独立于 build_dist.sh，避免在 shell 里嵌入难以测试的 Python。漏复制文件、占位符数量异常时立即
+失败，不产出填了一半的包。
 
 用法:
     python3 scripts/gen_hanhua_update_check.py <补丁版本号> <出货树>

@@ -3,14 +3,13 @@
 # atm10-zh-cn — All the Mods 10 简体中文汉化补丁「绿油油版」
 # Copyright (C) 2026 星野夢華 (Hoshino Yumeka)
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""打 zip，并保证中文文件名带 UTF-8 标志位。
+"""打 zip，并让中文文件名带 UTF-8 标志位。
 
-macOS / 多数 Linux 自带的 Info-ZIP `zip` 没编进 UNICODE_SUPPORT：文件名按 UTF-8 字节
-写进去，却不置 general purpose bit 11。Windows 自带的「提取全部」看不到这个标志，
-就按系统 ANSI 代码页（简中是 GBK）去解，`双击安装-Windows.bat` 到用户手里变成乱码，
-而那正是他要双击的文件。
+macOS 和多数 Linux 自带的 Info-ZIP `zip` 没有编译 UNICODE_SUPPORT：文件名按 UTF-8 字节写入，却不设
+general purpose bit 11。Windows 自带的「提取全部」看不到这个标志，按系统 ANSI 代码页（简中是 GBK）
+解码，`双击安装-Windows.bat` 就变成乱码，而玩家要双击的正是这个文件。
 
-Python 的 zipfile 遇到非 ASCII 文件名会自动置 bit 11，用它打包即可。
+Python 的 zipfile 遇到非 ASCII 文件名会自动设置 bit 11，用它打包即可。
 
 用法:
     python3 scripts/mkzip.py <输出.zip> <要打包的目录> [zip 内前缀]
