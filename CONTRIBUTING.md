@@ -91,7 +91,7 @@ ATM_PACK_ROOT=<整合包目录> ./scripts/generate_all.sh    # 组装并运行�
 | `assemble.py` | 把 `src/` 组装成出货树（`build/common/`）|
 | `paths.py` | 全仓库统一的目录约定，所有脚本从这里取路径 |
 | `mkzip.py` | 打 zip，并让中文文件名带 UTF-8 标志位 |
-| `build_in_container.sh` | 在按 digest 钉死的容器里构建。只有这里构建出的产物，哈希才能拿来比对 |
+| `build_in_container.sh` | 在按 digest 固定的容器里构建。只有这里构建出的产物，哈希才能拿来比对 |
 | `toolchain.py` | 核对本次构建的工具链，判断产物能不能按字节比对 |
 
 **下载上游素材**
@@ -310,7 +310,7 @@ python3 scripts/test_installer.py                       # 安装器端到端测�
   每个 PR 和 push 都运行（不下载 jar，速度快）。必须 `fetch-depth: 0`：浅克隆下
   「清单不许变短」这条检查取不到基准，会被跳过且不报错。
 - build.yml：完整构建全部版本，下载整合包与 480 个 mod jar。
-  运行在 `src/toolchain.lock.json` 按 digest 钉死的容器里，Pillow 按
+  运行在 `src/toolchain.lock.json` 按 digest 固定的容器里，Pillow 按
   `requirements.lock` 的哈希安装。产物 PNG 的字节由 Pillow 自带的 freetype/zlib 决定，
   工具链不固定，产物哈希就没有意义。
 - installer-test.yml：`installer/` 有改动时，在 macOS / Windows / Linux 三个系统运行端到端测试。
@@ -332,7 +332,7 @@ python3 scripts/test_installer.py                       # 安装器端到端测�
 
 当时的判断是：blockui 1.0.211 完全忽略 XML 里的 `textalign`，界面文字只能左对齐，
 只能改字节码。于是在 `com/ldtteam/blockui/controls/Button` 的构造器里注入 7 字节，
-把默认对齐改成居中，并按 sha256 钉死 blockui 的 jar（版本一变就构建失败）。
+把默认对齐改成居中，并按 sha256 固定 blockui 的 jar（版本一变就构建失败）。
 手算的 121 条 `textoffset` 也一起撤掉了。
 
 这个归因是错的，原因在本包。blockui 的 `Alignment` 不做枚举比较，
