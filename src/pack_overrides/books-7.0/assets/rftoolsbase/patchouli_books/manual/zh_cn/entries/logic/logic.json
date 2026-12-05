@@ -1,0 +1,20 @@
+{
+  "name": "逻辑器",
+  "icon": "rftoolsutility:logic",
+  "category": "rftoolsbase:category_rftoolsutility_logic",
+  "pages": [
+    {
+      "type": "text",
+      "text": "这个方块有三个红石输入和一个输出。通过 GUI，你可以将这三个输入的任意组合映射为单一输出。对于每种输入组合，你都可以将输出设为关闭、开启或保持。在“保持”模式下，输出状态将与切换到该输入状态之前保持一致。"
+    },
+    {
+      "type": "text",
+      "text": "[TODO：此处放逻辑器的 GUI 截图]"
+    },
+    {
+      "type": "crafting",
+      "heading": "数字",
+      "recipe": "rftoolsutility:logic"
+    }
+  ]
+}

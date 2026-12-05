@@ -1,0 +1,12 @@
+{
+  "name": "流体卡",
+  "icon": "rftoolsbuilder:shape_card_liquid",
+  "category": "rftoolsbase:category_rftoolsbuilder_shape_cards",
+  "sortnum": 40,
+  "pages": [
+    {
+      "type": "text",
+      "text": "塑形卡片（放置流体）可让建造机放置液体。"
+    }
+  ]
+}

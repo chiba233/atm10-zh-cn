@@ -1,0 +1,12 @@
+{
+  "name": "连接器",
+  "icon": "xnet:connector_red",
+  "category": "rftoolsbase:category_xnet_simple",
+  "sortnum": 30,
+  "pages": [
+    {
+      "type": "text",
+      "text": "要把线缆真正接到方块或机器上，需要使用连接器。"
+    }
+  ]
+}

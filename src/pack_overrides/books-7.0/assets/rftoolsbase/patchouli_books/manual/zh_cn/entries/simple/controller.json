@@ -1,0 +1,12 @@
+{
+  "name": "控制器",
+  "icon": "xnet:controller",
+  "category": "rftoolsbase:category_xnet_simple",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "text",
+      "text": "控制器是这个模组最重要的方块。在这台机器中可以编辑各个频道，并决定物品、液体或电力如何通过这些频道传输。"
+    }
+  ]
+}

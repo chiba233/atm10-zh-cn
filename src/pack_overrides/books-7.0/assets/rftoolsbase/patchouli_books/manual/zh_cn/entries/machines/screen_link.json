@@ -1,0 +1,11 @@
+{
+  "name": "屏幕链接",
+  "icon": "rftoolsutility:screen_link",
+  "category": "rftoolsbase:category_rftoolsutility_machines",
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(5)右键$()点击$(l:rftoolsutility:machines/screen)屏幕$(/l)可将此物品链接到该屏幕，之后把它放入$(l:tools/tablet)平板电脑$(/l)。这样就能在任何地方查看这块屏幕（前提是屏幕所在的区块已加载）。"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "物质接收器",
+  "icon": "rftoolsutility:matter_receiver",
+  "category": "rftoolsbase:category_rftoolsutility_machines",
+  "pages": [
+    {
+      "type": "text",
+      "text": "物质接收器是玩家可通过$(l:rftoolsutility:machines/matter_transmitter)物质传输器$(/l)传送抵达的位置。请使用$(l:rftoolsutility:machines/dialing_device)坐标记录仪$(/l)将物质传输器拨号至该接收器。$(br2)$(5)注魔$()该机器可降低能耗。"
+    },
+    {
+      "type": "text",
+      "text": "注意，物质接收器拥有足够能量非常重要。否则玩家在传送时可能会遭受不良效果。"
+    }
+  ]
+}

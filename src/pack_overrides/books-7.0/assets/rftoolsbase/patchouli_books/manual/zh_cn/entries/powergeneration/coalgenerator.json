@@ -1,0 +1,12 @@
+{
+  "name": "热力发电机",
+  "icon": "rftoolspower:coalgenerator",
+  "category": "rftoolsbase:category_rftoolspower_powergeneration",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "text",
+      "text": "燃煤发电机可将煤炭和煤炭块转化为电力。"
+    }
+  ]
+}

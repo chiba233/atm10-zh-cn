@@ -1,0 +1,12 @@
+{
+  "name": "采石场卡",
+  "icon": "rftoolsbuilder:shape_card_quarry",
+  "category": "rftoolsbase:category_rftoolsbuilder_shape_cards",
+  "sortnum": 20,
+  "pages": [
+    {
+      "type": "text",
+      "text": "塑形卡片（采掘）为建造机描述一个形状。除了形状，还可以指定要直接销毁的方块。这种塑形卡片有几种变体（清除/不清除、时运、精准采集）。"
+    }
+  ]
+}

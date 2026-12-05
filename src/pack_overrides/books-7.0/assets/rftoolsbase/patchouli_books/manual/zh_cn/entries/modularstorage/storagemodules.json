@@ -1,0 +1,12 @@
+{
+  "name": "存储模块",
+  "icon": "rftoolsstorage:storage_module0",
+  "category": "rftoolsbase:category_rftoolsstorage_modularstorage",
+  "sortnum": 20,
+  "pages": [
+    {
+      "type": "text",
+      "text": "存储模块共有四阶，可以直接装进模块化存储器使用。"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "简介",
+  "icon": "minecraft:experience_bottle",
+  "category": "rftoolsbase:category_rftoolsbuilder_shield",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "text",
+      "text": "护盾投射仪可用于保护区域免受生物侵扰，或将生物限制在某个区域内。它也能造成伤害。"
+    }
+  ]
+}

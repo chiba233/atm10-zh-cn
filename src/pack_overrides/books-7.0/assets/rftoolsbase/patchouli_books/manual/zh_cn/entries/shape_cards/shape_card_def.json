@@ -1,0 +1,12 @@
+{
+  "name": "默认样式卡",
+  "icon": "rftoolsbuilder:shape_card_def",
+  "category": "rftoolsbase:category_rftoolsbuilder_shape_cards",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "text",
+      "text": "塑形卡片用于建造（由建造机使用），或为护盾投射仪描述形状。"
+    }
+  ]
+}

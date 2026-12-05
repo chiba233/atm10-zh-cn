@@ -1,0 +1,14 @@
+{
+  "rftoolsbuilder.entry.shield_advanced": "Advanced",
+  "rftoolsbuilder.page.shield_advanced0": "",
+  "name": "高级",
+  "icon": "minecraft:nether_star",
+  "category": "rftoolsbase:category_rftoolsbuilder_shield",
+  "sortnum": 20,
+  "pages": [
+    {
+      "type": "text",
+      "text": "一些进阶用法 @todo"
+    }
+  ]
+}

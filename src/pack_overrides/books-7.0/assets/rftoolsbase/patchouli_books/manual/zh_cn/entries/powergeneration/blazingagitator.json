@@ -1,0 +1,16 @@
+{
+  "name": "烈焰激活器",
+  "icon": "rftoolspower:blazing_agitator",
+  "category": "rftoolsbase:category_rftoolspower_powergeneration",
+  "sortnum": 23,
+  "pages": [
+    {
+      "type": "text",
+      "text": "烈焰棒必须先经烈焰激活器处理，才能用于$(l:rftoolspower:powergeneration/blazinggenerator)烈焰发电机$(/l)。激活器消耗少量电力，逐渐提升放在输入区的烈焰棒的效能。与其他烈焰棒相邻的烈焰棒，提升的品质更高、速度更快。"
+    },
+    {
+      "type": "text",
+      "text": "值得花些时间提升充能烈焰棒，直到得到顶级品质的烈焰棒，再用它们提升这台激活器产出的其他充能烈焰棒的品质。为此，激活器有9个按钮，可阻止已完全处理的充能烈焰棒进入输出区。"
+    }
+  ]
+}

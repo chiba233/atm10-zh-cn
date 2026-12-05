@@ -1,0 +1,12 @@
+{
+  "name": "目标",
+  "icon": "minecraft:compass",
+  "category": "rftoolsbase:category_rftoolsbuilder_builder",
+  "sortnum": 20,
+  "pages": [
+    {
+      "type": "text",
+      "text": "控制建造机作用区域的方式有多种。…… @todo"
+    }
+  ]
+}
