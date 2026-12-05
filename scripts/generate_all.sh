@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# atm10-zh-cn — All the Mods 10 简体中文汉化补丁「绿油油版」
+# Copyright (C) 2026 星野夢華 (Hoshino Yumeka)
+# SPDX-License-Identifier: GPL-3.0-or-later
 #
 # 从 src/ 组装出货树，再生成全部由脚本产出的汉化资源。
 #
