@@ -583,7 +583,7 @@ if not IS_WIN:                       # install.sh 只跑在 macOS / Linux
             (d / 'resourcepacks').mkdir()
             with zipfile.ZipFile(d / 'resourcepacks' / f'{PACK}.zip', 'w') as z:
                 z.writestr('pack.mcmeta', '{}')
-            fill_payload(d)     # 凑够文件数，否则被「装了 0 个不许报成功」那道闸拦下
+            fill_payload(d)     # 凑够文件数，否则安装器会因为装了 0 个文件而报失败
             for s_ in ('install.sh', 'install.ps1'):
                 t = (ROOT / 'installer' / s_).read_text(encoding='utf-8')
                 t = (t.replace('@@MCVER@@', MCVER).replace('@@PATCHVER@@', PATCHVER)

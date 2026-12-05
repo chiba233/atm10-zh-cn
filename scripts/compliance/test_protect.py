@@ -81,21 +81,21 @@ def t_clean(repo):
     return run(repo, '--check').returncode == 0
 
 
-@case('删掉一个受保护的汉化文件 → 必须红')
+@case('删掉一个受保护的汉化文件 → 必须失败')
 def t_delete(repo):
     (repo / 'src' / 'pack' / 'b.json').unlink()
     r = run(repo, '--check')
     return r.returncode == 1 and 'src/pack/b.json' in r.stdout
 
 
-@case('把文件清空（留个空壳）→ 必须红')
+@case('把文件清空 → 必须失败')
 def t_empty(repo):
     (repo / 'src' / 'pack' / 'b.json').write_text('', encoding='utf-8')
     r = run(repo, '--check')
     return r.returncode == 1 and '是空的' in r.stdout
 
 
-@case('新增汉化没收进清单 → 必须红')
+@case('新增汉化没登记进清单 → 必须失败')
 def t_uncovered(repo):
     (repo / 'src' / 'pack' / 'd.json').write_text('{"k":"新"}\n', encoding='utf-8')
     sh('git', 'add', '-A', cwd=repo)
@@ -103,7 +103,7 @@ def t_uncovered(repo):
     return r.returncode == 1 and 'src/pack/d.json' in r.stdout
 
 
-@case('删文件的同时把它从清单里抹掉（洗白）→ 必须红')
+@case('删文件的同时把它从清单里删掉 → 必须失败')
 def t_launder(repo):
     (repo / 'src' / 'pack' / 'b.json').unlink()
     m = repo / 'src' / 'protected.json'
@@ -115,7 +115,7 @@ def t_launder(repo):
     return r.returncode == 1 and '被改短' in r.stdout
 
 
-@case('放行但不写理由 → 必须红')
+@case('放行但不写理由 → 必须失败')
 def t_released_no_why(repo):
     (repo / 'src' / 'pack' / 'b.json').unlink()
     m = repo / 'src' / 'protected.json'
@@ -155,7 +155,7 @@ def t_nogit_delete(repo):
             and 'Traceback' not in r.stderr)
 
 
-@case('声明了 PROTECT_REQUIRE_GIT 而 git 用不了 → 必须红')
+@case('声明了 PROTECT_REQUIRE_GIT 而 git 用不了 → 必须失败')
 def t_require_git(repo):
     # 容器镜像里没有 git 时，checkout 改用 REST API 下载 tarball，不建 .git，「新增必须登记」和
     # 「清单不许变短」都不会运行。流水线一律传这个变量，让这种情况失败。
@@ -163,7 +163,7 @@ def t_require_git(repo):
     return r.returncode == 1 and '没跑成' in r.stdout and 'Traceback' not in r.stderr
 
 
-@case('base 指向克隆里没有的提交 → 必须红（不许静默跳过）')
+@case('base 指向克隆里没有的提交 → 必须失败，不许跳过')
 def t_base_missing(repo):
     # 上面的 t_launder 传的是 base='HEAD'，在完整仓库里总能解析，不会走到「base 取不到」这条分支。
     # CI 里经常取不到（fetch-depth 不够，或 checkout 默认 depth 1），这时必须失败，否则同时删文件
@@ -179,7 +179,7 @@ def t_base_zero(repo):
     return r.returncode == 0 and '全零' in r.stdout
 
 
-@case('真·浅克隆里拿不到 HEAD~1 → 必须红')
+@case('浅克隆里拿不到 HEAD~1 → 必须失败')
 def t_shallow_clone(repo):
     shallow = repo.parent / 'shallow'
     sh('git', 'clone', '--quiet', '--depth=1', 'file://%s' % repo, str(shallow))

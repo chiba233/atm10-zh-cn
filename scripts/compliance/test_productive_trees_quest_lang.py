@@ -139,7 +139,7 @@ def t_scan_no_chinese(tmp):
     return not any('一' <= c <= '鿿' for c in blob)
 
 
-@case('章节 SNBT 括号没闭合 → 必须红')
+@case('章节 SNBT 括号没闭合 → 必须失败')
 def t_scan_broken_snbt(tmp):
     jar = tmp / 'pt.jar'
     make_jar(jar)
@@ -150,7 +150,7 @@ def t_scan_broken_snbt(tmp):
     return False
 
 
-@case('jar 里一个授粉配方都没有 → 必须红，不许产出空基线')
+@case('jar 里一个授粉配方都没有 → 必须失败，不产出空基线')
 def t_scan_empty_jar(tmp):
     jar = tmp / 'empty.jar'
     with zipfile.ZipFile(jar, 'w') as z:
@@ -175,7 +175,7 @@ def t_render(tmp):
             and not any(k.endswith('.quest_desc') for k in v))
 
 
-@case('树苗中文名不以「树苗」结尾 → 必须红')
+@case('树苗中文名不以「树苗」结尾 → 必须失败')
 def t_bad_suffix(tmp):
     zh = dict(ZH, **{'block.productivetrees.parent_sapling': '亲本'})
     try:
@@ -185,7 +185,7 @@ def t_bad_suffix(tmp):
     return False
 
 
-@case('中文 lang 缺了某个父本 → 必须红，不许留空混过去')
+@case('中文 lang 缺了某个父本 → 必须失败，不许留空')
 def t_missing_zh(tmp):
     zh = {k: v for k, v in ZH.items() if k != 'block.productivetrees.other_sapling'}
     try:
@@ -215,7 +215,7 @@ def t_ownership(tmp):
     return len(issues) == 3 and all('仍由手写文件' in i for i in issues)
 
 
-@case('该版还没扫过基线 → 必须红，并给出扫法')
+@case('该版还没扫描过基线 → 必须失败，并给出扫描命令')
 def t_no_baseline(tmp):
     (tmp / 'versions' / '7.9').mkdir(parents=True)
     try:
@@ -233,7 +233,7 @@ def t_versions_agree(tmp):
     return bool(values)
 
 
-@case('某版公式分叉 → 必须红，并点名是哪版哪个键')
+@case('某版公式分叉 → 必须失败，并指出是哪一版哪个键')
 def t_versions_diverge(tmp):
     put_baseline(tmp, '7.0', scan_one(tmp))
     # 7.9 把那条副标题的 " + " 去掉：该版不再把它当育种公式，于是分叉

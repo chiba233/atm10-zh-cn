@@ -78,7 +78,7 @@ def parse_pool(b):
 
 
 class Klass:
-    """一个 class 文件里我们用得上的那部分。"""
+    """一个 class 文件里本脚本用到的部分。"""
 
     def __init__(self, raw):
         self.raw = raw
@@ -896,15 +896,15 @@ def resolve_member(jar, owner, expr, recv, depth):
 
 
 def atoms(jar, val, depth=0, seen=None):
-    """把 name 表达式里能追到的全部字符串字面量收齐。
+    """收齐 name 表达式里能追到的全部字符串字面量。
 
-    这才是安全门控要的东西。最终名字常常要到运行期才拼得出来
-    （`"artifacts.key.%s.%s".formatted(…)`），但组成它的那几个字面量是死的、
-    在常量池里躺着的，而 VaultPatcher 改的正是常量池。所以只要我们替换的串
-    落进这个集合，就一定动到了某个按键注册名，不管最终名字长什么样。
+    安全检查要的是这个集合。最终名字常常要到运行时才拼出来
+    （`"artifacts.key.%s.%s".formatted(…)`），但组成它的字面量都在常量池里，
+    VaultPatcher 改的正是常量池。所以本包替换的串只要落进这个集合，就一定改到了
+    某个按键注册名，不管最终名字是什么。
 
     与 resolve() 的区别：resolve 要求整条链每一环都算得出来，算不出就整体作废。
-    atoms 只要沿途见到字面量就收，链断了也把已经收到的留下。
+    atoms 沿途见到字面量就收，链断了也保留已经收到的。
     """
     if not isinstance(val, tuple) or not val or depth > MAX_DEPTH:
         return set()

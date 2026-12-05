@@ -187,7 +187,7 @@ def write_jars(ver, mods_dir):
          'jars': recs}, ensure_ascii=False, indent=1, sort_keys=True) + '\n',
         encoding='utf-8')
     print('  jars.json: %d 个 jar 的 sha256%s'
-          % (len(recs), '（含 CurseForge fileID）' if prov else '（**出处未核**）'))
+          % (len(recs), '（含 CurseForge fileID）' if prov else '（出处未核对）'))
     return recs
 
 

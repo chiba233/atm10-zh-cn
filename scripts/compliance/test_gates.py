@@ -1014,7 +1014,7 @@ def _m41(tmp, tree):
     return rc != 0 and '在官方文件里找不到' in out
 
 
-@missing_case('登记过了 → 绿，且产物就是官方原文（不是「旧上游 + 我们的改动」）')
+@missing_case('登记过了 → 通过，且产物是官方原文，不带本包对旧上游的改动')
 def _m42(tmp, tree):
     r = _up_fixture(tmp, '别的行\n', _UP_EDIT, _UP_WHY)
     rc, out = _up_run(r)
@@ -1144,12 +1144,12 @@ def _prune(tmp, upstream_has):
     return r.returncode, ours.is_file()
 
 
-@missing_case('这一版上游自己有那张图 → 把我们画的剔掉，不许覆盖上游')
+@missing_case('这一版上游自己有那张图 → 剔掉本包画的，不覆盖上游')
 def _m54(tmp, tree):
     return _prune(tmp, True) == (0, False)
 
 
-@missing_case('这一版上游没有那张图 → 保留我们画的（老版本全靠它）')
+@missing_case('这一版上游没有那张图 → 保留本包画的，老版本只能靠它')
 def _m55(tmp, tree):
     return _prune(tmp, False) == (0, True)
 

@@ -62,7 +62,7 @@
     return 'mismatch:' + value
   }
 
-  // ---------- 第二层：有没有人压在我们上面 ----------
+  // ---------- 第二层：有没有别的包排在本包上面 ----------
   // 'top' / 'blocked' / 'blocked:<玩家自己装的包名>'。判不准返回 null
   function inspectOrder() {
     let McClass = null
@@ -120,7 +120,7 @@
       say('顺序自检：没在选中列表里认出自己，跳过')
       return null
     }
-    say('顺序自检：我们排在 ' + (ourIndex + 1) + '/' + list.length)
+    say('顺序自检：本包排在 ' + (ourIndex + 1) + '/' + list.length)
 
     // 再看排在本包之后的包里谁也提供 zh_cn。正常安装时这个循环一次都不进。
     for (i = ourIndex + 1; i < list.length; i++) {

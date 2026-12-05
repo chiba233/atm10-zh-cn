@@ -187,7 +187,7 @@ function pbTranslate(s) {
         if (pbOwn(PB_ZH_ALIAS, old) && ns.indexOf(old) >= 0) ns = ns.split(old).join(PB_ZH_ALIAS[old])
     }
     // 形态6: 点名的外来实体 ID（基因样本/蜂蜜零食的「类型」行）。
-    // 整串精确替换，不进任何正则——这些 ID 带命名空间，只可能指那一只。
+    // 整串精确替换，不用正则。这些 ID 带命名空间，只会匹配那一种。
     for (let eid in PB_EXTRA_ID2ZH) {
         if (pbOwn(PB_EXTRA_ID2ZH, eid) && ns.indexOf(eid) >= 0) {
             ns = ns.split(eid).join(PB_EXTRA_ID2ZH[eid])
@@ -295,7 +295,7 @@ PlayerEvents.tick(function (event) {
                 let zh = cageZh(tag)
                 if (zh === null) continue
                 let name = String(tag.getString('name'))
-                // 安全闸: 只改写已知系统生成名, 玩家自定义名(命名牌)绝不碰
+                // 只改写已知的系统生成名，不改玩家自定义名（命名牌）
                 if (!pbOwn(PB_SYS, name)) continue
                 if (zh !== name) {
                     tag.putString('name', zh)
@@ -331,7 +331,7 @@ EntityEvents.spawned(function (event) {
         }
         if (zh === null) return
         let nm = String(ent.getCustomName().getString())
-        // 安全闸: 只改写已知系统生成名, 玩家自定义名(命名牌)绝不碰
+        // 只改写已知的系统生成名，不改玩家自定义名（命名牌）
         if (!pbOwn(PB_SYS, nm)) return
         if (zh !== nm) {
             ent.setCustomName($Component.literal(zh))

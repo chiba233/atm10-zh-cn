@@ -81,7 +81,7 @@ def load_json(z, name):
 
 
 def pack_zh(tree):
-    """我们资源包里每个命名空间的 zh_cn（盖过模组自带）。"""
+    """本包资源包里每个命名空间的 zh_cn（覆盖模组自带的）。"""
     out = {}
     for p in sorted(Path(tree).glob(PACK_ZH % '*')):
         try:
@@ -114,7 +114,7 @@ def collect(mods, tree):
                 if not isinstance(en, dict):
                     continue
                 zh = dict(load_json(z, n.replace('en_us', 'zh_cn')) or {})
-                zh.update(ours.get(ns, {}))       # 我们的包盖在模组自带之上
+                zh.update(ours.get(ns, {}))       # 本包覆盖模组自带的
                 seen_ns.add(ns)
                 for qkey, spec in QUEST_LANG_BINDINGS.items():
                     if ns != spec['namespace']:

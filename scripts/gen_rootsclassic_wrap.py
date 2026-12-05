@@ -104,7 +104,7 @@ def wrap(s):
 
 
 def make_lines(s):
-    """照抄 ResearchPage.makeLines，用来自检我们插的空格确实切出预期的行。"""
+    """照抄 ResearchPage.makeLines，用来核对插入的空格切出的正是预期的行。"""
     words, sb = [], ''
     for ch in s:
         sb += ch
@@ -171,7 +171,7 @@ def main():
             continue
         lines = wrap(v)
         out = ' '.join(lines)
-        got = make_lines(out)                      # 自检①：模组会切成我们算的那些行
+        got = make_lines(out)                      # 自检①：模组切出的行与这里算的一致
         # 行尾的空格被模组算进词里，会留在行末，屏幕上看不见，比对时去掉
         if [x.rstrip(' ') for x in got] != lines:
             raise SystemExit('❌ %s：模组切出来的行与预期不一致\n  预期 %r\n  实际 %r'

@@ -233,7 +233,7 @@ def main(argv):
         sys.exit('❌ blockui 变了（记录的是 %s，实际是 %s），注入点按旧版本量取，'
                  '重新核对后再改这里。' % (JAR_SHA256, got))
     if not JAR_SHA256:
-        print('ℹ️ blockui sha256 = %s（把它填进 JAR_SHA256 钉死）' % got)
+        print('ℹ️ blockui sha256 = %s（填进 JAR_SHA256 固定下来）' % got)
     z = zipfile.ZipFile(jars[0])
     out = COMMON / 'vaultpatcher' / 'patch' / TARGET
     out.parent.mkdir(parents=True, exist_ok=True)

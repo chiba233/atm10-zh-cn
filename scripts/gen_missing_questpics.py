@@ -131,7 +131,7 @@ def prune(uproot, tree):
             t.unlink()
             print('  剔掉 %s：这一版上游自己有（%s）' % (rel, got[rel].name))
         else:
-            print('  %s：这一版上游自己有，我们本来也没画进去' % rel)
+            print('  %s：这一版上游自己有，本包也没有画' % rel)
 
 
 def main():
@@ -143,7 +143,7 @@ def main():
         stale = sorted(v for v in declared_versions()
                        if rel in on_disk(BUILD / 'packsrc' / v))
         if rel in got:
-            print('  ⚠️ %s：ATM10 %s 的上游自己有了（%s），组该版出货树时会剔掉我们这张'
+            print('  ⚠️ %s：ATM10 %s 的上游已有这张图（%s），组装该版出货树时会剔掉本包的'
                   % (rel, INST.name, got[rel].name))
         if stale and len(stale) == len(declared_versions()):
             # 每个在册版本的上游都有这张图了，这一条应该删除，继续画只会覆盖上游。
@@ -159,7 +159,7 @@ def main():
                  and str(got[u].relative_to(SRC)).replace(os.sep, '/') != u)
     for u in odd:
         print('  ⚠️ %s 上游实际叫 %s，只有大小写不同（Linux 上找不到，'
-              '这是上游的老毛病，我们不改）'
+              '这是上游的问题，本包不改）'
               % (u, str(got[u].relative_to(SRC)).replace(os.sep, '/')))
     lost = sorted(u for u in used if u not in got and u not in MISSING)
     if lost:

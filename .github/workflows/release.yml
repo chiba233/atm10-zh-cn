@@ -18,7 +18,7 @@ on:
         required: true
         default: false
       version:
-        description: 补丁版本号，如 r12（与整合包版本无关；产物名里的 atm7.x 才是整合包版本）
+        description: 补丁版本号，如 r12。与整合包版本无关，产物名里的 atm7.x 才是整合包版本
         type: string
         required: false
   push:

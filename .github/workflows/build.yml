@@ -17,7 +17,7 @@ on:
         required: true
         default: 'dev'
       targets:
-        description: '目标整合包版本，7.* = versions/ 下全部；也可写 7.2 或 "7.1 7.2"'
+        description: '目标整合包版本，7.* = versions/ 下全部。也可写 7.2 或 "7.1 7.2"'
         required: false
         default: '7.*'
   push:

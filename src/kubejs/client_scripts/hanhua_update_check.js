@@ -20,7 +20,7 @@
   const RELEASES_URL = 'https://github.com/chiba233/atm10-zh-cn/releases/latest'
   const API_URL = 'https://api.github.com/repos/chiba233/atm10-zh-cn/releases/latest'
   const TIMEOUT_MS = 6000
-  const GIVE_UP_TICKS = 20 * 30          // 30 秒还没回来就收摊，别一直占着连接
+  const GIVE_UP_TICKS = 20 * 30          // 30 秒没有响应就放弃，不一直占着连接
 
   let task = null
   let http = null
