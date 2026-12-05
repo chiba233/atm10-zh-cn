@@ -3,68 +3,60 @@
 # atm10-zh-cn — All the Mods 10 简体中文汉化补丁「绿油油版」
 # Copyright (C) 2026 星野夢華 (Hoshino Yumeka)
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""让 blockui 的按钮文字居中，改字节码，因为 XML 层根本做不到。
+"""让 blockui 的按钮文字居中：改字节码，因为 XML 层做不到。
 
-## 为什么必须动字节码
+## 为什么改字节码
 
-blockui 1.0.211 完全无视 XML 里的 `textalign`。这不是推断，是受控实测：
-单独做一个资源包排在最后一位，只改 `windowbuildtool.xml` 的 switch 按钮，
-同时把 `label` 换成「探针已加载」、加上 `textalign="BOTTOM_RIGHT"`、不加任何偏移量。
-实机结果是按钮显示了「探针已加载」（证明包确实生效）而文字照旧贴在左边
-（证明 textalign 无效）。上游自己写了这个属性的地方同样贴左，两次独立证据。
+blockui 1.0.211 不处理 XML 里的 `textalign`。受控实测：单独做一个资源包排在最后，只改
+`windowbuildtool.xml` 的 switch 按钮，把 `label` 换成「探针已加载」、加上
+`textalign="BOTTOM_RIGHT"`、不加偏移量。实机上按钮显示「探针已加载」（包已生效），文字仍然靠左
+（textalign 无效）。上游自己写了这个属性的地方同样靠左。
 
-根因在字节里：
+字节码里的原因：
 
     AbstractTextElement.DEFAULT_TEXT_ALIGNMENT = Alignment.MIDDLE_LEFT   // 竖直居中、水平靠左
     innerDrawSelf: 只有 textAlignment.isHorizontalCentered() 为真才做
                    x += (textWidth - renderedTextWidth) / 2
 
-中文比英文宽，靠左的后果比英文严重得多：一排按钮的字全挤在左上角，长一点的直接
-压到边框和图标上。而按钮的文字大多是运行时才填的（玩家名、开/关、建筑名、
-田地半径），构建期算不出宽度，`textoffset` 那条路只能覆盖标签固定的那一批。
+中文比英文宽，靠左时一排按钮的字都挤在左上角，长一点的会压到边框和图标上。按钮文字大多在运行时
+填入（玩家名、开/关、建筑名、田地半径），构建期算不出宽度，`textoffset` 只能覆盖标签固定的那部分。
 
-## 实测数据（把 blockui 自己的字段 println 出来看的）
+## 实测数据（把 blockui 自己的字段打印出来）
 
-给 `AbstractTextElement.recalcPreparedTextBox` 注入一段 dump 之后，一次开界面拿到
-3190 条记录，其中按钮 1808 条：
+给 `AbstractTextElement.recalcPreparedTextBox` 注入一段输出后，打开一次界面得到 3190 条记录，
+其中按钮 1808 条：
 
     稻草人方向数字   width=24  textWidth=24  renderedTextWidth=6   → 居中量 (24-6)/2 = 9px
     选择种子按钮     width=86  textWidth=86  renderedTextWidth=33  → 居中量 26px
-    非按钮的文字     MIDDLE_LEFT 1293 条 / TOP_LEFT 43 条          → 原样不动，段落没被误伤
+    非按钮的文字     MIDDLE_LEFT 1293 条 / TOP_LEFT 43 条          → 不变，段落不受影响
 
-也就是说 `textWidth` 和 `renderedTextWidth` 本来就是对的，缺的只是把对齐设成 MIDDLE。
+`textWidth` 和 `renderedTextWidth` 本来就正确，缺的只是把对齐设成 MIDDLE。
 
-## 改哪里：只改 Button，不改 AbstractTextElement
+## 只改 Button，不改 AbstractTextElement
 
-把 `DEFAULT_TEXT_ALIGNMENT` 直接翻成 `MIDDLE` 会连「农夫：xxx」这类段落文字
-一起居中，那是另一种不可用。所以只在 `Button`（所有按钮的基类）的构造器末尾追加
-一句「把自己的对齐设成居中」：
+把 `DEFAULT_TEXT_ALIGNMENT` 改成 `MIDDLE` 会让「农夫：xxx」这类段落文字也居中。所以只在 `Button`
+（所有按钮的基类）的构造器末尾追加一句，把对齐设成居中：
 
     aload_0
     getstatic  com/ldtteam/blockui/Alignment.MIDDLE
     invokevirtual AbstractTextElement.setTextAlignment(Alignment)V
 
-## 为什么这是最安全的注入姿势
+## 注入位置
 
 追加在构造器最后一条 `return` 之前：
 
 - 不新增局部变量，`locals` 不变
-- 需要的操作数栈深度是 2，而原方法 `stack=3`，够用
-- 原方法的两个跳转目标在偏移 22 / 26，都在注入点之前，所以
-  StackMapTable 里的帧偏移一个都不用改（这是不敢碰字节码的人最怕的部分）
-- 常量池只追加不修改，既有索引全部保持不变
+- 需要的操作数栈深度是 2，原方法 `stack=3`，足够
+- 原方法的两个跳转目标在偏移 22 / 26，都在注入点之前，StackMapTable 的帧偏移不用改
+- 常量池只追加，既有索引不变
 
-## 怎么随包发：不需要新 mod
+## 随包发布方式
 
-VaultPatcher 自带 `ClassPatcher.init(Utils.getVpPath()/"patch")`，它会遍历
-`<实例>/vaultpatcher/patch/` 下的 `.class` 直接替换同名类。而 `vaultpatcher/`
-本来就是本包发的目录，所以：放一个改好的 `Button.class` 进去 + 把主配置的
-`class_patch` 打开，就完事了。不用发新 mod、不用写 mixin、不用给 CI 加 JDK。
+VaultPatcher 自带 `ClassPatcher.init(Utils.getVpPath()/"patch")`，会用 `<实例>/vaultpatcher/patch/`
+下的 `.class` 替换同名类。`vaultpatcher/` 本来就是本包发的目录，所以放一个改好的 `Button.class`，
+再打开主配置的 `class_patch` 即可，不用发新 mod、写 mixin 或给 CI 加 JDK。
 
-## 版本对不上就报错，绝不照旧注入
-
-blockui 的 jar 按 sha256 钉死。升级后类结构可能变，届时构建直接失败，
-由人重新核对偏移量，而不是往一个陌生的方法尾巴上盲插三条指令。
+blockui 的 jar 按 sha256 固定。升级后类结构可能变，构建会失败，由人重新核对偏移量。
 
 用法:
     python3 scripts/gen_blockui_patch.py [<mods 目录>]
@@ -83,12 +75,12 @@ from paths import COMMON                                       # noqa: E402
 JAR_SHA256 = '5dfffc80c057b4d36123bd5f5cad9f32f86896a9dd993ea4a3ecad315cabd77e'  # blockui-1.0.211
 TARGET = 'com/ldtteam/blockui/controls/Button.class'
 CTOR_DESC = '(Lcom/ldtteam/blockui/PaneParams;)V'
-# ButtonImage(PaneParams) 调的是 7 参 的 Button 构造器，不是 1 参那个，
-# 只打 1 参会完全没有效果（实测：注入的 println 一次都没打出来）。所以 4 个构造器全打。
+# ButtonImage(PaneParams) 调的是 7 个参数的 Button 构造器，只改 1 个参数的那个不生效
+# （注入的 println 一次都没输出）。所以 4 个构造器都改。
 DROP_ATTRS = {'LocalVariableTable', 'LocalVariableTypeTable', 'LineNumberTable'}
-# 注入会让方法变长，而 LocalVariableTable 里还写着旧长度，JVM 校验直接
-# ClassFormatError: Illegal local variable table length（实测闪退过一次）。
-# 这些都是调试用的可选属性，注入时整个剥掉最省事，StackMapTable 保留。
+# 注入后方法变长，LocalVariableTable 里还是旧长度，JVM 校验会报
+# ClassFormatError: Illegal local variable table length（会闪退）。这些是调试用的可选属性，
+# 注入时整个去掉，StackMapTable 保留。
 ALIGNMENT = 'com/ldtteam/blockui/Alignment'
 OWNER = 'com/ldtteam/blockui/controls/AbstractTextElement'
 
@@ -224,7 +216,7 @@ def patch(data):
                 o += 6 + alen
     out += tail[last:]
     if len(hit) < 4:
-        sys.exit('❌ 只打到 %d 个构造器（应为 4 个）——类结构变了，停下。' % len(hit))
+        sys.exit('❌ 只改到 %d 个构造器（应为 4 个），类结构变了。' % len(hit))
     for ds in hit:
         print('   注入 Button%s' % ds)
     return bytes(head + out)
@@ -238,8 +230,8 @@ def main(argv):
     raw = jars[0].read_bytes()
     got = hashlib.sha256(raw).hexdigest()
     if JAR_SHA256 and got != JAR_SHA256:
-        sys.exit('❌ blockui 变了（记的是 %s，实际 %s）——注入点按旧版本量的，'
-                 '重新核对再改这里。' % (JAR_SHA256, got))
+        sys.exit('❌ blockui 变了（记录的是 %s，实际是 %s），注入点按旧版本量取，'
+                 '重新核对后再改这里。' % (JAR_SHA256, got))
     if not JAR_SHA256:
         print('ℹ️ blockui sha256 = %s（把它填进 JAR_SHA256 钉死）' % got)
     z = zipfile.ZipFile(jars[0])
@@ -247,7 +239,7 @@ def main(argv):
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_bytes(patch(z.read(TARGET)))
     print('✅ 已生成 %s' % out.relative_to(COMMON))
-    print('   按钮文字将统一居中；段落文字不受影响（只改 Button，没动 AbstractTextElement 的默认值）')
+    print('   按钮文字统一居中，段落文字不受影响（只改 Button，没改 AbstractTextElement 的默认值）')
     return 0
 
 
