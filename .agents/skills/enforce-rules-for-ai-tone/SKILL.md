@@ -91,9 +91,9 @@ Text often carries what the development process needed. The reader of the result
 
 ## Exceptions
 
-- Character prompts and character cards use the voice of their character. Keep the voice.
-- Marketing and brand copy uses the product voice. Examples are onboarding pitches, purchase pages, feature names, and taglines.
-- In marketing and brand copy, fix only a false fact. Leave the claims, the tone, and the punctuation to the product owner.
+- A warning that a step can crash the game, break a server, corrupt a save, or lose data keeps its ⚠️ and its bold text. Fix only the words around it.
+- A status icon in program output, such as ✅, ❌, or ⚠️ in a check result or a CI summary, is data, not decoration. Keep it.
+- When a commit fixes a mistake that involves another person, a neutral subject such as `docs: 更新文档` is correct. Rule 4.5 of [`simple-chinese`](../simple-chinese/SKILL.md) takes precedence over the rule against "update" alone.
 - In-game translations follow the original text and the name sources in `AGENTS.md`. Do not apply this skill to them.
 - `CHANGELOG.md` follows [`write-changelog`](../write-changelog/SKILL.md), including the bold text that it prescribes.
 - Keep a contrast when readers really hold the wrong belief, for example a shortcut that does not accept Shift alone.
