@@ -5,8 +5,8 @@
 #
 # 下载任务书横幅生成脚本用的点阵中文字体。
 #
-# 字体不入 git（十来 MB，生成好的 PNG 已经在仓库里，玩家和 CI 都不需要它），只有重跑
-# scripts/gen_quest_banners.py 时才需要运行这个脚本。版本号固定，保证每次生成的图都一样。
+# 字体不入 git（十来 MB）。构建前要先运行这个脚本，generate_all.sh 缺字体会直接退出。
+# build.yml 与 release.yml 也会运行它。版本号固定，保证每次生成的图都一样。
 #
 # 字体：缝合像素字体 Fusion Pixel Font（OFL-1.1，TakWolf），由方舟像素字体 + Cubic 11 + Galmuri
 # 拼合补全覆盖，OFL 一并下载。方舟本体 zh_cn 12px 缺「旋热然聚嗡蟒骏」这类常用字，缺字会渲染成

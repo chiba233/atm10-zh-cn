@@ -2,8 +2,7 @@
 
 `scripts/gen_quest_banners.py` 会优先读这个目录里的字体。找不到才退回系统自带的那几款。
 
-字体二进制不入 git（十几 MB，而生成好的 PNG 已经在仓库里，玩家装包和 CI 都用不到）。
-要重跑生成脚本，先执行：
+字体二进制不入 git（十几 MB）。生成横幅前先下载字体，CI 构建时也会运行这个脚本：
 
 ```bash
 ./scripts/fetch_fonts.sh
