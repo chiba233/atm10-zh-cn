@@ -22,6 +22,7 @@ ATM10 发了新版，要让汉化包支持它。整个适配放在一个分支�
 | lang 键各版英文不同（参数、说法变了） | 那几版的 `pack_overrides.json` 的 `lang` |
 | lang 键只有新版才有 | 公共层即可：旧版没有这个键，不会显示 |
 | 散文页各版英文不同 | 公共树保留旧中文，新中文写进 `src/pack_overrides/books-<首个新版>/`，在 `_prose.json` 用 `variants` 把新英文的 sha1 指到这一层，再在每个用到新英文的版本的 `pack_overrides.json` 登记 |
+| 写死正文的书（`src/books/literal/`）各版原件不同 | 公共树按最新版的 jar 生成。旧版原件与它不同的，在那几版 `pack_overrides.json` 的 `literal` 登记 jar 文件名与原件 sha1，构建时取该版的 jar 重套同一份映射。`literal` 只能替换公共树里的文件，旧版 jar 里没有这个文件时，公共树照发 |
 
 判断「各版英文是否相同」用各版记录的 jar 与官方文件逐字节比，不看版本号。
 
@@ -71,6 +72,7 @@ python3 scripts/fetch_pack.py <版本> build/packsrc/<版本> --no-jars
 逐项对照上一版的 `versions/<上一版>/`，判断哪些在新版仍然适用：
 
 - `pack_overrides.json`：每一层都按新版 jar 判断是否仍适用，写明 `why`（哪个 jar、与哪一版逐字节相同）。
+- `pack_overrides.json` 的 `literal`：新版成为生成基准后，写死正文的书改按新版的 jar 生成。把 `src/books/literal/` 登记的每个文件在新版与各旧版的 jar 里逐字节比，原件与新版不同的旧版都要登记。已有的登记套出来与新的公共树相同时，CI 报「白写」，说明新版与这一版的原件又一致了，撤掉这条。
 - `quest_overrides.snbt`：上一版有、新版仍需要的覆盖照抄。例如转位器任务的失效副标题，8.1、8.2、8.3 各要一份。漏掉的话，旧问题会在新版里回来。整合包自带中文在新版里自己修好了的，就不再带。
 - `unpatchable.json` 与 `upstream/`：把 `src/upstream/` 的全部映射套到新版官方文件上（`gen_upstream_patches.apply_one`），先不带登记试一次，再带上上一版的登记与专属映射试一次。不带时套不上、带上后全部命中的，就照抄到新版。`why` 里的数字（如 image 块数）按新版文件重数。这两样 CI 不会提前提醒，漏了要到 build 阶段才报错。
 - `unobtainable.json`：只在新版 `jars.json` 的 `unobtainable` 不为空时才需要。
