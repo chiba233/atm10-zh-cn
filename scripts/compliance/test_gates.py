@@ -1121,6 +1121,53 @@ def _m53(tmp, tree):
     return _unob(tmp, '9.9', None) == [7948263, 8005487]
 
 
+# /download 返回 404 时按元数据里的文件名改从 CDN 取。只有 404 才改道，元数据里没有文件名时
+# 取不到，交给上面的登记检查判定。
+
+def _cdn(download_err, meta_name, cdn_ok=True):
+    """把 fetch_pack 的网络请求换成假的，跑 fetch_file，返回 (内容, 原因, 请求过的 URL)。"""
+    sys.path.insert(0, str(ROOT / 'scripts'))
+    import fetch_pack
+    seen = []
+
+    def fake_fetch(url, timeout=180, required=True):
+        seen.append(url)
+        if '/download' in url:
+            return None, download_err
+        return (b'jar', url) if cdn_ok else (None, 'HTTP 404 Not Found')
+    old = fetch_pack.fetch, fetch_pack.site_file_name
+    fetch_pack.fetch, fetch_pack.site_file_name = fake_fetch, lambda p, f: meta_name
+    try:
+        d, why = fetch_pack.fetch_file(634062, 9402002)
+    finally:
+        fetch_pack.fetch, fetch_pack.site_file_name = old
+    return d, why, seen
+
+
+@missing_case('/download 404、元数据有文件名 → 改从 CDN 取，路径的余数不补零')
+def _m53a(tmp, tree):
+    d, why, seen = _cdn('HTTP 404 Not Found', 'a b.jar')
+    return d == b'jar' and seen[-1] == 'https://mediafilez.forgecdn.net/files/9402/2/a%20b.jar'
+
+
+@missing_case('/download 404、元数据里没有文件名 → 取不到，不猜 CDN 路径')
+def _m53b(tmp, tree):
+    d, why, seen = _cdn('HTTP 404 Not Found', None)
+    return d is None and '没有文件名' in why and len(seen) == 1
+
+
+@missing_case('/download 404、CDN 也取不到 → 取不到，原因里两处都写明')
+def _m53c(tmp, tree):
+    d, why, seen = _cdn('HTTP 404 Not Found', 'a.jar', cdn_ok=False)
+    return d is None and '/download HTTP 404' in why and 'CDN 也取不到' in why
+
+
+@missing_case('/download 被限速（429）→ 不改道 CDN，原样交给外层重试')
+def _m53d(tmp, tree):
+    d, why, seen = _cdn('HTTP 429 Too Many Requests', 'a.jar')
+    return d is None and why == 'HTTP 429 Too Many Requests' and len(seen) == 1
+
+
 def _prune(tmp, upstream_has):
     """造一版出货树与官方文件，运行 gen_missing_questpics.py --prune。
 
