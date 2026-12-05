@@ -299,7 +299,7 @@
   "gui.neovitae.athanor.group.output": "输出槽",
   "gui.neovitae.athanor.group.output_bucket": "流体输出槽",
   "gui.neovitae.athanor.group.tool": "工具槽",
-  "tooltip.neovitae.bound_treasures.too_far": "这个容器只能在附近打开",
+  "tooltip.neovitae.bound_treasures.too_far": "只能在附近打开这个容器",
   "book.neovitae.guide.spiritus.sanguine_crafter.packing.title": "打包与拆包",
   "book.neovitae.guide.spiritus.sanguine_crafter.packing.text": "打包与拆包都不用模板。打包把 4 个或 9 个相同物品合成一件；拆包把一件打包物品还原开。两种模式都要求双向配方都在，而且能还原出原来的物品和数量，只有单向配方的会被跳过。混在一起的材料分开处理，费用与速度按正常合成算。",
   "book.neovitae.guide.rituals.deus_rituals.deus_enchanted_vitae.text": "让物品带上它本来就支持、但彼此冲突的附魔。放一件物品和若干附魔书：书上的等级更高就照抄；否则每个选中的附魔升一级。仪式做完一次就停。",

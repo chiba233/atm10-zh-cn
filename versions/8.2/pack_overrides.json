@@ -16,12 +16,16 @@
    "text.apotheosis.touched_by_malice": {
     "value": "受恶意侵蚀（x%s）",
     "why": "8.1 的 Apotheosis 8.7.0 里这条英文是「Touched by Malice」，没有参数；8.2 的 8.8.0 改成了「Touched by Malice (x%s)」，多出一个层数。公共树那份不带参数，在 8.2 上不会报错，但层数会被默默吞掉——玩家看不出这条词缀叠了几层。x 的写法跟本文件里已有的「%sx%s范围」一致。"
+   },
+   "item.apotheosis.sigil_of_malice.desc": {
+    "value": "过度充能一个词缀并重置另一个",
+    "why": "8.2 的 Apotheosis 8.8.0 里这条英文是「Overcharges one Affix and resets another」。8.1 及以前是「Applies Touch of Malice to an Affix Item」，公共树那份按旧英文译。译文取 Apotheosis 8.9.0 自带的中文，atm10sky-zh-cn 也是这样写的。"
    }
   },
   "lootr": {
    "lootr.commands.summon": {
-    "value": "已使用战利品表 %3$s 于 %2$s 处生成出了 Lootr 的%1$s。",
-    "why": "8.1 的 lootr 1.11.38.124 里这条英文是「Summoned a Lootr Cart at %s using the loot table %s.」，种类写死在句子里，两个参数依次是坐标、战利品表；8.2 的 1.11.38.126 改成了「Summoned a Lootr %s at %s using the loot table %s.」，种类变成第一个参数，坐标与战利品表各往后挪一位。公共树那份按两个参数写，在 8.2 上会把种类填进坐标的位置。句式照抄同一文件里参数形状一样、两版都没变的 lootr.commands.create。"
+    "value": "已使用战利品表 %3$s 于 %2$s 处生成出了 Lootr %1$s。",
+    "why": "8.1 的 lootr 1.11.38.124 里这条英文是「Summoned a Lootr Cart at %s using the loot table %s.」，种类写死在句子里，两个参数依次是坐标、战利品表；8.2 的 1.11.38.126 改成了「Summoned a Lootr %s at %s using the loot table %s.」，种类变成第一个参数，坐标与战利品表各往后挪一位。公共树那份按两个参数写，在 8.2 上会把种类填进坐标的位置。译文照抄 atm10sky-zh-cn。"
    }
   },
   "jei": {
@@ -40,12 +44,34 @@
    "key.jei.showUses": {
     "value": "显示悬停原料的用途",
     "why": "8.2 的 JEI 19.57.0.446 里这条英文是「Show Uses for Hovered Ingredient」。8.1 及以前是「Show Uses」，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn，那边 JEI 19.64.0.455 的英文与本版相同。"
+   },
+   "key.jei.cheatItemStack2": {
+    "value": "作弊获得一组物品（备用）",
+    "why": "8.2 的 jei-1.21.1-neoforge-19.57.0.446.jar 里这条英文「Cheat One Stack (Alternate)」与 atm10sky-zh-cn 2.5.0 相同。7.0–8.1 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "key.jei.cheatOneItem2": {
+    "value": "作弊获得一个物品（备用）",
+    "why": "8.2 的 jei-1.21.1-neoforge-19.57.0.446.jar 里这条英文「Cheat One Item (Alternate)」与 atm10sky-zh-cn 2.5.0 相同。7.0–8.1 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "key.jei.showRecipe2": {
+    "value": "显示悬停原料的配方（备用）",
+    "why": "8.2 的 jei-1.21.1-neoforge-19.57.0.446.jar 里这条英文「Show Recipe for Hovered Ingredient (Alternate)」与 atm10sky-zh-cn 2.5.0 相同。7.0–8.1 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "key.jei.showUses2": {
+    "value": "显示悬停原料的用途（备用）",
+    "why": "8.2 的 jei-1.21.1-neoforge-19.57.0.446.jar 里这条英文「Show Uses for Hovered Ingredient (Alternate)」与 atm10sky-zh-cn 2.5.0 相同。7.0–8.1 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
    }
   },
   "integratedcrafting": {
    "info_book.integratedcrafting.crafting_interface.crafting.text3": {
     "value": "不过，&l合成接口&r &l不会&r从已绑定的机器中导入合成结果。玩家需要自行确保合成结果最终会回到网络中。合成台是个例外，使用它进行合成时只需要一个 &l合成接口&r。只有当预期输出被&l插入&r存储网络时，&l合成接口&r 才会把合成任务标记为完成。这可以通过两种方式实现：在机器上放置一个启用的 &l集成管道导入器&r，或者让机器自动将产物输出到 &l合成接口&r 中。产物若是走别的路径进了相连的存储——比如别的模组的管道或漏斗直接写进箱子或抽屉——就&l不会&r被识别到，即使终端里已经看得见产物，合成任务也会一直等下去。任何被插入到 &l合成接口&r 中的内容（物品、流体、能量）都会被插入到该已配置频道的存储网络中。",
     "why": "8.2 的 Integrated Crafting 1.7.2 里，这一段英文把「出现在存储网络中」改成「被插入存储网络」，并加了一句：产物经别的路径进入相连的存储时不会被识别。8.1 及以前是旧英文，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn，那边 Integrated Crafting 1.8.2 的英文与本版相同。"
+   }
+  },
+  "modern_industrialization": {
+   "modern_industrialization.configuration.hatchPlacementOverlay.tooltip": {
+    "value": "手持舱口时，显示多方块结构中可以放置舱口的位置。",
+    "why": "8.2 的 Modern-Industrialization-2.5.8.jar 里这条英文与 atm10sky-zh-cn 2.5.0 相同。7.0–8.1 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
    }
   }
  },

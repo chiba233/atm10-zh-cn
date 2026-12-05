@@ -1083,7 +1083,7 @@
   "item.railcraft.netherite_tunnel_bore_head": "下界合金掘进机钻头",
   "railcraft.configuration.boilersExplode": "锅炉会爆炸",
   "railcraft.configuration.lockingTrackTrainDelay": "锁定铁轨列车延迟",
-  "tips.railcraft.track_kit.already_applied": "已经装过铁轨套件",
+  "tips.railcraft.track_kit.already_applied": "轨道套件已应用",
   "block.railcraft.abandoned_delayed_locking_track": "废弃延时封锁轨道",
   "block.railcraft.abandoned_messenger_track": "废弃信息轨道",
   "block.railcraft.commercial_steam_engine": "商用蒸汽机",
