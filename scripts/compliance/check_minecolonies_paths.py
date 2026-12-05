@@ -3,45 +3,37 @@
 # atm10-zh-cn — All the Mods 10 简体中文汉化补丁「绿油油版」
 # Copyright (C) 2026 星野夢華 (Hoshino Yumeka)
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""把真实存在的蓝图类别路径放进替换表里跑一遍，改动一个字就红。
+"""把真实存在的蓝图类别路径放进替换表里跑一遍，改动一个字就失败。
 
-## 为什么需要它
-
-2026-07-29，issue #3：玩家用建筑棒预览「豪华」类里的建筑，游戏 NPE 闪退。
-根因是我们自己：
+issue #3：用建筑棒预览「豪华」类里的建筑时 NPE 闪退，原因在本包：
 
     WindowExtendedBuildTool$4.updateElement       楼层行
         row.findPaneOfTypeByID("id", Text.class)
-           .setText(Component.literal(depth + ":" + i));      ← 数据塞进 Text 控件
+           .setText(Component.literal(depth + ":" + i));      ← 数据存进 Text 控件
     WindowExtendedBuildTool.onButtonClicked
         currentBlueprintCat = button.getParent()
             .findPaneOfTypeByID("id", Text.class)
-            .getText().getString().replace(":$back", "");     ← 又读回来
+            .getText().getString().replace(":$back", "");     ← 再读回来
         handleBlueprintCategory(currentBlueprintCat, false);
-            cache.get(split[0]).get(split[1])                 ← 拿去查 Map
+            cache.get(split[0]).get(split[1])                 ← 用来查 Map
 
-`depth` 是 `craftsmanship/luxury` 这样的类别路径。VaultPatcher 的 dynamic 模块
-钩的是 `LiteralContents.<init>`，按栈里出现过的类名过滤，`updateLevels` 就在
-栈上，所以内部类里造的这个 literal 照样被替换。我们那 167 条 `/luxury → /豪华`
-子串替换于是把 458 条真实路径改坏了 277 条，`cache.get` 落空返回 null，
-下一个 `.get` 直接 NPE。
+`depth` 是 `craftsmanship/luxury` 这样的类别路径。VaultPatcher 的 dynamic 模块注入的是
+`LiteralContents.<init>`，按栈里出现过的类名过滤，`updateLevels` 在栈上，所以内部类里构造的这个
+literal 也会被替换。167 条 `/luxury → /豪华` 子串替换改坏了 458 条真实路径里的 277 条，
+`cache.get` 返回 null，下一个 `.get` 抛 NPE。
 
-和 blockui 的对齐标志串是同一个病：一个字符串既当界面文字又当数据。
-`vp-no-path-prefix-keys` 拦的是「以 / 开头的键」这个形状。这个脚本拦的是后果，
-不管键长什么样，只要它能改动任何一条真实路径，就红。
+这与 blockui 的对齐标志串是同一类问题：一个字符串既是界面文字又是数据。`vp-no-path-prefix-keys`
+拦「以 / 开头的键」这种形状，这个脚本拦后果：不管键是什么样，只要能改动任何一条真实路径就失败。
 
-## 怎么判定
-
-从 mod jar 里把 `blueprints/<所属>/<包>/<类别…>/<文件>.blueprint` 全抽出来，
-还原出建筑棒会构造的那些字符串：
+判定方法：从 mod jar 里取出全部 `blueprints/<所属>/<包>/<类别…>/<文件>.blueprint`，还原建筑棒会构造的字符串：
 
     类别路径                    craftsmanship/luxury
     路径:蓝图名                 craftsmanship/luxury:chefshut
     路径:蓝图名:序号            craftsmanship/luxury:chefshut:0
     路径:蓝图名:$back           craftsmanship/luxury:chefshut:$back
 
-然后按 VaultPatcher 的语义套一遍 minecolonies_styles 的替换表
-（`@` 开头 = 子串替换，其余 = 全串匹配）。期望结果是一个字都不变。
+再按 VaultPatcher 的语义套用 minecolonies_styles 的替换表（`@` 开头是子串替换，其余是全串匹配），
+结果必须一个字都不变。
 
 用法:
     python3 scripts/compliance/check_minecolonies_paths.py <mods 目录>
@@ -54,7 +46,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 MODULE = ROOT / 'src' / 'vaultpatcher' / 'modules' / 'minecolonies_styles.json'
 
-# 这些 jar 里装着结构包。少一个不算错（整合包可能换附属），但一个都找不到就是错。
+# 这些 jar 里有结构包。少一个不算错（整合包可能换附属），一个都找不到才是错。
 PACK_JAR_HINTS = ('minecolonies', 'stylecolonies', 'byzantine')
 
 
@@ -121,9 +113,8 @@ def main():
         return 1
     depths, cases = collect_paths(mods)
     if not depths:
-        # 0 命中就静默通过的闸等于没有闸，2026-07-28 的对抗审计一次抓到三个。
-        print('❌ 在 %s 里一条蓝图路径都没找到。要么 jar 没备齐，要么结构包换了布局；'
-              '这时候「通过」是假的。' % mods)
+        # 命中 0 个就失败，否则检查会静默失效。
+        print('❌ 在 %s 里一条蓝图路径都没找到：jar 没下载全，或结构包换了布局。' % mods)
         return 1
     bad = []
     for cls, subs, exact in load_pairs():
@@ -132,8 +123,8 @@ def main():
             if t != s:
                 bad.append((cls.rsplit('.', 1)[-1], s, t))
     if bad:
-        print('❌ 替换表改动了 %d 条**真实存在**的蓝图路径。这些串会被拿去查 Map，'
-              '改一个字符就查不到，轻则楼层列表空白，重则 NPE 闪退：' % len(bad))
+        print('❌ 替换表改动了 %d 条真实存在的蓝图路径。这些串会用来查 Map，'
+              '改一个字符就查不到，楼层列表会空白，甚至 NPE 闪退：' % len(bad))
         for cls, s, t in bad[:25]:
             print('   [%s] %s\n            → %s' % (cls, s, t))
         if len(bad) > 25:
