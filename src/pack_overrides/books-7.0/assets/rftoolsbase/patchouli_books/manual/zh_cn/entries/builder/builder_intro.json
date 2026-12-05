@@ -1,0 +1,12 @@
+{
+  "name": "简介",
+  "icon": "minecraft:experience_bottle",
+  "category": "rftoolsbase:category_rftoolsbuilder_builder",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "text",
+      "text": "建筑机是一个多功能方块，可以采掘、建造、抽取流体、收集经验和物品等。使用塑形卡片之一来控制它要执行的操作。"
+    }
+  ]
+}

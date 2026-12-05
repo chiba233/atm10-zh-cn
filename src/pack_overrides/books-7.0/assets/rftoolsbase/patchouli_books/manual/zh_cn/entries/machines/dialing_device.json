@@ -1,0 +1,15 @@
+{
+  "name": "坐标记录仪",
+  "icon": "rftoolsutility:dialing_device",
+  "category": "rftoolsbase:category_rftoolsutility_machines",
+  "pages": [
+    {
+      "type": "text",
+      "text": "使用传送控制器，可以把$(l:rftoolsutility:machines/matter_transmitter)物质传输器$(/l)连到$(l:rftoolsutility:machines/matter_receiver)物质接收器$(/l)。物质传输器必须在附近，物质接收器则可以离得很远（甚至在另一个维度）。$(br2)$(5)注魔$()这台机器可降低能耗。"
+    },
+    {
+      "type": "text",
+      "text": "要进行拨号，你首先必须选择一个物质传输器。如果附近只有一个，它会被自动选中。之后你必须选择一个物质接收器（在底部列表中），然后选择“拨号”或“单次拨号”。使用“单次拨号”时，一旦有人传送，连接就会中断。"
+    }
+  ]
+}

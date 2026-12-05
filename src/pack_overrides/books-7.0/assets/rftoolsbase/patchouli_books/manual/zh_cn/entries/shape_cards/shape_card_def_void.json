@@ -1,0 +1,12 @@
+{
+  "name": "虚空卡",
+  "icon": "rftoolsbuilder:shape_card_void",
+  "category": "rftoolsbase:category_rftoolsbuilder_shape_cards",
+  "sortnum": 30,
+  "pages": [
+    {
+      "type": "text",
+      "text": "使用塑形卡片（清空），可以让建造机清空区域。"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "无线路由器",
+  "icon": "xnet:wireless_router",
+  "category": "rftoolsbase:category_xnet_wireless",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "text",
+      "text": "无线连接网络。@todo"
+    }
+  ]
+}

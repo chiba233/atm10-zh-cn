@@ -1,0 +1,11 @@
+{
+  "name": "储罐",
+  "icon": "rftoolsutility:tank",
+  "category": "rftoolsbase:category_rftoolsutility_machines",
+  "pages": [
+    {
+      "type": "text",
+      "text": "一种用于盛装流体的容器，（默认）最多可容纳 32 桶。你可以在过滤槽中放入装有指定流体的桶，以限制可存储的流体种类。"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "泵卡",
+  "icon": "rftoolsbuilder:shape_card_pump",
+  "category": "rftoolsbase:category_rftoolsbuilder_shape_cards",
+  "sortnum": 50,
+  "pages": [
+    {
+      "type": "text",
+      "text": "塑形卡片（泵）可让建造机像采掘一样抽取流体。"
+    }
+  ]
+}

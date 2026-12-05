@@ -1,0 +1,16 @@
+{
+  "name": "烈焰注能器",
+  "icon": "rftoolspower:blazing_infuser",
+  "category": "rftoolsbase:category_rftoolspower_powergeneration",
+  "sortnum": 26,
+  "pages": [
+    {
+      "type": "text",
+      "text": "$(l:rftoolspower:powergeneration/blazingagitator)烈焰激活器$(/l)产出的充能烈焰棒，还能用一整叠特定的催化剂物品注能，进一步提升。注能后的充能烈焰棒不能再放回烈焰激活器，用来帮助提升其他烈焰棒。"
+    },
+    {
+      "type": "text",
+      "text": "催化剂（一整叠带来的功率/时间加成）：$(br2)$(li)$(item)红石粉$() 功率+40%$(li)$(item)荧石粉$() 功率+10%，时间+30%$(li)$(item)下界石英$() 时间+40%$(li)$(item)维度碎片$() 功率+60%，时间+60%$(li)$(item)下界之星$() 功率+120%，时间+120%$(li)$(item)恶魂之泪$() 功率+80%，时间+80%"
+    }
+  ]
+}

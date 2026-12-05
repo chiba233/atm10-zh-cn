@@ -1,5 +1,13 @@
 {
  "_": "该版专属的资源包译文。资源包译文按命名空间+键索引、版本中立，这里是唯一的例外口子；每条必须写 why。见 scripts/gen_pack_overrides.py。",
+ "files": {
+  "books-7.0": {
+   "why": "7.0 的 RFTools Base 6.0.10、RFTools Builder 7.0.4、RFTools Power 7.0.5、RFTools Storage 6.0.4、RFTools Utility 7.0.11 与 XNet 7.0.6 里，RFTools 手册有 55 页的英文与 7.1 起的版本不同，7.1 起这些页被扩写或改写。导览书按最新版的 jar 生成，发到本版与本版英文不符。这一层是按本版英文译的中文页，与现有映射英文相同的句子沿用现有译文，其余补译。"
+  },
+  "books-8.3": {
+   "why": "7.0 的 Railcraft Reborn 1.2.10 里，铁路重生手册高速轨道页的英文与 7.0–8.3 相同（1.2.10 与 1.2.12 逐字节一致）。1.2.16 起这一页加了斜坡减速的说明，删去了末尾一句，导览书按最新版的 jar 生成，发到本版与本版英文不符。这一层是按 1.2.10 英文译的中文页，译文取自 atm10sky-zh-cn 的 books-2.3.1。"
+  }
+ },
  "lang": {
   "sodium": {
    "sodium.options.biome_blend.value": {

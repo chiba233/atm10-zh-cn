@@ -1,0 +1,11 @@
+{
+  "name": "模块",
+  "icon": "rftoolsbase:filter_module",
+  "category": "rftoolsbase:category_basics",
+  "pages": [
+    {
+      "type": "text",
+      "text": "RFTools 技术类模组中的多种机器都支持模块。这些是可以插入机器中以修改或提供功能的物品。在大多数情况下（当机器支持模块时），你只需拿着模块对机器右键即可将其插入。"
+    }
+  ]
+}
