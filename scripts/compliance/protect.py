@@ -10,8 +10,8 @@ src/ 曾以「上游死重 / 游戏不读取 / 会回落到英文」为由误删
 （恢复提交 `6d37e00`、`72a5cc8`），所以用机械检查代替人工判断。
 
 用法:
-    python3 scripts/protect.py --check     # CI 用。少一个文件就退出 1
-    python3 scripts/protect.py --update    # 新增汉化后运行，把新文件登记进清单
+    python3 scripts/compliance/protect.py --check     # CI 用。少一个文件就退出 1
+    python3 scripts/compliance/protect.py --update    # 新增汉化后运行，把新文件登记进清单
 """
 import json
 import os
@@ -27,7 +27,7 @@ MANIFEST = ROOT / 'src' / 'protected.json'
 SCOPE = 'src/'
 
 HEADER = ('src/ 下的文件只许加不许删。要删必须挪进 released 并写明谁批的、'
-          '为什么，见 scripts/protect.py 顶部。')
+          '为什么，见 scripts/compliance/protect.py 顶部。')
 
 
 MANIFEST_REL = 'src/protected.json'
