@@ -53,9 +53,8 @@ def sha1(b):
 
 
 def walk(obj, pre=()):
-    """产出 (JSON 路径, 字符串值)。路径是 ('pages', 0, 'text') 这样的**元组**——
-    不能用 `.pages[0].text` 那种拼接串：Oracle Index 的 `_meta.json` 里
-    键名本身就带点（`addons.mdx`），拼出来的路径没法还原。"""
+    """产出 (JSON 路径, 字符串值)。路径是 ('pages', 0, 'text') 这样的元组，不用 `.pages[0].text` 这种
+    拼接串：Oracle Index 的 `_meta.json` 里键名本身带点（`addons.mdx`），拼接后无法还原。"""
     if isinstance(obj, dict):
         for k, v in obj.items():
             yield from walk(v, pre + (k,))
@@ -67,8 +66,8 @@ def walk(obj, pre=()):
 
 
 def signature(o):
-    """一个 JSON 结点的「形状」，用来在列表里给中英文元素配对。
-    译文和原文的字符串完全不同，只能靠形状对齐。"""
+    """一个 JSON 节点的形状，用来在列表里给中英文元素配对。
+    译文和原文的字符串完全不同，只能按形状对齐。"""
     if isinstance(o, dict):
         return 'd:' + ','.join(sorted(o))
     if isinstance(o, list):
@@ -77,13 +76,12 @@ def signature(o):
 
 
 def pair(en, zh, pre=()):
-    """同时走中英文两棵树，产出 (英文路径, 英文串, 中文串)。
+    """同时遍历中英文两棵树，产出 (英文路径, 英文串, 中文串)。
 
-    列表按**形状**对齐（difflib），所以上游在中间插一页不会让后面的译文整体错位——
-    这正是 pneumaticcraft 的 drone.json 踩到的坑：上游在 pages[7] 插了一页，
-    按下标硬对会把第 8 页的中文糊到第 7 页上。
+    列表按形状对齐（difflib），上游在中间插一页时后面的译文不会整体错位。例如 pneumaticcraft 的
+    drone.json 在 pages[7] 插了一页，按下标对齐会把第 8 页的中文放到第 7 页上。
 
-    只产出两边都有的位置：上游新增的（没译文）保持英文，我们多出来的（上游已删）丢弃。
+    只产出两边都有的位置：上游新增的（没有译文）保持英文，本包多出的（上游已删）丢弃。
     """
     if isinstance(en, dict) and isinstance(zh, dict):
         for k in en:
@@ -100,7 +98,7 @@ def pair(en, zh, pre=()):
             for a, b in zip(range(i1, i2), range(j1, j2)):
                 yield from pair(en[a], zh[b], pre + (a,))
         return
-    # Oracle Index 的 _meta.json：上游用字符串简写，我们那份用 {"name": …} 完整形态
+    # Oracle Index 的 _meta.json：上游用字符串简写，本包用 {"name": …} 完整形式
     if isinstance(en, str) and isinstance(zh, dict) and isinstance(zh.get('name'), str):
         yield pre, en, zh['name']
         return
@@ -109,7 +107,7 @@ def pair(en, zh, pre=()):
 
 
 def get_at(obj, path):
-    """按 walk 产出的路径取值；取不到返回 None。"""
+    """按 walk 产出的路径取值。取不到返回 None。"""
     cur = obj
     for step in path:
         try:
@@ -133,7 +131,7 @@ def load(rel):
 
 
 def dump(rel, doc):
-    # 条目按 JSON 路径排序：重跑提取必须逐字节幂等，否则每次都出一堆纯顺序的假 diff
+    # 条目按 JSON 路径排序：重新提取必须逐字节相同，否则每次都会产生只有顺序变化的 diff
     if 't' in doc:
         doc['t'] = sorted(doc['t'], key=lambda e: [(1, str(x)) if isinstance(x, str)
                                                    else (0, '%09d' % x) for x in e[0]])

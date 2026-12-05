@@ -3,26 +3,22 @@
 # All the Mods 10 简体中文汉化补丁 · 绿油油版
 # Copyright (C) 2026 星野夢華 (Hoshino Yumeka)
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""版权审计：仓库里有没有上游的东西，出货包里又带了谁的东西。
+"""版权审计：仓库里有没有上游的文件，出货包里带了谁的文件。
 
-这个仓库的规矩是「只放源不放产物」「不放上游拷贝」。规矩写在文档里没用，
-得能机械地核——所以这个脚本干三件事：
+1. 逐字节比对：把整合包每个 mod jar 的每个条目按 sha256 建索引，再与仓库里 git 跟踪的每个文件比对。
+   命中说明是原样复制，必须处理。
+2. 同名不同内容：多半是本包改过的衍生物（翻译过的书页、重绘的示意图），由人判断改动是否足够，
+   脚本只列出来。
+3. 按命名空间归属：出货包里每个 `assets/<namespace>/…` 属于哪个 mod、声明的是什么许可。
+   ARR 的模组要单独取得许可，这张表就是清单。
 
-1. **逐字节比对**：把整合包里每个 mod jar 的每个条目按 sha256 建索引，
-   再拿仓库里 git 跟踪的每个文件去比。命中就是**原样搬运**，必须处理；
-2. **同名不同容**：同名但字节不同的，多半是我们改过的衍生物（翻译过的书页、
-   重绘过的示意图）——这类要人来判断「改动够不够大」，脚本只负责列出来；
-3. **按命名空间归属**：出货包里每个 `assets/<namespace>/…` 属于哪个 mod、
-   那个 mod 声明的是什么许可。ARR 的模组要单独拿许可，这张表就是清单。
-
-许可信息从 Modrinth 取（有公开接口）。CurseForge 的项目接口对匿名请求一律 403，
-取不到就记 `unknown`——**不猜**。
+许可信息从 Modrinth 的公开接口取。CurseForge 的项目接口对匿名请求一律返回 403，取不到就记 `unknown`。
 
 用法:
     python3 scripts/audit_upstream.py --mods <整合包的 mods 目录>
-    python3 scripts/audit_upstream.py --mods … --licenses   # 顺便查许可
-    python3 scripts/audit_upstream.py --mods … --tree <出货树>  # 核产物，非零即失败
-    python3 scripts/audit_upstream.py --mods … --tree … --drop  # 顺手删掉
+    python3 scripts/audit_upstream.py --mods … --licenses   # 同时查许可
+    python3 scripts/audit_upstream.py --mods … --tree <出货树>  # 检查产物，非零即失败
+    python3 scripts/audit_upstream.py --mods … --tree … --drop  # 同时删除
     python3 scripts/audit_upstream.py --mods … --tree … --drop --manifest <剔除清单>
 """
 import hashlib
@@ -39,7 +35,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # scripts/ 下�
 ROOT = Path(__file__).resolve().parent.parent.parent
 UA = 'atm10-zh-cn-audit/1.0 (+https://github.com/chiba233/atm10-zh-cn)'
 MODRINTH = 'https://api.modrinth.com/v2'
-# 这些目录按设计就含有上游原文（「原文 → 译文」映射），不算搬运，单独归类
+# 这些目录本来就含上游原文（「原文 → 译文」映射），不算复制，单独归类
 QUOTING = ('src/books/', 'src/kubejs/', 'src/config/', 'src/vaultpatcher/')
 
 
@@ -105,7 +101,7 @@ def main(mods, want_licenses=False):
         if rel.startswith(('.git', 'scripts/', '.github/')) or not p.is_file():
             continue
         b = p.read_bytes()
-        # 空文件、`{}` 这种到处都是，哈希撞上不说明任何问题
+        # 空文件、`{}` 这类到处都有，哈希相同不说明问题
         if len(b.strip()) < 24:
             continue
         h = hashlib.sha256(b).hexdigest()
@@ -140,7 +136,7 @@ def main(mods, want_licenses=False):
             i = parts.index('assets')
             if len(parts) > i + 1:
                 used[parts[i + 1]] += 1
-    print('\n=== 4. 我们给 %d 个命名空间出了内容' % len(used))
+    print('\n=== 4. 本包为 %d 个命名空间提供了内容' % len(used))
     rows = []
     for name, cnt in sorted(used.items(), key=lambda x: -x[1]):
         jar = ns.get(name, '(不在这个整合包里)')
@@ -162,21 +158,17 @@ def main(mods, want_licenses=False):
 
 
 def audit_tree(mods, tree, drop=False, manifest=None):
-    """核**产物**：出货树里不许有任何与已装模组逐字节相同的文件。
+    """检查产物：出货树里不许有与已装模组逐字节相同的文件。
 
-    这条闸挡两种东西：上游自带的中文被我们原样搬进包里；以及别人写的译文
-    （整合包里的附属模组会给别的模组的书塞自己的 zh_cn）被当成我们的发出去。
-    两种都是再分发别人的作品，而且都毫无必要——Patchouli 与 AE2 导览按文件
-    回落，缺了那一页玩家看到的东西一模一样。
+    拦两种情况：上游自带的中文被原样放进包里，以及整合包里的附属模组给别的模组的书提供的 zh_cn
+    被当成本包的译文发出去。两种都是再分发别人的作品，而且不需要：Patchouli 与 AE2 导览按文件
+    回落，缺这一页玩家看到的内容一样。
 
-    `--drop` 时命中即删——这是既定行为，不改；generate_all.sh 靠这条闸的退出码
-    继续往下跑（见下面 return），改成非零会直接断构建。但 2026-07-28 对抗审计
-    第二轮指出：删除动作本身是**静默**的——退出码恒为 0，CI 日志里翻不出「这次
-    构建到底删了什么」，误删了也没人知道。所以删除照旧，只是现在会把删了什么、
-    删了几个、来自哪些模组，用 ⚠️ 摆到日志里最显眼的地方。
+    `--drop` 时命中即删，退出码保持为 0：generate_all.sh 依赖它继续运行（见下面的 return）。删除时会用
+    ⚠️ 在日志里列出删了什么、删了几个、来自哪些模组。
 
-    `manifest` 给后续版本文件层留下路径与内容哈希；只有清单与 `src/pack/` 公共源
-    同时吻合，文件层才可恢复一份已经实质修改过的新版页面。
+    `manifest` 为后续版本文件层记录路径与内容哈希。清单与 `src/pack/` 公共源同时吻合时，文件层才可以
+    恢复一份已经实质修改过的新版页面。
     """
     _jars, by_hash, _by_name = index_jars(mods)
     hits = []
@@ -211,7 +203,7 @@ def audit_tree(mods, tree, drop=False, manifest=None):
                 for p, h, (j, n) in hits
             },
         }, ensure_ascii=False, indent=1, sort_keys=True) + '\n', encoding='utf-8')
-        print('版权闸剔除清单：%d 个文件 -> %s' % (len(hits), manifest))
+        print('版权检查剔除清单：%d 个文件 -> %s' % (len(hits), manifest))
     print('出货树里与已装模组逐字节相同的文件：%d 个%s'
           % (len(hits), '（已删）' if drop and hits else ''))
     if drop and dropped:
@@ -220,7 +212,7 @@ def audit_tree(mods, tree, drop=False, manifest=None):
             per_jar[j] += 1
         print('\n⚠️ ⚠️ ⚠️ 本次构建静默删除了 %d 个文件（不会让构建失败，退出码仍是 0）⚠️ ⚠️ ⚠️'
               % len(dropped))
-        print('⚠️ 汇总——来自哪些模组：')
+        print('⚠️ 汇总，来自这些模组：')
         for j, c in sorted(per_jar.items(), key=lambda x: -x[1]):
             print('   ⚠️   %-46s %d 个' % (j, c))
     return 0 if (drop or not hits) else len(hits)

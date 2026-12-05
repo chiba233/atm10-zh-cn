@@ -3,42 +3,31 @@
 # atm10-zh-cn — All the Mods 10 简体中文汉化补丁「绿油油版」
 # Copyright (C) 2026 星野夢華 (Hoshino Yumeka)
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""把导览书译文反解成映射，存进 src/books/。
+"""把导览书译文反向提取成映射，存进 src/books/。
 
-## 为什么导览书不能整份提交
+Patchouli / AE2 Guide / Modonomicon 这类导览书，译文是上游 JSON 的整份副本，只把字符串换成中文，
+结构、页码、配方引用都是上游的。模组更新导览书（加页、改配方、拆章节）后，旧副本会把新内容整个
+覆盖掉，玩家看不到，也不报错。例如 `pneumaticcraft/…/programming/conditions.json` 上游多了
+`pages[8].entries[9]`，`pneumaticcraft/…/tools/drone.json` 上游的 `pages[7].title` / `pages[8]` 整段变了，
+旧副本就会吞掉这些内容。
 
-Patchouli / AE2 Guide / Modonomicon 这类导览书，译文是**上游 JSON 的整份副本**，
-只有里面的字符串换成了中文。结构、页码、配方引用全是上游的。这意味着：
-
-- 模组更新导览书（加一页、改配方、拆章节），我们那份旧副本会把新内容整个盖掉，
-  玩家永远看不到，**而且没有任何报错**。
-- 已现形的实例（2026-07-27 实测）：
-  `pneumaticcraft/…/programming/conditions.json` 上游多出 `pages[8].entries[9]`，
-  `pneumaticcraft/…/tools/drone.json` 上游的 `pages[7].title` / `pages[8]` 整段变了
-  而我们那份错位——这两页此刻就在吞掉上游内容。
-
-所以仓库里只留「哪个位置、原文是什么、译成什么」，构建时拿**目标版本 jar 里的
-那份 JSON** 重新套一遍：上游加的页原样保留（暂时是英文），上游改过的位置会被点名。
-
-## 三种文件、三种存法
+所以仓库里只存「位置、原文、译文」，构建时套到目标版本 jar 里的 JSON 上：上游新加的页原样保留
+（显示英文），上游改过的位置会列出来。
 
 | 类型 | 例子 | 存什么 |
 |---|---|---|
 | 结构型 JSON | patchouli 条目、`_meta.json` | `src/books/<路径>.json`：路径 + 原文 + 译文 |
-| 散文 | `.md` / `.mdx` / `.txt` / `.gui` | 译文留在 `src/pack`，`_prose.json` 记英文源指纹 |
-| 与上游完全相同 | 没翻的条目副本 | 只记一行路径，构建时从 jar 拷，不入库 |
+| 散文 | `.md` / `.mdx` / `.txt` / `.gui` | 译文留在 `src/pack`，`_prose.json` 记英文原稿的指纹 |
+| 与上游完全相同 | 没翻的条目副本 | 只记一行路径，构建时从 jar 复制，不入库 |
 
-## 怎么用
-
-改导览书译文的正确流程是**改构建出来的那份**，再反解回映射：
+改导览书译文时，改构建出的那份，再反向提取回映射：
 
     ATM_PACK_ROOT=<整合包目录> ./scripts/generate_all.sh     # 书生成到 build/common
     $EDITOR build/common/resourcepacks/ATM10汉化包/assets/…/x.json
-    python3 scripts/extract_books.py <整合包目录>/mods        # 反解回 src/books/
+    python3 scripts/extract_books.py <整合包目录>/mods        # 反向提取回 src/books/
 
-本脚本**只更新它在译文树里真正看到的那些文件**，不动其余映射。早先它是「先清空
-src/books/ 再从 src/pack 重建」，转换完成后 src/pack 里已经没有导览书了，
-再跑一次就会把 988 份映射全删掉（2026-07-27 真踩了一次，靠 git 捞回来的）。
+本脚本只更新它在译文树里实际看到的文件，不动其余映射。不能先清空 src/books/ 再重建：src/pack 里
+已经没有导览书，再运行一次会删掉全部 988 份映射。
 
 用法:
     python3 scripts/extract_books.py <该版 mods 目录> [译文树，默认 build 出来的资源包]
@@ -52,7 +41,7 @@ import books
 from paths import PACK as PACK_BUILT, SRC
 
 PACK = SRC / 'pack'
-# 这些前缀下的东西是导览书/手册，归本脚本管；lang/ 与本包独有资源不动
+# 这些前缀下是导览书或手册，由本脚本处理。lang/ 与本包独有资源不动
 BOOK_DIRS = ('patchouli_books', 'ae2guide', 'modopedia', 'books', 'guides',
              'guidebook', 'guide', 'mi_guidebook', 'mj_guide', 'text',
              'manual', 'gui', '_zh_cn')
@@ -92,7 +81,7 @@ def main(mods_dir, tree=None):
         sys.exit('❌ 译文树不在: %s\n'
                  '   先跑: ATM_PACK_ROOT=<整合包目录> ./scripts/generate_all.sh' % src)
     print('译文取自: %s' % src)
-    # **增量更新**：只动本次看到的文件，其余映射原样保留
+    # 增量更新：只动本次看到的文件，其余映射原样保留
     books.BOOKS.mkdir(parents=True, exist_ok=True)
     copies = json.loads(books.MAP_COPIES.read_text(encoding='utf-8')) \
         if books.MAP_COPIES.exists() else {}
@@ -119,8 +108,8 @@ def main(mods_dir, tree=None):
             continue
         if f.suffix.lower() in PROSE_EXT:
             ent = {'src': up_path, 'sha1': books.sha1(up)}
-            # 版本文件层登记的是「另一份原稿指纹该去哪个中文整页」。重跑提取只更新
-            # 当前底本，不能顺手把已核过的跨版本关系抹掉。
+            # 版本文件层登记的是「另一份原稿指纹对应哪个中文整页」。重新提取只更新当前底本，
+            # 不能抹掉已核对过的跨版本对应关系。
             old = prose.get(rel) or {}
             for field in ('equivalent_sha1', 'variants'):
                 if old.get(field):
@@ -141,10 +130,10 @@ def main(mods_dir, tree=None):
         pe = dict(books.walk(en))
         matched = list(books.pair(en, zh))
         t = [[p, a, b] for p, a, b in matched if a != b]
-        # 上游有、我们没对上的字符串位置：上游新加的内容，暂时保持英文
+        # 上游有、本包没对上的字符串位置：上游新加的内容，暂时保持英文
         untr = len(pe) - len(matched)
         if untr:
-            odd.append((rel, '上游有 %d 处字符串我们没有对应译文（上游新增/改过，保持英文）' % untr))
+            odd.append((rel, '上游有 %d 处字符串没有对应译文（上游新增或改过，保持英文）' % untr))
             stat['上游有新内容（保持英文）'] += 1
         if not t:
             copies[rel] = up_path       # 结构同、字符串也同 → 等价于纯拷贝

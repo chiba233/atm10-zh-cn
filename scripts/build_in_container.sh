@@ -3,15 +3,14 @@
 # Copyright (C) 2026 星野夢華 (Hoshino Yumeka)
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# 在**锁定的容器**里构建，产出字节可复现的包。
+# 在固定版本的容器里构建，产出字节可复现的包。
 #
-# 平时直接跑 build_dist.sh 也能出包，只是那份包的 sha256 不作数——你的 Pillow、
-# 你的 freetype、你的 zlib 都跟别人不一样，PNG 的字节自然不一样。要拿哈希跟
-# CI 的产物对，就得在同一套工具链里跑，那套工具链钉在 src/toolchain.lock.json。
+# 直接运行 build_dist.sh 也能出包，但 Pillow、freetype、zlib 的版本与 CI 不同，PNG 的字节就不同，
+# sha256 无法与 CI 产物比对。要比对，就用 src/toolchain.lock.json 固定的同一套工具链构建。
 #
 # 用法:
-#   ./scripts/build_in_container.sh                 # 默认跑 generate_all + build_dist
-#   ./scripts/build_in_container.sh python3 -V      # 或者在里面跑任意命令
+#   ./scripts/build_in_container.sh                 # 默认运行 generate_all + build_dist
+#   ./scripts/build_in_container.sh python3 -V      # 或在容器里运行任意命令
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -27,8 +26,8 @@ for c in podman docker; do
 done
 if [ -z "$RUNTIME" ]; then
     echo "❌ 没有 podman 也没有 docker。" >&2
-    echo "   装一个，或者接受「本机构建、哈希不作数」——" >&2
-    echo "   scripts/toolchain.py 会明说这一点，不会假装能比。" >&2
+    echo "   安装其中一个。不用容器直接运行 build_dist.sh 也能出包，但哈希无法与 CI 比对，" >&2
+    echo "   scripts/toolchain.py 会标明这一点。" >&2
     exit 1
 fi
 

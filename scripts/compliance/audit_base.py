@@ -3,23 +3,19 @@
 # All the Mods 10 简体中文汉化补丁 · 绿油油版
 # Copyright (C) 2026 星野夢華 (Hoshino Yumeka)
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""底本残留核验：出货包里还有多少东西和 BBSMC 的底本一样。
+"""底本残留核验：出货包里还有多少内容与 BBSMC 的底本相同。
 
-LICENSE 第三节写明，在取得底本授权之前，合规路径之一是「移除全部底本成分，
-改由各模组自带官方中文、CFPA 社区翻译与本项目自译构成，并逐条核验无底本残留」。
-这个脚本就是那个「逐条核验」。
+LICENSE 第三节写明，取得底本授权之前的合规办法之一是「移除全部底本成分，改由各模组自带官方中文、
+CFPA 社区翻译与本项目自译构成，并逐条核验无底本残留」。这个脚本做的就是逐条核验。
 
-判定分两层：
+文件层：出货包里任何文件与底本逐字节相同，就是直接复制。
 
-**文件层**  出货包里任何一个文件与底本逐字节相同，都是直接搬运，没有辩解余地。
+字符串层：译文与底本相同时不一定是残留，同一条 key 的模组自带中文或 CFPA 社区翻译也可能是这个译法，
+底本本身就收录了这两者（其说明文件写明包含 CFPA 社区翻译）。所以三方比对：
 
-**字符串层**  译文与底本一字不差时，不能一概算作残留——同一条 key，模组自带
-中文与 CFPA 社区翻译也可能就是那个译法，底本本身就收录了这两者（其说明文件
-自陈包含 CFPA 社区翻译）。所以要三方比对：
-
-    我们的译文 == 底本 == 模组自带中文   → 官方译法，不算残留
-    我们的译文 == 底本 == CFPA          → 社区译法，不算残留
-    我们的译文 == 底本，且两者都没有     → **底本残留**
+    本包译文 == 底本 == 模组自带中文   → 官方译法，不算残留
+    本包译文 == 底本 == CFPA          → 社区译法，不算残留
+    本包译文 == 底本，且两者都没有     → 底本残留
         其中：模组自带 / CFPA 对这条 key 另有译文 → 可直接替换
               二者都没有这条 key                 → 只能自译
 
@@ -166,8 +162,8 @@ def main(base, tree, mods=None, cfpa=None):
         B, O, C = bl.get(ns, {}), ol.get(ns, {}), cl.get(ns, {})
         for k, v in kv.items():
             if k not in B:
-                cat['我们独有']
-                cat['我们独有'] += 1
+                cat['本包独有']
+                cat['本包独有'] += 1
             elif v != B[k]:
                 cat['与底本不同'] += 1
             elif O.get(k) == v:
@@ -193,8 +189,8 @@ def main(base, tree, mods=None, cfpa=None):
     bq, oq = snbt_pairs(base), snbt_pairs(tree)
     q_same = [k for k in set(bq) & set(oq) if bq[k] == oq[k]]
     print('\n=== 其余两块')
-    print('   VaultPatcher 替换对：我们 %d 对，与底本译文相同 %d 对' % (len(ovp), len(vp_same)))
-    print('   任务书条目：我们 %d 条，与底本译文相同 %d 条' % (len(oq), len(q_same)))
+    print('   VaultPatcher 替换对：本包 %d 对，与底本译文相同 %d 对' % (len(ovp), len(vp_same)))
+    print('   任务书条目：本包 %d 条，与底本译文相同 %d 条' % (len(oq), len(q_same)))
 
     out = {
         'file_level': hits,

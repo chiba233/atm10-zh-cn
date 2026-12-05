@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""任务书 ↔ 绑定物品 反查对齐。
+"""按任务绑定的物品反查任务标题。
 
-思路（比按英文正文做词匹配精确得多）：
-每条任务在 chapters/*.snbt 里都绑定了具体物品 ID（tasks[].item）。
-拿这个 ID 反查物品的中文真名，任务标题里就该出现这个名字。
-对不上 = 任务书自己另造了一套词，玩家照着去 JEI 搜不到。
+每条任务在 chapters/*.snbt 里绑定了具体物品 ID（tasks[].item）。用这个 ID 查物品的中文名，任务标题里就
+应出现这个名字。对不上说明任务书用了另一套叫法，玩家照着去 JEI 搜不到。比按英文正文做词匹配更精确。
 """
 import json, os, re, sys, zipfile
 from collections import defaultdict
@@ -15,8 +13,8 @@ MCROOT = "/Users/yumeka/Documents/minecraft/.minecraft"
 REPO = "/Users/yumeka/Documents/projects/atm10-zh-cn"
 PACK = os.path.join(REPO, "src/pack")
 QDIR = os.path.join(INST, "config/ftbquests/quests")
-# 注意：也要剥掉 &z 这类**非法**颜色码。ATM 任务书里真有 "&zRainbow Plating"，
-# 不剥的话 `(?<![A-Za-z])Rainbow` 的词边界会被前面的 z 吃掉，精确匹配整条漏掉。
+# 也要去掉 &z 这类非法颜色码：ATM 任务书里有 "&zRainbow Plating"，不去掉的话 `(?<![A-Za-z])Rainbow`
+# 的词边界会被前面的 z 破坏，导致漏判。
 CODE = re.compile(r'[&§](?:#[0-9A-Fa-f]{6}|[0-9A-Za-z])')
 strip = lambda s: CODE.sub('', s)
 # 比较时归一化空格：「16k 存储元件」和「16k存储元件」不算不一致
@@ -27,7 +25,7 @@ norm = lambda s: re.sub(r'[\s\u00a0]+', '', strip(s))
 def parse_chapter(path):
     """→ {quest_id: [item_id, ...]}（只取 tasks，不取 rewards）
 
-    字符级扫描：SNBT 里 `tasks: [{` 常写在同一行，行级正则会漏掉九成。
+    按字符扫描：SNBT 里 `tasks: [{` 常写在同一行，按行用正则会漏掉大部分。
     """
     src = open(path, encoding='utf-8').read()
     out = {}
@@ -180,8 +178,8 @@ def main():
             zh_name, en_name, key = name_of(eff, jar_en, it)
             if not zh_name or not en_name:
                 continue
-            # 判据：英文标题里出现了该物品的英文名，中文标题才必须出现它的中文名。
-            # 英文标题是概括性的（Chainmail Armor / The Metal Age）时不作要求。
+            # 英文标题里出现了该物品的英文名，中文标题才必须出现它的中文名。
+            # 英文标题是概括性的（Chainmail Armor / The Metal Age）时不要求。
             if not re.search(r'(?<![A-Za-z])%s' % re.escape(en_name), et, re.I):
                 continue
             cands.append((it, zh_name, en_name))

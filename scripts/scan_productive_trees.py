@@ -4,27 +4,22 @@
 # Copyright (C) 2026 0xyk3r
 # Copyright (C) 2026 星野夢華 (Hoshino Yumeka)
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""扫出某版整合包的资源树育种结构，写成该版基线。
+"""扫描某版整合包的资源树育种结构，写成该版基线。
 
-任务书里「甲 + 乙」那种育种公式，名字必须与 JEI 物品名逐字一致，手写必漂——
-改了树名不会有人记得回来改公式。所以公式不手写，从数据推。
-
-但**推的那一步不该每次构建都做**：它要读整合包章节 + Productive Trees 的 jar，
-而这两样对一个已发布的整合包版本来说是**不会变的**。仓库对这类东西的一贯做法是
-「新版本入库时扫一次，算成基线，人过目后提交」——`versions/db/<版本>/` 下的
-jars.json / keybinds.json / lang_baseline_local.json 都是这么来的。这里照办：
+任务书里「甲 + 乙」形式的育种公式，名字必须与 JEI 物品名逐字一致，所以由数据推导，不手写。
+推导要读整合包章节与 Productive Trees 的 jar，这两者在已发布的版本里不会变，所以与 jars.json、
+keybinds.json、lang_baseline_local.json 一样，在新版本入库时扫描一次，核对后提交：
 
     versions/db/<版本>/productive_trees.json
 
-**基线里只有结构，没有一个中文**：哪个任务对应哪棵树、它的父本是哪几棵。
-译名是我们自己的东西，放 src/，改译名不必重扫。这样构建期只做「词根 → 中文」，
-不下 jar、不联网。
+基线里只有结构，没有中文：哪个任务对应哪棵树、它的父本是哪几棵。译名在 src/，改译名不用重新扫描，
+构建时只做「词根 → 中文」，不下载 jar、不联网。
 
 字段：
 
     subtitles: {任务ID: {kind: pollination, left: [词根…], right: [词根…]}}
                {任务ID: {kind: mutation,    source: 词根}}
-               left/right 里 `minecraft:` 开头的是原版树，原样留着
+               left/right 里 `minecraft:` 开头的是原版树，原样保留
     titles:    {任务ID: 词根}      仅当英文标题 == 该树苗官方英文名
 
     python3 scripts/scan_productive_trees.py 7.3 <整合包目录>
@@ -50,15 +45,15 @@ ITEM_ID = re.compile(r'[a-z0-9_.-]+:[a-z0-9_./-]+')
 
 
 class DataError(Exception):
-    """数据不是预期的形状。一律当失败，不许降级继续。"""
+    """数据格式不对，一律按失败处理，不降级继续。"""
 
 
 def parse_quest_tasks(text):
     """返回 ``quest id -> 该任务 tasks 里的 item id``，不读 rewards。
 
-    FTB Quests 的 SNBT 不是 JSON，``tasks: [{`` 还经常挤在同一行，正则读不了。
-    这里按字符维护容器路径：只在 ``quests`` 的直接子对象里认任务，只在该任务的
-    ``tasks`` 里认物品——奖励里也会出现树苗，认进来会把「产出」和「奖励」搞混。
+    FTB Quests 的 SNBT 不是 JSON，``tasks: [{`` 还常挤在同一行，正则读不了。这里按字符维护容器路径：
+    只在 ``quests`` 的直接子对象里认任务，只在该任务的 ``tasks`` 里认物品。奖励里也会出现树苗，
+    认进来会把产出和奖励混在一起。
     """
     out, stack = {}, []
     pending = current = None
@@ -209,12 +204,12 @@ def sapling_key(item_id):
 
 
 def scan(chapter_text, quest_lang_text, jar):
-    """产出该版基线：任务 → 育种结构。**一个中文都不含。**"""
+    """产出该版基线：任务 → 育种结构。一个中文都不含。"""
     tasks = parse_quest_tasks(chapter_text)
     lang = scalar_lang(quest_lang_text)
     recipes, mutations, english = mod_data(jar)
 
-    # 一个任务只认一个树苗产出；多个就说明这不是「种出某棵树」的节点。
+    # 一个任务只认一个树苗产出。多个就说明这不是「种出某棵树」的节点。
     by_quest, by_target = {}, {}
     for quest, items in tasks.items():
         targets = tuple(dict.fromkeys(
@@ -239,8 +234,8 @@ def scan(chapter_text, quest_lang_text, jar):
         if key not in lang:
             raise DataError('该由本流程管理的树木任务缺英文副标题：%s' % key)
 
-        # 有配方 ≠ ATM 想把这个节点展示成育种公式。作者写成「Ancient City Chests」
-        # 这类来源说明时，那条文案归人写，本流程让开。判据是英文副标题的形状。
+        # 有配方不代表 ATM 想把这个节点写成育种公式。作者写成「Ancient City Chests」这类来源说明时，
+        # 那条文案由人写，这里跳过。按英文副标题的形状判断。
         if lang[key].count(' + ') != 1:
             continue
         if target in recipes:
@@ -253,8 +248,8 @@ def scan(chapter_text, quest_lang_text, jar):
             subtitles[quest] = {'kind': 'mutation', 'source': source}
         owned[quest] = target
 
-    # 标题另判：只在「英文标题 == 该树苗官方英文名」时才算，这样
-    # Productive Trees / Stripping / Sawing 这些人起的标题不会被吃掉。
+    # 标题单独判断：只在英文标题等于该树苗官方英文名时才算，
+    # Productive Trees / Stripping / Sawing 这类自定义标题不会被替换。
     titles = {}
     for quest, targets in sorted(by_quest.items()):
         if len(targets) != 1:

@@ -3,11 +3,10 @@
 # atm10-zh-cn — All the Mods 10 简体中文汉化补丁「绿油油版」
 # Copyright (C) 2026 星野夢華 (Hoshino Yumeka)
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""验保护闸自己会不会红。
+"""验证保护清单检查确实会失败。
 
-一道从来没被触发过的闸，和没有这道闸是一回事。这里在临时目录里建一个
-玩具 git 仓库，把 protect.py 拿过去，逐个造出它**应该拦下**的局面，
-再确认它确实退出 1。哪一条拦不住，这个脚本就红。
+在临时目录里建一个测试用 git 仓库，复制 protect.py 过去，逐个造出它应该拦下的情况，确认它退出 1。
+有一条拦不住，这个脚本就失败。
 
 用法:
     python3 scripts/test_protect.py
@@ -37,8 +36,7 @@ def run(repo, *args, base=None, break_git=False, extra_env=None):
     if extra_env:
         env.update(extra_env)
     if break_git:
-        # 造一个必定退 128 的假 git 顶在 PATH 前面，模拟出货容器里那种
-        # `detected dubious ownership`——真出过这个事故。
+        # 在 PATH 最前面放一个一定退出 128 的假 git，模拟出货容器里的 `detected dubious ownership`。
         shim = Path(repo) / '.shim'
         shim.mkdir(exist_ok=True)
         (shim / 'git').write_text('#!/bin/sh\nexit 128\n')
@@ -49,7 +47,7 @@ def run(repo, *args, base=None, break_git=False, extra_env=None):
 
 
 def setup(tmp):
-    """玩具仓库：src/ 下三个汉化文件，已收进保护清单并提交。"""
+    """测试仓库：src/ 下三个汉化文件，已登记进保护清单并提交。"""
     repo = Path(tmp) / 'toy'
     (repo / 'scripts' / 'compliance').mkdir(parents=True)
     (repo / 'src' / 'pack').mkdir(parents=True)
@@ -83,21 +81,21 @@ def t_clean(repo):
     return run(repo, '--check').returncode == 0
 
 
-@case('删掉一个受保护的汉化文件 → 必须红')
+@case('删掉一个受保护的汉化文件 → 必须失败')
 def t_delete(repo):
     (repo / 'src' / 'pack' / 'b.json').unlink()
     r = run(repo, '--check')
     return r.returncode == 1 and 'src/pack/b.json' in r.stdout
 
 
-@case('把文件清空（留个空壳）→ 必须红')
+@case('把文件清空 → 必须失败')
 def t_empty(repo):
     (repo / 'src' / 'pack' / 'b.json').write_text('', encoding='utf-8')
     r = run(repo, '--check')
     return r.returncode == 1 and '是空的' in r.stdout
 
 
-@case('新增汉化没收进清单 → 必须红')
+@case('新增汉化没登记进清单 → 必须失败')
 def t_uncovered(repo):
     (repo / 'src' / 'pack' / 'd.json').write_text('{"k":"新"}\n', encoding='utf-8')
     sh('git', 'add', '-A', cwd=repo)
@@ -105,7 +103,7 @@ def t_uncovered(repo):
     return r.returncode == 1 and 'src/pack/d.json' in r.stdout
 
 
-@case('删文件的同时把它从清单里抹掉（洗白）→ 必须红')
+@case('删文件的同时把它从清单里删掉 → 必须失败')
 def t_launder(repo):
     (repo / 'src' / 'pack' / 'b.json').unlink()
     m = repo / 'src' / 'protected.json'
@@ -117,7 +115,7 @@ def t_launder(repo):
     return r.returncode == 1 and '被改短' in r.stdout
 
 
-@case('放行但不写理由 → 必须红')
+@case('放行但不写理由 → 必须失败')
 def t_released_no_why(repo):
     (repo / 'src' / 'pack' / 'b.json').unlink()
     m = repo / 'src' / 'protected.json'
@@ -149,7 +147,7 @@ def t_nogit_clean(repo):
     return r.returncode == 0 and 'Traceback' not in r.stderr
 
 
-@case('git 用不了时**仍然**要拦下删除（那条不依赖 git）')
+@case('git 不可用时仍然要拦下删除（这一条不依赖 git）')
 def t_nogit_delete(repo):
     (repo / 'src' / 'pack' / 'b.json').unlink()
     r = run(repo, '--check', break_git=True)
@@ -157,34 +155,31 @@ def t_nogit_delete(repo):
             and 'Traceback' not in r.stderr)
 
 
-@case('声明了 PROTECT_REQUIRE_GIT 而 git 用不了 → 必须红')
+@case('声明了 PROTECT_REQUIRE_GIT 而 git 用不了 → 必须失败')
 def t_require_git(repo):
-    # build.yml 的容器镜像里没有 git，checkout 就退化成 REST API 下 tarball，
-    # 压根不建 .git 目录。于是「新增必须登记」和「清单不许变短」两条在出货流水线里
-    # 一次都没跑过，而闸退 0。流水线一律传这个变量，让「闸没跑成」变成红。
+    # 容器镜像里没有 git 时，checkout 改用 REST API 下载 tarball，不建 .git，「新增必须登记」和
+    # 「清单不许变短」都不会运行。流水线一律传这个变量，让这种情况失败。
     r = run(repo, '--check', break_git=True, extra_env={'PROTECT_REQUIRE_GIT': '1'})
     return r.returncode == 1 and '没跑成' in r.stdout and 'Traceback' not in r.stderr
 
 
-@case('base 指向克隆里没有的提交 → 必须红（不许静默跳过）')
+@case('base 指向克隆里没有的提交 → 必须失败，不许跳过')
 def t_base_missing(repo):
-    # 上面那条 t_launder 传的是 base='HEAD'，在完整仓库里永远解析得出来，
-    # 所以它从没走过「base 取不到」这条分支。而 CI 里恰恰常常取不到：
-    # ci.yml 曾用 fetch-depth: 2 而 github.event.before 在三笔之外，
-    # build.yml 的 checkout 连 fetch-depth 都没写（默认 1）。
-    # 那时闸打一行 ℹ️ 然后退 0——洗白式改动正好能从这里整个漏过去。
+    # 上面的 t_launder 传的是 base='HEAD'，在完整仓库里总能解析，不会走到「base 取不到」这条分支。
+    # CI 里经常取不到（fetch-depth 不够，或 checkout 默认 depth 1），这时必须失败，否则同时删文件
+    # 和清单条目的改动会被放过。
     r = run(repo, '--check', base='0123456789abcdef0123456789abcdef01234567')
     return r.returncode == 1 and '没跑成' in r.stdout
 
 
 @case('base 是全零 sha（新建分支首次 push）→ 放过')
 def t_base_zero(repo):
-    # github.event.before 在这种 push 上就是全零，确实没有可比的上一版。
+    # 这种 push 上 github.event.before 是全零，没有上一版可比较。
     r = run(repo, '--check', base='0' * 40)
     return r.returncode == 0 and '全零' in r.stdout
 
 
-@case('真·浅克隆里拿不到 HEAD~1 → 必须红')
+@case('浅克隆里拿不到 HEAD~1 → 必须失败')
 def t_shallow_clone(repo):
     shallow = repo.parent / 'shallow'
     sh('git', 'clone', '--quiet', '--depth=1', 'file://%s' % repo, str(shallow))

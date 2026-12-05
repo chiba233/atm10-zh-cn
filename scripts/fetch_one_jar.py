@@ -3,26 +3,19 @@
 # atm10-zh-cn — All the Mods 10 简体中文汉化补丁「绿油油版」
 # Copyright (C) 2026 星野夢華 (Hoshino Yumeka)
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""按版本画像取**单个** jar，而不是为了一个 jar 去下整包。
+"""按版本画像下载单个 jar，不用为一个 jar 下载整包。
 
-有些闸只需要某一个 mod 的数据文件（配方 / trees.json / lang），却要求
-「该版本用的那一份」。以前这类闸只能挂在 build.yml 里 $NEWEST 那份完整包上，
-于是只覆盖最新版——不是因为别的版本查不了，而是因为懒得单独取 jar。
+有些检查只需要某个 mod 的数据文件（配方、trees.json、lang），但必须是该版本用的那一份。
+`versions/db/<版本>/jars.json` 里每个 jar 都记录了 projectID / fileID / sha256，可以直接下载那一个文件并
+逐字节核对。CurseForge 的 fileID 不可变（重传会得到新 ID），所以 fileID 与 sha256 都对上，就是该版本官方
+用的那一份。
 
-`versions/db/<版本>/jars.json` 里每个 jar 都钉了 projectID / fileID / sha256，
-够直接把那一个文件取回来并核到字节。fileID 在 CurseForge 是不可变的（重传会
-得到新 ID），所以「fileID + sha256 都对上」＝拿到的就是该版本官方用的那一份。
+核对不上就失败：取不到时静默返回的话，依赖它的检查就变成了有网才查、没网就过。
 
-**核不上就红，绝不退而求其次**：这类脚本一旦在取不到时静默返回，靠它的闸就
-变成了「有网就查、没网就过」，比没有闸更糟。
-
-同一个 fileID 在多个版本间常是同一份字节（7.1/7.2/7.3 的 Productive Trees 都是
-fileID 8190022），但它们各去各的 build/packsrc/<版本>/mods，「目标位置已有」
-判断不到，于是同一份字节会被下三遍。所以缓存**按内容寻址**放在
-build/jarcache/<sha256>.jar，跨版本、跨多次运行都命中。
-
-缓存条目自带校验：文件名就是它应有的 sha256，读出来对不上就当没有这个缓存、
-重新下载覆盖——损坏的缓存不许被信任，也不许因为「有个文件在那儿」就跳过下载。
+同一个 fileID 在多个版本间常是同一份字节（7.1/7.2/7.3 的 Productive Trees 都是 fileID 8190022），但它们
+各自下载到 build/packsrc/<版本>/mods，会被下载三次。所以缓存按内容寻址，放在
+build/jarcache/<sha256>.jar，跨版本、跨多次运行都能命中。缓存文件名就是它应有的 sha256，读出来对不上就
+重新下载覆盖。
 
     python3 scripts/fetch_one_jar.py 7.0 productivetrees build/packsrc/7.0/mods
 """
@@ -43,14 +36,14 @@ def die(msg):
 
 
 def pick(ver, prefix):
-    """从该版本的 jar 基线里挑出唯一一个匹配项。
+    """从该版本的 jar 基线里挑出唯一的匹配项。
 
-    **要求恰好一个**：前缀写宽了会同时命中 productivetrees 与
-    productivebees 这类邻居，取第一个等于让闸去查一个不相干的 mod。
+    必须恰好一个：前缀写宽了会同时命中 productivetrees 与 productivebees 这类相邻的 mod，
+    取第一个就会查错 mod。
     """
     db = ROOT / 'versions' / 'db' / ver / 'jars.json'
     if not db.is_file():
-        die('没有 %s——这个版本还没入库，谈不上按画像取文件' % db)
+        die('没有 %s，这个版本还没入库，无法按画像下载' % db)
     jars = json.loads(db.read_text(encoding='utf-8')).get('jars')
     if not isinstance(jars, dict) or not jars:
         die('%s 里没有 jars 表' % db)
@@ -67,7 +60,7 @@ def pick(ver, prefix):
 
 
 def cached(sha):
-    """内容寻址缓存里取字节。**每次都重算哈希**——缓存条目自证，不认文件名。"""
+    """从内容寻址缓存里取字节，每次都重算哈希，不按文件名信任缓存。"""
     p = CACHE / (sha + '.jar')
     if not p.is_file():
         return None
@@ -103,8 +96,7 @@ def main(argv):
             die('取 %s（fileID %d）失败：%s' % (name, rec['fileID'], final))
         got = hashlib.sha256(data).hexdigest()
         if got != rec['sha256']:
-            # 不写盘：留下一个哈希不符的文件，下一次运行会被上面那条当成
-            # 「已存在但不符」再红一次，看着像两个问题。
+            # 不写盘：留下哈希不符的文件，下一次运行会被当成「已存在但不符」再报一次，看起来像两个问题。
             die('%s（fileID %d）字节与基线不符：拿到 %s，基线 %s'
                 % (name, rec['fileID'], got, rec['sha256']))
         if len(data) != rec.get('size', len(data)):

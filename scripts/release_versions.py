@@ -3,12 +3,12 @@
 # atm10-zh-cn — All the Mods 10 简体中文汉化补丁「绿油油版」
 # Copyright (C) 2026 星野夢華 (Hoshino Yumeka)
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""列出要打包、发布的整合包版本：versions/whitelist.txt 里列出的那些。
+"""列出要打包发布的整合包版本，即 versions/whitelist.txt 里列出的版本。
 
-versions/ 下没列进白名单的版本是维护版本，版本层与校验照常保留，只是不出包。
-build_dist.sh 与 release.yml 都从这里取清单，两边不会各算各的。
+versions/ 下没列进白名单的是维护版本，版本层与校验照常保留，只是不出包。
+build_dist.sh 与 release.yml 都从这里取清单。
 
-取不到就失败，不回落到「versions/ 下全部」：白名单不存在、一个版本都没有、
+取不到就失败，不回落到 versions/ 下的全部版本：白名单不存在、一个版本都没有、
 列了 versions/ 下没有的版本、同一版本列了两次，都退出非 0。
 
 用法:

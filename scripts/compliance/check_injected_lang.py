@@ -3,44 +3,32 @@
 # atm10-zh-cn — All the Mods 10 简体中文汉化补丁「绿油油版」
 # Copyright (C) 2026 星野夢華 (Hoshino Yumeka)
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""查 ATM 注入的语言文件——那才是玩家实际看到的那一份。
+"""检查 ATM 注入的语言文件，那才是玩家实际看到的版本。
 
-## 为什么需要这个
+ATM 通过 `kubejs/assets/<命名空间>/lang/zh_cn.json` 注入自己的译名，优先级高于本包资源包。本包在
+`src/pack/assets/…` 里写的译名，只要 ATM 也注入了同一个键，就不会生效。2026-07-28 实测 ATM 注入 1992 个键，
+其中 536 个本包也译了但写法不同，这 536 条都不生效。其中 26 个键 ATM 注入的是英文，把中文盖成了
+英文（如 `Depth: %d`、`Press [Shift] for info`）。
 
-ATM 通过 `kubejs/assets/<命名空间>/lang/zh_cn.json` 注入自己的译名，**它压过
-我们的资源包**。后果是：我们在 `src/pack/assets/…` 里写的译名，只要 ATM 也注入了
-同一个键，就根本不生效。
+要改这些显示名，只能改 `src/upstream/kubejs/assets/<ns>/lang/zh_cn.json.json`（对 ATM 那份的行级改写
+映射），改本包资源包不起作用。
 
-2026-07-28 实测这件事的代价：ATM 注入 1992 个键，其中 **536 个我们也译了但写得
-不一样**——那 536 条全是死的。用户当面纠正「高级机械外壳是对的，进阶机器外壳是
-错的」才暴露：我一直在看仓库，他在看游戏，看的不是同一份东西。更糟的是其中 26 个
-键 ATM 注入的是**英文**，把我们的中文盖成了英文，玩家一直看着 `Depth: %d`、
-`Press [Shift] for info`，而仓库里明明有译文。
+报两类问题：
 
-要真正改变这些显示名，只能改 `src/upstream/kubejs/assets/<ns>/lang/zh_cn.json.json`
-（对 ATM 那份的行级改写映射），改我们的资源包没有任何用。
+1. 注入值仍是英文，玩家能看到。除去专有名（Discord/Github）、缩写（LV/MV/HV/EV/SV）、译者注释
+   （`_comment`）之外，都应补进上游映射。
+2. 本包译名与注入值不同，本包那份不生效。改上游映射里的注入值，或者把本包那份改成一致，
+   不要在仓库里存两套名字。
 
-## 这个脚本报两件事
+运行模式：
 
-1. **注入值仍是英文** —— 玩家看得见的英文。除去专有名（Discord/Github）、
-   缩写（LV/MV/HV/EV/SV）、译者注释（`_comment`）之外，都该补进上游映射。
-2. **我们的译名与注入值不同** —— 我们那份是死的。要么去上游映射改注入值，
-   要么把我们那份改齐，别让仓库里存着两套名字。
-
-## 两种运行模式
-
-- **缺省（不带参数）：只报告，恒返回 0。** 给人手动跑、盯着输出自己判断用——
-  `bare` 那条英文判定和 `KEEP_VALUES` 专有名单都可能有漏网之鱼，不该拿这种
-  启发式规则直接拦构建，所以默认不改变退出码。
-- **`--strict`：只要①或②任意一类命中，就返回 1。** 这是留给接进 CI 的开关。
-  2026-07-28 对抗审计第二轮指出：`main()` 结尾恒定 `return 0`，就算手动接进
-  workflow 也拦不住任何东西——这份脚本本身就是当年发现「ATM 注入 536 个键
-  盖掉我们译文、其中 26 个还是英文」那次事故的报告工具，如果它自己永远不会
-  让构建变红，下一次同样的事故还是得靠玩家在游戏里当面纠正才能发现。
+- 缺省：只报告，总是返回 0。`bare` 的英文判定和 `KEEP_VALUES` 专有名单都可能漏判，
+  这种启发式规则不直接拦截构建。
+- `--strict`：①或②任一类命中就返回 1，供接入 CI 使用。
 
 用法:
     python3 scripts/compliance/check_injected_lang.py [<实例目录>]              # 只报告
-    python3 scripts/compliance/check_injected_lang.py [<实例目录>] --strict      # 报告 + 拦截
+    python3 scripts/compliance/check_injected_lang.py [<实例目录>] --strict      # 报告并拦截
     # 缺省读 ATM_PACK_ROOT，再退到 build/packsrc/<最新版本>
 """
 import json
@@ -52,7 +40,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 CJK = re.compile('[一-鿿]')
 WORD = re.compile(r'[A-Za-z]{2,}')
-# 有意保留英文的：平台专有名、电压等级缩写（科技模组通例，且参与机器外壳名拼接）
+# 有意保留英文的：平台专有名、电压等级缩写（科技模组的惯例，且参与机器外壳名的拼接）
 KEEP_VALUES = {'Discord', 'Github', 'GitHub', 'Reddit', 'CurseForge', 'Modrinth',
                'LV', 'MV', 'HV', 'EV', 'SV', 'KubeJS', 'NeoForge', 'FE'}
 
@@ -104,12 +92,12 @@ def main(argv):
     print('① 注入值仍是英文（玩家看得见）：%d 条' % len(english))
     for ns, k, v in english[:20]:
         print('     %-24s %-44s %r' % (ns, k[-44:], v[:36]))
-    print('② 我们的译名与注入值不同（我们那份不生效）：%d 条' % len(shadowed))
+    print('② 本包译名与注入值不同（本包那份不生效）：%d 条' % len(shadowed))
     for ns, k, v, o in shadowed[:20]:
-        print('     %-20s %-38s 注入=%-14r 我们=%r' % (ns, k[-38:], v[:14], o[:14]))
+        print('     %-20s %-38s 注入=%-14r 本包=%r' % (ns, k[-38:], v[:14], o[:14]))
     if english or shadowed:
         print('\n要改注入值，改 src/upstream/kubejs/assets/<ns>/lang/zh_cn.json.json，'
-              '改我们的资源包没有用。')
+              '改本包资源包不起作用。')
     if strict and (english or shadowed):
         return 1
     return 0

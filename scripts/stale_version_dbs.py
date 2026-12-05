@@ -3,21 +3,18 @@
 # atm10-zh-cn — All the Mods 10 简体中文汉化补丁「绿油油版」
 # Copyright (C) 2026 星野夢華 (Hoshino Yumeka)
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""列出「VaultPatcher 库缺模块记录」的整合包版本，一行一个。
+"""列出 VaultPatcher 库缺模块记录的整合包版本，一行一个。
 
-`gen_vaultpatcher.py` 打包时会对每个模块查 `versions/db/<版本>/vaultpatcher.json`，
-查不到就红——因为没有记录就等于没对着那一版真实的 jar 核过 target_class 与 key，
-此时把模块发给那一版的用户，是闭着眼睛发。
+`gen_vaultpatcher.py` 打包时会对每个模块查 `versions/db/<版本>/vaultpatcher.json`，查不到就失败：
+没有记录，说明没对着那一版的 jar 核对过 target_class 与 key。
 
-那道闸只会在构建到某一版时才炸，一次报一版；而加一个带 target_class 的模块会让
-**五版**同时过期。这里把「哪几版缺、缺哪几个」一次性算出来，CI 拿它决定要为哪些
-版本取 jar 补库。
+那项检查在构建到某一版时才报，一次只报一版，而加一个带 target_class 的模块会让五个版本同时过期。
+这里一次算出哪几版缺、缺哪几个，CI 据此决定为哪些版本下载 jar 补库。
 
-判据必须和那道闸**同一份**：跳过哪些模块（SRC_ONLY / PERF_HOLD）直接从
-`gen_vaultpatcher` 导入，不在这里另抄一份清单——两份清单迟早会漂。
+跳过的模块（SRC_ONLY / PERF_HOLD）直接从 `gen_vaultpatcher` 导入，与那项检查用同一份清单。
 
     python3 scripts/stale_version_dbs.py          # 缺的版本，一行一个
-    python3 scripts/stale_version_dbs.py --why    # 连缺哪几个模块一起打印
+    python3 scripts/stale_version_dbs.py --why    # 同时打印缺哪几个模块
 """
 import json
 import sys
@@ -34,7 +31,7 @@ def missing_by_version():
     out = {}
     for d in sorted((ROOT / 'versions').glob('[0-9]*')):
         f = ROOT / 'versions' / 'db' / d.name / 'vaultpatcher.json'
-        # 库整份不存在，是「新版本首次入库」那一步的活，不归这里管。
+        # 整个库不存在属于新版本首次入库，不由这里处理。
         if not f.is_file():
             continue
         db = json.loads(f.read_text(encoding='utf-8'))
