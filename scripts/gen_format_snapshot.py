@@ -2,9 +2,9 @@
 # atm10-zh-cn — All the Mods 10 简体中文汉化补丁「绿油油版」
 # Copyright (C) 2026 星野夢華 (Hoshino Yumeka)
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""上游英文格式快照生成器，供 check.py 离线做占位符/颜色码安全校验。
+"""生成上游英文格式快照，供 check.py 离线检查占位符与颜色码。
 
-只快照「本包翻了、且英文原文或译文里含 % 或 §」的键，文件体积可控。
+只收本包译过、且英文原文或译文含 % 或 § 的键，控制文件体积。
 
 用法: python3 scripts/gen_format_snapshot.py "<ATM10 实例目录>"
 """
