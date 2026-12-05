@@ -3,27 +3,20 @@
 # atm10-zh-cn — All the Mods 10 简体中文汉化补丁「绿油油版」
 # Copyright (C) 2026 星野夢華 (Hoshino Yumeka)
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""配置界面标签汉化：扫全部 config，逐词查词典，能全查到才输出。
+"""配置界面标签汉化：扫描全部 config，逐词查词典，全部查到才输出。
 
-## 为什么不能靠翻译键
+这类界面（Create、AE2 等使用的 catnip ConfigScreen）没有翻译键：它把字段名 `maxCellContentShown`
+按驼峰拆成 `Max Cell Content Shown`。全部 jar 里都搜不到这个字符串，语言文件处理不了，只能按最终字符串
+做 dynamic 替换。
 
-这类界面（Create/AE2/…用的 catnip ConfigScreen）没有翻译键：它把字段名
-`maxCellContentShown` 按驼峰拆成 `Max Cell Content Shown` 现拼出来。实测全部 jar
-里搜不到这个串，语言文件够不着，只能按最终字符串做 dynamic 替换。
+整合包里有 14000 多个配置项，手写追不上，同一个词在不同模组里的译法也会不一致。所以用逐词词典加生成器
+（src/config_ui_terms.json）：
 
-## 为什么不能一条条手写
+- 字段名拆成词，每个词都在词典里查到才拼出译文
+- 有一个词查不到就整条跳过，保留英文
+- 往词典加词后，全整合包一起生效，译法统一
 
-整合包里 14000+ 个配置项。手挑永远追不上，而且同一个词在不同模组里译法会飘。
-所以改成逐词词典 + 生成器（src/config_ui_terms.json）：
-
-- 字段名拆成词 → 每个词都在词典里查得到才拼出译文
-- 只要有一个词查不到，整条跳过，不猜，宁可留英文
-- 要扩覆盖面就往词典加词，一次加词全整合包受益，译法自动统一
-
-## 目标类限定
-
-替换限定在配置界面那几个类里。不这么做的话，「Sound」「Client」这种通用词
-会把别的界面一起改掉。
+替换限定在配置界面的几个类里，否则「Sound」「Client」这类通用词会改掉别的界面。
 
 用法:
     python3 scripts/gen_config_ui.py [<实例目录>]
@@ -74,21 +67,17 @@ def main(argv):
     pairs, skipped, single, conflict = [], 0, 0, 0
     for lb in sorted(labels):
         words = lb.split()
-        # 【保守模式】单个词一律不译。这类词（On / Off / Client / Sound / Mode / Level /
-        # Name…）极可能同时是配置项的枚举值，下拉框里选的那个值。译了就可能被
-        # 反查或写回配置文件，重演 RFTools 那种「一汉化就崩」。多词短语没有这个风险，
-        # 没人拿一整句当标识符。宁可少译，不冒这个险。
+        # 单个词一律不译：On / Off / Client / Sound / Mode / Level / Name 等很可能同时是配置项的枚举值，
+        # 译了可能被反查或写回配置文件，像 RFTools 那样崩溃。多词短语不会被当成标识符。
         if len(words) < 2:
             single += 1
             continue
-        # 手写模块已经译过的，生成器不许再译一遍：两份都命中同一个 key 时，
-        # VaultPatcher 是「先注册先赢」而注册顺序没有声明，同一个标签会出现两种译文，
-        # 玩家看到哪个不确定。手写的那份是人工斟酌过的，让它赢。（对抗审计抓到 17 处冲突）
+        # 手写模块已经译过的，生成器不再译：两份都命中同一个 key 时，VaultPatcher 先注册的生效，而注册顺序
+        # 不确定，同一个标签会出现两种译文。手写的那份优先。
         if lb in handwritten:
             conflict += 1
             continue
-        # 「Xxx Max / Xxx Min」是「上限 / 下限」，不是「最大 / 最小」，
-        # 逐词直译会拼出「基础最大」「网络最大」这种残缺句。（对抗审计抓到 14 条）
+        # 「Xxx Max / Xxx Min」译作「上限 / 下限」，逐词直译会拼出「基础最大」「网络最大」这种残缺句。
         tail = {'Max': '上限', 'Min': '下限', 'Maximum': '上限', 'Minimum': '下限'}
         if len(words) > 1 and words[-1] in tail:
             head = [terms.get(w) for w in words[:-1]]
@@ -110,7 +99,7 @@ def main(argv):
     for c in CLASSES:
         doc.append({'target_class': [c], 'pairs': pairs})
     OUT.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    print('配置项标签共 %d 个；已生成 %d 条，因缺词跳过 %d 条，'
+    print('配置项标签共 %d 个，已生成 %d 条，因缺词跳过 %d 条，'
           '因是单个词按保守模式跳过 %d 条，因手写模块已有让位 %d 条'
           % (len(labels), len(pairs), skipped, single, conflict))
     print('   → %s' % OUT.relative_to(ROOT))
