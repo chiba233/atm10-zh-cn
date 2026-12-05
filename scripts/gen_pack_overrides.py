@@ -14,11 +14,16 @@ TranslatableFormatException，整行显示成未替换的模板。这时只能�
 
 这里只放例外：能在 src/pack 里一份写对的，不要写在这里，每多一条，各版本之间就多一处要分别核对的分叉。
 
+`literal` 处理写死正文的书（见 gen_literal_books.py）。那些文件只按最新版的 jar 生成，某个文件在这一版的
+jar 里字节不同时，在这里登记 jar 文件名与原件 sha1。构建这一版时按 jars.json 取这个 jar，套
+src/books/literal/ 里同一份映射，替换公共树那份。仓库里只存映射，不存上游文件。
+
 以下情况都会失败：
 
 - 覆盖的命名空间在出货树里没有 zh_cn.json（写错了地方，这条永远不生效）
 - 覆盖的值或文件与公共树完全相同（登记过期）
 - 文件层不存在、为空、目标不在公共树里、两层写同一个路径
+- literal 取不到 jar、原件 sha1 与登记不同、映射有一条套不上、映射里没有这个文件
 - 没写 why、值不是字符串、JSON 损坏
 
 唯一例外：公共页因与模组自带中文逐字节相同被版权检查剔除时，必须有该次构建生成的路径与 sha256 清单，
@@ -31,7 +36,9 @@ import hashlib
 import json
 import re
 import shutil
+import subprocess
 import sys
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -52,6 +59,46 @@ def dropped_public_source(rel):
         return None
     got = hashlib.sha256(public.read_bytes()).hexdigest()
     return public if got == rec['sha256'] else None
+
+
+def literal_bytes(ver, where, rel, ent):
+    """取这一版 jar 里的原件，套 src/books/literal/ 的映射，返回改写后的字节。"""
+    if not isinstance(ent, dict) or not str(ent.get('why') or '').strip():
+        sys.exit('❌ %s 没写 why。必须写清这一版的原件与最新版哪里不同。' % where)
+    jar, want = ent.get('jar'), ent.get('sha1')
+    if not isinstance(jar, str) or not jar.endswith('.jar') or '/' in jar:
+        sys.exit('❌ %s 的 jar 要写这一版 jars.json 里的完整文件名。' % where)
+    if not isinstance(want, str) or not re.fullmatch(r'[0-9a-f]{40}', want):
+        sys.exit('❌ %s 的 sha1 不是 40 位小写十六进制。' % where)
+    sys.path.insert(0, str(ROOT / 'scripts'))
+    from gen_literal_books import MAPS, render                  # noqa: E402
+    specs = []
+    for m in sorted(MAPS.glob('*.json')):
+        files = json.loads(m.read_text(encoding='utf-8')).get('files') or {}
+        if rel in files:
+            specs.append(files[rel])
+    if len(specs) != 1:
+        sys.exit('❌ %s：src/books/literal/ 里登记这个文件的映射应恰有一份，实际 %d 份。'
+                 % (where, len(specs)))
+    # 按 jars.json 的 fileID 下载并核对 sha256，取不到就失败，不退回公共树那份
+    mods = ROOT / 'build' / 'packsrc' / ver / 'mods'
+    x = subprocess.run([sys.executable, str(ROOT / 'scripts' / 'fetch_one_jar.py'),
+                        ver, jar, str(mods)])
+    if x.returncode != 0:
+        sys.exit('❌ %s：取不到这一版的 %s，无法按这一版的原件生成。' % (where, jar))
+    try:
+        with zipfile.ZipFile(mods / jar) as z:
+            raw = z.read(rel)
+    except (OSError, KeyError, zipfile.BadZipFile) as e:
+        sys.exit('❌ %s：%s 里读不到这个文件（%s）。' % (where, jar, e))
+    got = hashlib.sha1(raw).hexdigest()
+    if got != want:
+        sys.exit('❌ %s：%s 里这份文件的 sha1 是 %s，登记的是 %s。' % (where, jar, got, want))
+    text, lost = render(raw, specs[0])
+    if lost:
+        sys.exit('❌ %s：%d 条映射在这一版的原件里套不上，例如 %r。'
+                 % (where, len(lost), lost[0][:80]))
+    return text.encode('utf-8')
 
 
 def main(ver, tree):
@@ -142,16 +189,50 @@ def main(ver, tree):
                 sys.exit('❌ %s 的文件层 %s 与 %s 都覆盖 %s，同一路径只能有一个所有者。'
                          % (p.relative_to(ROOT), name, planned[rel][0], rel))
             planned[rel] = (name, source, dest)
+    nfiles = len(planned)
+
+    lit = doc.get('literal') or {}
+    if not isinstance(lit, dict):
+        sys.exit('❌ %s 的 literal 不是对象。' % p.relative_to(ROOT))
+    for rel_s, ent in sorted(lit.items()):
+        where = '%s 的 literal 里 %s' % (p.relative_to(ROOT), rel_s)
+        parts = Path(rel_s).parts
+        if not parts or '..' in parts or rel_s.startswith('/'):
+            sys.exit('❌ %s 的路径非法。' % where)
+        if parts[0] == 'data':
+            # data/ 只能由数据包覆盖，公共树那份在 kubejs/data（同 gen_literal_books.py）
+            rel = Path('kubejs') / rel_s
+            dest = tree / rel
+        elif parts[0] == 'assets' and len(packs) == 1:
+            rel = Path(rel_s)
+            dest = packs[0] / rel
+        else:
+            sys.exit('❌ %s 不在 data/ 或 assets/ 下，或出货树里资源包目录不止一个。' % where)
+        if not dest.is_file():
+            sys.exit('❌ %s：公共树里没有这个文件，版本层不许新增。' % where)
+        if rel in planned:
+            sys.exit('❌ %s 与文件层 %s 写同一路径，同一路径只能有一个所有者。'
+                     % (where, planned[rel][0]))
+        data = literal_bytes(ver, where, rel_s, ent)
+        if dest.read_bytes() == data:
+            sys.exit('❌ %s 按这一版的原件套出来与公共树完全相同，这条登记是白写的。' % where)
+        planned[rel] = ('literal', data, dest)
     for _, source, dest in planned.values():
         dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(source, dest)
-    nfiles = len(planned)
+        if isinstance(source, bytes):
+            dest.write_bytes(source)
+        else:
+            shutil.copyfile(source, dest)
+    nlit = len(planned) - nfiles
     if n:
         # 打印覆盖了几条，否则这一版与其他版本的差别只有读代码才看得到。
         print('  按 versions/%s/pack_overrides.json 覆盖资源包译文 %d 条' % (ver, n))
     if nfiles:
         print('  按 versions/%s/pack_overrides.json 覆盖资源包文件 %d 个（%s）'
               % (ver, nfiles, '、'.join(sorted(layers))))
+    if nlit:
+        print('  按 versions/%s/pack_overrides.json 用这一版的 jar 重套写死正文的书 %d 个'
+              % (ver, nlit))
 
 
 if __name__ == '__main__':
