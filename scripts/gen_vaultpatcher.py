@@ -36,10 +36,11 @@ SRC_ONLY = {'blockui_legacy_labels.json'}
 #       net.minecraft.client.gui.Font,
 #       net.minecraft.network.chat.FormattedText }
 #
-# 这三个类被注入 DynamicReplaceUtils.__mappingString。注入按方法名命中第一个就停，1.21.1 的
-# Font 里 String 重载排在 FormattedCharSequence 重载前面，所以 Component 文本渲染
-# （drawInBatch → renderText(FormattedCharSequence…)）可能没被注入，只有裸 String 绘制与字面量
-# Component 构造会走到。这一点来自对抗验证，没有复现过。确定的是每次调用的代价：
+# 这三个类被注入 DynamicReplaceUtils.__mappingString。不要写成「每渲染一个字符串都调一次」，这个说法
+# 已被推翻：注入按方法名命中第一个就停，1.21.1 的 Font 里 String 重载排在 FormattedCharSequence
+# 重载前面，所以 Component 文本渲染（drawInBatch → renderText(FormattedCharSequence…)）可能没被注入，
+# 只有裸 String 绘制与字面量 Component 构造会走到。这一点来自 2026-07-30 的对抗验证，没有复现过，
+# 不要当作定论引用。确定的是每次调用的代价：
 #
 #   1. `Utils.needStacktrace` 为真时先 `Thread.currentThread().getStackTrace()`。只要有一个
 #      dynamic 块写了 target_class，这个开关就为真（VaultPatcher._init 里的
@@ -72,8 +73,8 @@ MAX_FRAGMENT_PAIRS = 16
 
 # 因上面的预算暂不随包发行的模块（文件留在 src/）。配置界面这两块共 3495 对，实测把每串成本
 # 从 17 µs 推到 64 µs。r14 正式版发过这两个文件（按 vr14 的发布产物核对，vr14-beta2 里没有），
-# 安装器只覆盖不删除，所以由 installer/install.{sh,ps1} 的 clean_legacy_config_ui /
-# Clear-LegacyConfigUI 清理旧文件。
+# 安装器只覆盖不删除，这两个旧文件由 installer/install.{sh,ps1} 的 clean_legacy_config_ui /
+# Clear-LegacyConfigUI 清理。往这里加已经发布过的模块时，要同步加进这两处清理。
 PERF_HOLD = {
     'config_ui_generated.json': '3174 对，dynamic 全局扫表，代价见上方实测',
     'catnip_config_ui.json': '321 对，同上，与 config_ui_generated 是同一批界面',

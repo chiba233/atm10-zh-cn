@@ -29,8 +29,9 @@ PACK_DIR = TREE / 'resourcepacks' / 'ATM10汉化包'
 CJK = re.compile(r'[一-鿿]')
 CHECKERS = {}
 
-# 有几条检查的前提是生成物（要读 mod jar）。没有 jar 的环境里只打一行提示。
-# 生成之后的环节传 GATE_STRICT=1：这时前提不在说明生成器没产出，必须失败。
+# 有几条检查的前提是生成物（要读 mod jar）。没有 jar 的环境（如 ci.yml 的 --no-jars）里它们本来就不存在，
+# 这时失败只会让人把检查关掉，所以只打一行提示。生成之后的环节传 GATE_STRICT=1：这时前提不在
+# 说明生成器没产出，必须失败。
 STRICT = (os.environ.get('GATE_STRICT') or '').strip() not in ('', '0')
 
 
@@ -125,7 +126,7 @@ def _vp_no_key_prefix(rule):
     存进隐藏 Text 控件再读回来查表。167 条 `/luxury → /豪华` 子串替换改写了 458 条路径
     里的 277 条，查表落空，`handleBlueprintCategory` 里 NPE 闪退。
 
-    按钮上显示的是路径最后一段，用精确键就能译，所以以 `/` 开头的键一律不许有。
+    按钮上显示的是路径最后一段并首字母大写（如 `Luxury`），用精确键就能译，所以以 `/` 开头的键一律不许有。
     """
     prefixes, = need(rule, 'prefixes')
     mods = sorted((ROOT / 'src' / 'vaultpatcher' / 'modules').glob('*.json'))

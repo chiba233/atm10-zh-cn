@@ -5,7 +5,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """产出资源包里必须跟随原版的文件：字体覆盖与 pack.mcmeta。
 
-中文标点（。：。！？「」……）在原版字体里是等宽全角，挤在一起不好看，本包用 `include/cjk-punctuations`
+中文标点（，。：；！？「」……）在原版字体里是等宽全角，挤在一起不好看，本包用 `include/cjk-punctuations`
 换成紧凑的一套：在原版的 provider 列表最前面插一条引用，后面的 provider 覆盖前面的，所以必须插在最前。
 
 这样做需要写出原版的整份 provider 列表。写死在仓库里的话，Mojang 在 `default.json` 里加一个 provider，

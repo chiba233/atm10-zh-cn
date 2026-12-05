@@ -26,7 +26,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # scripts/ 下�
 import toolchain
 
 # 客户端包的下限，取实测值的九成左右：容得下上游增删的正常波动，拦得住整块丢失。
-# 去掉 7.0/7.1/7.2 三版都不存在的 236 个模组的 lang 后：lang 362 个文件、17.7 万键，导览书 1683 个。
+# 2026-07-27 校准时实测：删掉 236 个 lang 文件（对应的模组在 7.0/7.1/7.2 三版 jar 里都不存在）后，
+# lang 362 个文件、17.7 万键。导览书的基准见下面 book_files。
 CLIENT_MIN = {
     'lang_files':   330,    # 实测 362 个 lang/*.json
     'lang_keys': 160000,    # 实测 17.7 万条

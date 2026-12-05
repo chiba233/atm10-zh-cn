@@ -94,7 +94,8 @@ def main(argv):
         # 上面的 GATE_STRICT 只处理「没有 mods 目录」。目录在、却没有该 mod 的 jar 时，上面的循环会
         # `continue` 跳过，有映射要查却一条都没查（例如指到只放了单个 mod 的 build/packsrc/<版本>/mods）。
         #
-        # 按待查条目数判断，不按映射文件数：两份 blockui 映射的 files 都是空的，0 条待查是正确状态。
+        # 按待查条目数判断，不按映射文件数：blockui 方案撤回后，structurize.json 与 minecolonies_gui.json
+        # 两份映射的 files 都是空的，0 条待查是正确状态。
         msg = ('%s：%s 下没有它的 jar，%d 条映射一条都没查'
                % ('、'.join('%s（%d 条）' % s for s in skipped), mods,
                   sum(n for _, n in skipped)))

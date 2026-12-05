@@ -90,7 +90,8 @@ def resource_packs(text):
     return re.findall(r'["\']([^"\']*)["\']', m.group(1))
 
 
-# 安装器在待装文件少于 50 个时中止。这批用例只测 options.txt，补足占位文件数量即可。
+# 安装器在待装文件少于 50 个时中止。这批用例只测 options.txt，补足占位文件数量即可，
+# 不要为了让测试通过去调低安装器的这个门槛。
 def fill_payload(reld, n=60):
     d = reld / 'config' / 'hanhua_test_payload'
     d.mkdir(parents=True, exist_ok=True)
@@ -534,7 +535,8 @@ if not IS_WIN:                       # install.sh 只跑在 macOS / Linux
 # ---- 一键更新：端到端（离线，localhost 上的 HTTP 服务提供假 Release）------------
 # 测完整流程：下载 → 校验 sha256 → 解包 → 用 ATM_TARGET 调起新版安装器 apply
 #   → 把新版目录里的备份归并回原入口 → 把原入口的 payload 与脚本换成新版
-# materialize() 填占位符时把 api.github.com 改写成 localhost，安装器本身不加测试开关。
+# make_case() 里的 payload() 填占位符时把 api.github.com 改写成 127.0.0.1 上的测试服务，
+# 安装器本身不加测试开关。
 if not IS_WIN:                       # install.sh 只跑在 macOS / Linux
     import hashlib
     import http.server
@@ -583,7 +585,7 @@ if not IS_WIN:                       # install.sh 只跑在 macOS / Linux
             (d / 'resourcepacks').mkdir()
             with zipfile.ZipFile(d / 'resourcepacks' / f'{PACK}.zip', 'w') as z:
                 z.writestr('pack.mcmeta', '{}')
-            fill_payload(d)     # 凑够文件数，否则安装器会因为装了 0 个文件而报失败
+            fill_payload(d)     # 凑够文件数：待装文件少于 50 个时安装器会中止
             for s_ in ('install.sh', 'install.ps1'):
                 t = (ROOT / 'installer' / s_).read_text(encoding='utf-8')
                 t = (t.replace('@@MCVER@@', MCVER).replace('@@PATCHVER@@', PATCHVER)

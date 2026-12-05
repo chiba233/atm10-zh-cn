@@ -233,6 +233,7 @@ def main(ver, out, jars=True, record=False):
 
     def one(f):
         """下载一个 jar。不查元数据，下载接口会跳转到带文件名的 CDN 地址，文件名从最终 URL 取。
+        这样少一半请求，也少调用一个会返回 404 的接口。
 
         同时把 (projectID, fileID, sha256, size) 记进 prov：CurseForge 的 fileID 不可变（重传会得到
         新 ID），与字节哈希绑定，才能证明这份 jar 就是那一版官方用的那份。

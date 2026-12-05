@@ -5,9 +5,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """检查脚本的反例测试：造故意违规的样本，验证每项检查确实会失败。
 
-只跑一遍全部通过，查不出这三种失效：检查脚本没接进流水线（`check_gui_maps.py`、
-`check_dynamic_substrings.py`）、只查了一部分文件（`vp-config-ui-no-single-word`）、
-glob 命中 0 个文件时静默通过。
+只跑一遍全部通过，查不出这三种失效，要用反例验证：检查脚本写好了却没接进流水线、
+规则只查了一部分文件、glob 命中 0 个文件时静默通过。
 
 第一组反例各复现一次真实事故：
 
@@ -304,7 +303,8 @@ def run_case(name, inject, rule_id):
 
 # ── 第二组反例：前提不在时静默放过 ─────────────────────────────────────
 #
-# 生成物、入库数据或 mod jar 不在时，检查不许打一行 ℹ️ 就返回成功。
+# 设了 GATE_STRICT 时，前提不在必须失败，不能只打一行 ℹ️ 就返回成功。不设时按 ℹ️ 跳过
+# （ci.yml 走这条）。入库的 keybinds.json 不看 GATE_STRICT，缺了一律失败。
 # 只断言提示语是否出现：夹具里没有完整出货树，check.py 会因别的原因报错。
 MISSING = []
 

@@ -12,7 +12,8 @@
     net.minecraft.network.chat.contents.PlainTextContents$LiteralContents#<init>(String)
     net.minecraft.network.chat.FormattedText#of(String[,Style])
 
-游戏每帧绘制的每个字符串都会经过它。这个方法开头无条件调用 `Thread.getStackTrace()`，再对整张
+裸 String 绘制与字面量 Component 构造都会经过它（Component 文本渲染可能不经过，见 gen_vaultpatcher.py
+「显示层动态替换是全局开销」一节）。这个方法开头无条件调用 `Thread.getStackTrace()`，再对整张
 替换表做线性 `String.equals`。GraalVM 21 上实测单次 18.3us（栈遍历 9.4us + 1085 对线性扫描
 10.2us）。玩家的 spark 采样里它占 Render thread 的 3.45%~9.09%，随 HUD 模组增多而增长，
 `StackTraceElement.initStackTraceElements` 曾是自身耗时第一。

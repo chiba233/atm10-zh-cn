@@ -432,8 +432,8 @@ clean_legacy_config_ui() {
 # 旧命名（r13 及更早的 `<章节>.snbt` / `_<章节>.snbt`）留在玩家盘上的任务书语言文件。
 #
 # payload 里有同名文件的不处理：gen_quest_lang_patches.py 会为每个 `zz_hanhua_X.snbt` 同时发
-# `X.snbt`（上游全文加本包覆盖）和 `_X.snbt`（空文件），复制时会覆盖它们。不跳过的话，
-# 4 字节的 `_X.snbt` 与 `zz_hanhua_X.snbt` 内容相同，每次安装都会删掉再复制回来，
+# `X.snbt`（上游全文加本包覆盖）和 `_X.snbt`（只有 `{}` 的 4 字节文件），复制时会覆盖它们。
+# 不跳过的话，`_X.snbt` 与 `zz_hanhua_X.snbt` 内容相同，每次安装都会删掉再复制回来，
 # 还会提示清理了 37 个。
 clean_legacy_quest_lang() {
   QD="$TARGET/config/ftbquests/quests/lang/zh_cn/chapters"

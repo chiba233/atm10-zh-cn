@@ -33,10 +33,11 @@ $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 
 # ── 长路径 ─────────────────────────────────────────────────────────
 # 备份路径比游戏自己的路径多出 `\汉化文件夹\backups\<时间戳>\` 约 40 个字符，实例目录稍深就会
-# 出现原文件能读、备份写不进去。超过 MAX_PATH 时抛 DirectoryNotFoundException
-# （「Could not find a part of the path」），看起来像目录没建成。`\\?\` 前缀只认绝对路径，
-# PowerShell 5.1 的 FileSystem 提供程序也不接受，所以只在超长时改用 .NET API，短路径仍走
-# Copy-Item。非 Windows 没有 MAX_PATH，整段跳过。
+# 出现原文件能读、备份写不进去。超过 MAX_PATH 时 Win32 返回 ERROR_PATH_NOT_FOUND，.NET 4.6.2 起
+# 不在托管层检查长度，所以抛的是 DirectoryNotFoundException（「Could not find a part of the path」），
+# 看起来像目录没建成。`\\?\` 前缀能绕开 MAX_PATH，但它不做规范化（所以 To-ExtendedPath 先调
+# GetFullPath）、只认绝对路径，PowerShell 5.1 的 FileSystem 提供程序也不接受。所以只在超长时
+# 改用 .NET API，短路径仍走 Copy-Item。非 Windows 没有 MAX_PATH，整段跳过。
 $script:OnWindows = ($PSVersionTable.PSVersion.Major -lt 6) -or $IsWindows
 # 文件路径上限 259 个字符，目录还要给 8.3 短名留 12 个，所以是 247。
 function Test-LongFilePath([string]$p) { return ($script:OnWindows -and $p -and $p.Length -gt 259) }
@@ -375,7 +376,8 @@ function Do-Backup {
 # ATM10 @@MCVER@@ 默认启用的资源包，顺序照抄游戏写出的 options.txt。资源包后面的覆盖前面的，
 # 全新实例只写本包一个的话，游戏首次启动会把内置包插到它后面（实测落到第 3 位，汉化基本不生效）。
 # 这一串由 build_dist.sh 按目标版本填入（versions/<版本>/default_resource_packs.txt），
-# 与 install.sh 用同一个占位符。
+# 与 install.sh 用同一个占位符。这里是单引号字符串，`""` 不会被当成转义，会原样写出两个双引号，
+# resourcePacks 数组因此解析失败，游戏回落默认列表，汉化不生效。
 $DefaultPacks = '@@DEFAULT_PACKS@@'
 
 function Patch-Options {
