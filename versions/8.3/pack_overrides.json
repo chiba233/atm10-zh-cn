@@ -16,12 +16,116 @@
    "text.apotheosis.touched_by_malice": {
     "value": "受恶意侵蚀（x%s）",
     "why": "8.3 的 Apotheosis 8.9.0 里这条英文仍是「Touched by Malice (x%s)」，与 8.2 相同，带一个层数参数；公共树那份不带参数，沿用 8.2 的分叉。"
+   },
+   "book.apotheosis.landing": {
+    "value": "欢迎来到神化的世界。$(br2)神化属于 $(#8080FF)Apothic$() 系列模组，这本书把它们全写进来了。$(br2)只有装了对应的模组，相应章节才会出现。",
+    "why": "8.3 的 Apotheosis 8.9.0 里，这一页英文改成讲 Apothic 系列模组：这本书收录整个系列，装了对应的模组才显示相应章节。8.2 及以前讲的是「Modules」，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn，那边是同一份 jar。"
+   },
+   "item.apotheosis.sigil_of_malice.desc": {
+    "value": "过度充能一个词缀并重置另一个",
+    "why": "8.3 的 Apotheosis 8.9.0 里这条英文是「Overcharges one Affix and resets another」。8.1 及以前是「Applies Touch of Malice to an Affix Item」，公共树那份按旧英文译。译文取 Apotheosis 8.9.0 自带的中文，atm10sky-zh-cn 也是这样写的。"
    }
   },
   "lootr": {
    "lootr.commands.summon": {
-    "value": "已使用战利品表 %3$s 于 %2$s 处生成出了 Lootr 的%1$s。",
-    "why": "8.3 的 lootr 1.11.38.127 里这条英文与 8.2 的 1.11.38.126 相同：种类、坐标、战利品表三个参数；公共树那份按两个参数写，沿用 8.2 的分叉。"
+    "value": "已使用战利品表 %3$s 于 %2$s 处生成出了 Lootr %1$s。",
+    "why": "8.3 的 lootr 1.11.38.127 里这条英文与 8.2 的 1.11.38.126 相同：种类、坐标、战利品表三个参数；公共树那份按两个参数写，沿用 8.2 的分叉。译文照抄 atm10sky-zh-cn。"
+   },
+   "lootr.configuration.notification_delay": {
+    "value": "通知延迟",
+    "why": "8.3 的 Lootr 1.11.38.127 里这条英文是「Notification Delay」。8.2 及以前是「Delay」，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn，那边是同一份 jar。"
+   }
+  },
+  "jei": {
+   "key.jei.cheatItemStack": {
+    "value": "作弊获得一组物品",
+    "why": "8.3 的 JEI 19.64.0.454 里这条英文是「Cheat One Stack」。8.1 及以前是「Cheat 1 Stack」，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn，那边 JEI 19.64.0.455 的英文与本版相同。"
+   },
+   "key.jei.cheatOneItem": {
+    "value": "作弊获得一个物品",
+    "why": "8.3 的 JEI 19.64.0.454 里这条英文是「Cheat One Item」。8.1 及以前是「Cheat 1 Item」，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn，那边 JEI 19.64.0.455 的英文与本版相同。"
+   },
+   "key.jei.showRecipe": {
+    "value": "显示悬停原料的配方",
+    "why": "8.3 的 JEI 19.64.0.454 里这条英文是「Show Recipe for Hovered Ingredient」。8.1 及以前是「Show Recipe」，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn，那边 JEI 19.64.0.455 的英文与本版相同。"
+   },
+   "key.jei.showUses": {
+    "value": "显示悬停原料的用途",
+    "why": "8.3 的 JEI 19.64.0.454 里这条英文是「Show Uses for Hovered Ingredient」。8.1 及以前是「Show Uses」，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn，那边 JEI 19.64.0.455 的英文与本版相同。"
+   },
+   "jei.config.client.lists.drawBackground": {
+    "value": "背景样式",
+    "why": "8.3 的 jei-1.21.1-neoforge-19.64.0.454.jar 里这条英文「Background Style」与 atm10sky-zh-cn 2.5.0 相同。8.2 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "jei.config.client.lists.drawBackground.description": {
+    "value": "选择原料列表、书签列表和查询历史列表后面的背景。",
+    "why": "8.3 的 jei-1.21.1-neoforge-19.64.0.454.jar 里这条英文与 atm10sky-zh-cn 2.5.0 相同。8.2 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "jei.config.client.lists.navigationMode.scrolling.description": {
+    "value": "用滚动条浏览两个列表。",
+    "why": "8.3 的 jei-1.21.1-neoforge-19.64.0.454.jar 里这条英文「Use scroll bars to move through both lists.」与 atm10sky-zh-cn 2.5.0 相同。8.2 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "jei.config.client.lists.navigationVisibility": {
+    "value": "导航显示",
+    "why": "8.3 的 jei-1.21.1-neoforge-19.64.0.454.jar 里这条英文「Navigation Visibility」与 atm10sky-zh-cn 2.5.0 相同。8.2 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "jei.config.client.lists.navigationVisibility.auto_hide.description": {
+    "value": "只有内容装不下时才显示导航控件和配方滚动条。",
+    "why": "8.3 的 jei-1.21.1-neoforge-19.64.0.454.jar 里这条英文与 atm10sky-zh-cn 2.5.0 相同。8.2 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "jei.config.client.lists.navigationVisibility.description": {
+    "value": "选择原料列表和书签列表的导航控件什么时候显示。同时也是配方滚动条的默认设置。",
+    "why": "8.3 的 jei-1.21.1-neoforge-19.64.0.454.jar 里这条英文与 atm10sky-zh-cn 2.5.0 相同。8.2 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "jei.config.client.lists.navigationVisibility.disabled.description": {
+    "value": "隐藏导航控件和配方滚动条。",
+    "why": "8.3 的 jei-1.21.1-neoforge-19.64.0.454.jar 里这条英文「Hide navigation controls and recipe scrollbars.」与 atm10sky-zh-cn 2.5.0 相同。8.2 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "jei.config.client.lists.navigationVisibility.enabled.description": {
+    "value": "始终显示导航控件和配方滚动条。",
+    "why": "8.3 的 jei-1.21.1-neoforge-19.64.0.454.jar 里这条英文「Always show navigation controls and recipe scrollbars.」与 atm10sky-zh-cn 2.5.0 相同。8.2 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "key.jei.cheatItemStack2": {
+    "value": "作弊获得一组物品（备用）",
+    "why": "8.3 的 jei-1.21.1-neoforge-19.64.0.454.jar 里这条英文「Cheat One Stack (Alternate)」与 atm10sky-zh-cn 2.5.0 相同。7.0–8.1 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "key.jei.cheatOneItem2": {
+    "value": "作弊获得一个物品（备用）",
+    "why": "8.3 的 jei-1.21.1-neoforge-19.64.0.454.jar 里这条英文「Cheat One Item (Alternate)」与 atm10sky-zh-cn 2.5.0 相同。7.0–8.1 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "key.jei.showRecipe2": {
+    "value": "显示悬停原料的配方（备用）",
+    "why": "8.3 的 jei-1.21.1-neoforge-19.64.0.454.jar 里这条英文「Show Recipe for Hovered Ingredient (Alternate)」与 atm10sky-zh-cn 2.5.0 相同。7.0–8.1 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "key.jei.showUses2": {
+    "value": "显示悬停原料的用途（备用）",
+    "why": "8.3 的 jei-1.21.1-neoforge-19.64.0.454.jar 里这条英文「Show Uses for Hovered Ingredient (Alternate)」与 atm10sky-zh-cn 2.5.0 相同。7.0–8.1 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "jei.config.client.sorting.ingredientTypeSortOrder.value": {
+    "value": "%s（%s）",
+    "why": "8.3 的 jei-1.21.1-neoforge-19.64.0.454.jar 里这条英文「%s (%s)」与 atm10sky-zh-cn 2.5.0 相同。8.2 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   }
+  },
+  "integratedcrafting": {
+   "info_book.integratedcrafting.crafting_interface.crafting.text3": {
+    "value": "不过，&l合成接口&r &l不会&r从已绑定的机器中导入合成结果。玩家需要自行确保合成结果最终会回到网络中。合成台是个例外，使用它进行合成时只需要一个 &l合成接口&r。只有当预期输出被&l插入&r存储网络时，&l合成接口&r 才会把合成任务标记为完成。这可以通过两种方式实现：在机器上放置一个启用的 &l集成管道导入器&r，或者让机器自动将产物输出到 &l合成接口&r 中。产物若是走别的路径进了相连的存储——比如别的模组的管道或漏斗直接写进箱子或抽屉——就&l不会&r被识别到，即使终端里已经看得见产物，合成任务也会一直等下去。任何被插入到 &l合成接口&r 中的内容（物品、流体、能量）都会被插入到该已配置频道的存储网络中。",
+    "why": "8.3 的 Integrated Crafting 1.7.2-852 里，这一段英文把「出现在存储网络中」改成「被插入存储网络」，并加了一句：产物经别的路径进入相连的存储时不会被识别。8.1 及以前是旧英文，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn，那边 Integrated Crafting 1.8.2 的英文与本版相同。"
+   }
+  },
+  "logisticsnetworks": {
+   "key.logisticsnetworks.wrench_colors": {
+    "value": "扳手设置",
+    "why": "8.3 的 logisticsnetworks-1.21.1-1.17.2.jar 里这条英文「Wrench Settings」与 atm10sky-zh-cn 2.5.0 相同。8.2 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "message.logisticsnetworks.wrench.colors.no_wrench": {
+    "value": "手持扳手才能编辑它的设置",
+    "why": "8.3 的 logisticsnetworks-1.21.1-1.17.2.jar 里这条英文「Hold a wrench to edit its settings」与 atm10sky-zh-cn 2.5.0 相同。8.2 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   }
+  },
+  "modern_industrialization": {
+   "modern_industrialization.configuration.hatchPlacementOverlay.tooltip": {
+    "value": "手持舱口时，显示多方块结构中可以放置舱口的位置。",
+    "why": "8.3 的 Modern-Industrialization-2.5.10.jar 里这条英文与 atm10sky-zh-cn 2.5.0 相同。7.0–8.1 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
    }
   }
  }
