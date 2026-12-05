@@ -146,9 +146,9 @@ jobs:
         run: |
           emit() {
             case "$2" in
-              success) m='通过' ;;
-              failure) m='失败' ;;
-              *)       m='未运行' ;;
+              success) m='✅ 通过' ;;
+              failure) m='❌ 失败' ;;
+              *)       m='⬜ 未运行' ;;
             esac
             printf '| %s | %s |\n' "$1" "$m"
           }
