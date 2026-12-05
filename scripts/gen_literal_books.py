@@ -17,6 +17,9 @@
   herbsandharvest 有两份文件本身不是合法 JSON（尾部多一段），解析后再写出会改坏它们。
 - 每份文件记录提取时的 sha1。一致时要求每条映射至少命中一次，落不下就直接失败。不一致说明上游改过，
   落不下的逐条列出，命中率低于下限同样失败。
+- 只按最新版的 jar 生成，产物发给所有版本。旧版 jar 里字节不同的文件，在该版
+  `versions/<版本>/pack_overrides.json` 的 `literal` 里登记，构建该版时取该版的 jar 重套同一份映射
+  （见 gen_pack_overrides.py）。
 
 用法:
     python3 scripts/gen_literal_books.py <mods 目录>
@@ -34,6 +37,22 @@ MAPS = SRC / 'books' / 'literal'
 MIN_HIT = 0.90
 
 
+def render(raw, info):
+    """把一份映射套到上游文件的字节上，返回 (改写后的文本, 套不上的原文列表)。"""
+    text = raw.decode('utf-8-sig')
+    # JSON 文件按带引号的整串替换，引号限定了字段值的边界，不会改到别的字符串。
+    # XML 等没有这层边界，用 raw 模式原样替换，由映射自己写足上下文
+    plain = info.get('raw', False)
+    lost = []
+    for en, zh in info['t']:
+        needle, sub = (en, zh) if plain else ('"%s"' % en, '"%s"' % zh)
+        if needle in text:
+            text = text.replace(needle, sub)
+        else:
+            lost.append(en)
+    return text, lost
+
+
 def main(mods_dir):
     if not MAPS.is_dir():
         print('（没有 %s，跳过）' % MAPS)
@@ -48,25 +67,17 @@ def main(mods_dir):
             raw = jars.read(rel)
             if raw is None:
                 continue                       # 这一版没有这个模组
-            text = raw.decode('utf-8-sig')
             strict = books.sha1(raw) == info['sha1']
             if not strict:
                 drift.append(rel)
-            # JSON 文件按带引号的整串替换，引号限定了字段值的边界，不会改到别的字符串。
-            # XML 等没有这层边界，用 raw 模式原样替换，由映射自己写足上下文
-            raw = info.get('raw', False)
-            for en, zh in info['t']:
-                n_all += 1
-                needle, sub = (en, zh) if raw else ('"%s"' % en, '"%s"' % zh)
-                if needle in text:
-                    text = text.replace(needle, sub)
-                    n_ok += 1
-                elif strict:
-                    sys.exit('❌ %s 的一条映射套不上，但上游文件与提取时逐字节相同。\n'
-                             '   这是本脚本自己的 bug。\n'
-                             '   原文: %r' % (rel, en[:80]))
-                else:
-                    miss.append((rel, en[:60]))
+            text, lost = render(raw, info)
+            if strict and lost:
+                sys.exit('❌ %s 的一条映射套不上，但上游文件与提取时逐字节相同。\n'
+                         '   这是本脚本自己的 bug。\n'
+                         '   原文: %r' % (rel, lost[0][:80]))
+            n_all += len(info['t'])
+            n_ok += len(info['t']) - len(lost)
+            miss.extend((rel, en[:60]) for en in lost)
             # assets/ 可以由资源包覆盖。data/ 只能由数据包覆盖，
             # 用整合包自带 KubeJS 的 kubejs/data
             t = (PACK / rel) if rel.startswith('assets/') else \

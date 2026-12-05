@@ -1387,6 +1387,104 @@ def _m71(tmp, tree):
     return rc != 0 and '匹配剔除记录' in out
 
 
+# ── 写死正文的书按版本重套 ──────────────────────────────────────────
+#
+# gen_literal_books.py 只按最新版的 jar 生成。Ars Nouveau 5.13.3 给 frantastic_tome 加了一个运动类型，
+# 不登记的话 7.0–8.2 拿到的是 5.13.3 起的配方数据。versions/<版本>/pack_overrides.json 的 literal
+# 取该版 jar 里的原件重套映射。取不到 jar、原件对不上登记、映射套不上、套出来与公共树相同，都必须失败。
+_LIT_REL = 'data/demo/recipe/tome.json'
+_LIT_OLD = '{"name": "Storm", "x": 1}\n'
+_LIT_SHA1 = hashlib.sha1(_LIT_OLD.encode('utf-8')).hexdigest()
+
+
+def _lit_fixture(tmp, ent=None, pairs=(('Storm', '风暴'),),
+                 public='{"name": "风暴", "x": 2}\n', register_jar=True, mapped=True):
+    """该版 jar 里是旧原件，公共树是按新原件套出来的那份。jar 预先放好，不联网。"""
+    r, _ = _po_fixture(tmp)
+    for f in ('gen_literal_books.py', 'books.py', 'paths.py', 'fetch_one_jar.py', 'fetch_pack.py'):
+        shutil.copy(ROOT / 'scripts' / f, r / 'scripts')
+    mods = r / 'build/packsrc/9.9/mods'
+    mods.mkdir(parents=True)
+    jar = mods / 'demo-1.0.jar'
+    with zipfile.ZipFile(jar, 'w') as z:
+        z.writestr(_LIT_REL, _LIT_OLD)
+    body = jar.read_bytes()
+    jars = {}
+    if register_jar:
+        jars['demo-1.0.jar'] = {'projectID': 1, 'fileID': 2, 'size': len(body),
+                                'sha256': hashlib.sha256(body).hexdigest()}
+    (r / 'versions/db/9.9').mkdir(parents=True)
+    (r / 'versions/db/9.9/jars.json').write_text(json.dumps({'jars': jars}), encoding='utf-8')
+    maps = r / 'src/books/literal'
+    maps.mkdir(parents=True)
+    files = {_LIT_REL: {'sha1': '0' * 40, 't': [list(x) for x in pairs]}} if mapped else {}
+    (maps / 'demo.json').write_text(json.dumps({'files': files}, ensure_ascii=False),
+                                    encoding='utf-8')
+    target = r / 'tree/kubejs' / _LIT_REL
+    if public is not None:
+        target.parent.mkdir(parents=True)
+        target.write_text(public, encoding='utf-8')
+    if ent is None:
+        ent = {'jar': 'demo-1.0.jar', 'sha1': _LIT_SHA1, 'why': '旧版的 x 是 1'}
+    (r / 'versions/9.9').mkdir(parents=True, exist_ok=True)
+    (r / 'versions/9.9/pack_overrides.json').write_text(
+        json.dumps({'literal': {_LIT_REL: ent}}, ensure_ascii=False), encoding='utf-8')
+    return r, target
+
+
+@missing_case('literal 生效 → 公共树那份换成该版原件套映射的结果，并打印个数')
+def _m72(tmp, tree):
+    r, f = _lit_fixture(tmp)
+    rc, out = _po_run(r)
+    return (rc == 0 and f.read_text(encoding='utf-8') == '{"name": "风暴", "x": 1}\n'
+            and '重套写死正文的书 1 个' in out)
+
+
+@missing_case('literal 取不到该版的 jar → 必须失败，不许退回公共树那份')
+def _m73(tmp, tree):
+    rc, out = _po_run(_lit_fixture(tmp, register_jar=False)[0])
+    return rc != 0 and '取不到这一版的' in out
+
+
+@missing_case('literal 该版原件的 sha1 与登记不同 → 必须失败')
+def _m74(tmp, tree):
+    ent = {'jar': 'demo-1.0.jar', 'sha1': '1' * 40, 'why': 'w'}
+    rc, out = _po_run(_lit_fixture(tmp, ent=ent)[0])
+    return rc != 0 and '登记的是' in out
+
+
+@missing_case('literal 有一条映射在该版原件里套不上 → 必须失败')
+def _m75(tmp, tree):
+    pairs = (('Storm', '风暴'), ('Only In New', '只在新版'))
+    rc, out = _po_run(_lit_fixture(tmp, pairs=pairs)[0])
+    return rc != 0 and '套不上' in out
+
+
+@missing_case('literal 套出来与公共树相同 → 必须失败（登记已过期）')
+def _m76(tmp, tree):
+    rc, out = _po_run(_lit_fixture(tmp, public='{"name": "风暴", "x": 1}\n')[0])
+    return rc != 0 and '白写' in out
+
+
+@missing_case('literal 没写 why → 必须失败')
+def _m77(tmp, tree):
+    ent = {'jar': 'demo-1.0.jar', 'sha1': _LIT_SHA1, 'why': ' '}
+    rc, out = _po_run(_lit_fixture(tmp, ent=ent)[0])
+    return rc != 0 and '没写 why' in out
+
+
+@missing_case('literal 登记的文件在 src/books/literal/ 里没有映射 → 必须失败')
+def _m78(tmp, tree):
+    rc, out = _po_run(_lit_fixture(tmp, mapped=False)[0])
+    return rc != 0 and '应恰有一份' in out
+
+
+@missing_case('literal 的目标不在公共树 → 必须失败，不许由版本层新增')
+def _m79(tmp, tree):
+    rc, out = _po_run(_lit_fixture(tmp, public=None)[0])
+    return rc != 0 and '版本层不许新增' in out
+
+
 def run_missing(name, fn):
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)

@@ -4,5 +4,12 @@
   "books-8.3": {
    "why": "7.2 的 Railcraft Reborn 1.2.10 里，铁路重生手册高速轨道页的英文与 7.0–8.3 相同（1.2.10 与 1.2.12 逐字节一致）。1.2.16 起这一页加了斜坡减速的说明，删去了末尾一句，导览书按最新版的 jar 生成，发到本版与本版英文不符。这一层是按 1.2.10 英文译的中文页，译文取自 atm10sky-zh-cn 的 books-2.3.1。"
   }
+ },
+ "literal": {
+  "data/ars_nouveau/recipe/tomes/frantastic_tome.json": {
+   "jar": "ars_nouveau-1.21.1-5.12.1.jar",
+   "sha1": "4315685d87cdb3730c26703deb80cc7ba0b5c4e4",
+   "why": "7.2 的 Ars Nouveau 5.12.1 里，这份配方与 7.0–8.2 相同（5.11.5 到 5.13.1 逐字节一致）。8.3 起的 5.13.3 在 linger 的 trailEffect 里加了运动类型 ars_nouveau:gravity_field。写死正文的书按最新版的 jar 生成，不登记的话本版拿到的是 8.3 起的配方数据。"
+  }
  }
 }
