@@ -5,34 +5,21 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """主菜单按钮图上的中文文字生成器。
 
-ATM 的主菜单按钮把文字烤进了 PNG（996×234，FancyMenu 直接贴图），
-语言文件够不着，只能重绘。本脚本负责「擦掉文字区、重新写中文」这一步。
+ATM 的主菜单按钮把文字画在 PNG 里（996×234，FancyMenu 直接贴图），语言文件处理不了，只能重绘：
+擦掉文字区，写上中文。擦除矩形是常量，所以脚本可以重复运行，不会越擦越多。
 
-## 为什么要有这个脚本
+常量对 14 张图逐像素量过：
+- 文字区 x[280..900] y[50..143] 内只有文字，矩形外一圈是纯背景色。左边的圆形图标止于 x≈250，
+  下划线从 y≈146 起（akliz 是 153），都不在矩形内。
+- 该区域背景是纯色（灰态 #DFE0E1 / 高亮态 #CECFD1），直接填色即可擦除。
+- 文字是实心单色，区域内最深的像素就是该图的文字色（模组为橙、Akliz 为红，其余近黑）。
 
-第一版是手工渲染的、没留脚本，字号字重要再调就无从下手。
-现在把参数固化在这里：擦除矩形是常量，所以脚本可以反复跑而不会越擦越多
-（不是去检测已有文字再擦，那样每跑一次都会啃掉一点边缘）。
-
-## 常量怎么来的
-
-对 14 张图逐像素量过：
-- 文字区 x[280..900] y[50..143] 之内只有文字，矩形外一圈是纯背景色。
-  左边的圆形图标止于 x≈250，下划线自 y≈146 起（akliz 是 153），都不在矩形内。
-- 背景在该区域是纯色（灰态 #DFE0E1 / 高亮态 #CECFD1），所以直接填色即可抹掉。
-- 文字为实心单色，取区域内最深的像素即该图的文字色（模组=橙、Akliz=红，其余近黑）。
-
-字号与字重：原先字高约 49px、常规字重，在游戏内实际显示尺寸下偏小偏淡。
-现为 Hiragino Sans GB **W6**（比原来粗一档）、字高 **62px**（+27%），底边仍锚在 y=132
-（与下划线的间距不变）。
-
-水平位置改为统一居中于下划线（x[236..888] 的中点 562）。第一版是逐图沿用英文原文的
-中心，结果 2 字标签（选项/退出）与 4~5 字标签（单人游戏/租用服务器）中心相差近 60px。
-字放大后这个错位更明显，故一并对齐。
+字体为 Hiragino Sans GB W6，字高 62px，底边锚在 y=132（与下划线的间距不变）。水平方向统一居中于
+下划线（x[236..888] 的中点 562），让 2 字与 4~5 字的标签中心对齐。
 
 用法:
     python3 scripts/gen_menu_buttons.py            # 重新生成 14 张
-    python3 scripts/gen_menu_buttons.py --check    # 只校验尺寸/未越界，不写文件
+    python3 scripts/gen_menu_buttons.py --check    # 只校验尺寸和是否越界，不写文件
 """
 import os
 import shutil
@@ -47,8 +34,8 @@ except ImportError:
 from paths import COMMON
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = COMMON / 'config' / 'fancymenu' / 'assets'
-# 按钮图是就地重绘的：擦掉文字区再写中文。所以必须先有整合包的原图。
-# 成品不入 git（见 .gitignore），本地/CI 跑之前从整合包拷一份干净的过来。
+# 按钮图在原图上重绘：擦掉文字区再写中文，所以要先有整合包的原图。
+# 成品不入 git（见 .gitignore），运行前从整合包复制一份干净的原图。
 PACK = Path(os.environ.get(
     'ATM_PACK_ROOT',
     '/Users/yumeka/Documents/minecraft/.minecraft/versions/All the Mods 10'))
@@ -56,12 +43,10 @@ PACK = Path(os.environ.get(
 
 
 def save_png(im, path):
-    """确定性写 PNG：参数一律显式给。
+    """确定性写 PNG：参数一律显式给出。
 
-    Pillow 的默认压缩级别/optimize 策略换个版本就可能变，写出来的字节跟着变，
-    于是产物哈希对不上而图其实一模一样，这种噪声会让「比 sha256」这件事失去意义。
-    显式钉死之后，字节只剩下栅格化这一个变量，而它由 toolchain.lock.json
-    里钉的 Pillow wheel（自带 freetype）决定。
+    Pillow 的默认压缩级别和 optimize 策略随版本变，同样的图会写出不同字节。显式固定后，
+    字节只取决于 toolchain.lock.json 里固定的 Pillow wheel（自带 freetype）。
     """
     im.save(path, format='PNG', optimize=False, compress_level=9)
 
@@ -80,9 +65,9 @@ def ensure_sources():
                 n += 1
     print('  已从整合包取回 %d 张按钮原图' % n)
 
-# 字体按顺序找第一个存在的，一律取中粗那一档。
-# 首选仓库里的 assets-src/fonts/bold.otf（思源黑体 Bold，OFL，跑 scripts/fetch_fonts.sh 取），
-# 这样 Linux 上的 CI 也能生成出逐字节相同的结果。macOS 自带字体只作为没取字体时的兜底。
+# 字体按顺序取第一个存在的，都用中粗一档。首选 assets-src/fonts/bold.otf（思源黑体 Bold，OFL，
+# 由 scripts/fetch_fonts.sh 下载），Linux 上的 CI 也能生成逐字节相同的结果。macOS 自带字体只在
+# 没有下载字体时使用。
 FONT_CANDIDATES = [
     (str(ROOT / 'assets-src' / 'fonts' / 'bold.otf'), 0),
     (str(ROOT / 'assets-src' / 'fonts' / 'bold.ttf'), 0),
@@ -113,9 +98,8 @@ BUTTONS = {
 }
 # GitHub / Reddit / Discord 等品牌按钮保持英文，不在此列
 
-# 本包自己加的两个按钮（首页最下方）：整合包里没有这两张原图，拿 ATM 自己的
-# GitHub 按钮当底稿，它左边的图标就是 GitHub logo，而这两个按钮也正是跳 GitHub，
-# 语义对得上，视觉也与首页其余按钮完全一致。只擦文字区、图标原样保留。
+# 本包加的两个按钮（首页最下方）：整合包里没有原图，用 ATM 的 GitHub 按钮当底图。左边的 GitHub
+# 图标与这两个按钮的跳转目标一致，视觉也与首页其余按钮一致。只擦文字区，图标保留。
 NEW_BUTTONS = {
     'hanhua_home':   ('github', '汉化包主页'),
     'hanhua_issues': ('github', '问题反馈'),

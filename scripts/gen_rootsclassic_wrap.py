@@ -3,12 +3,9 @@
 # atm10-zh-cn — All the Mods 10 简体中文汉化补丁「绿油油版」
 # Copyright (C) 2026 星野夢華 (Hoshino Yumeka)
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""根源经典教程书的正文：构建时按行宽预切，在断点插 ASCII 空格。
+"""根源经典教程书的正文：构建时按行宽预先切分，在断点插入 ASCII 空格。
 
-## 为什么要这么干
-
-RootsClassic 1.5.7 的 `ResearchPage.makeLines(String)` 是自己写的折行，字节码
-翻回来是这样：
+RootsClassic 1.5.7 的 `ResearchPage.makeLines(String)` 自己做折行，字节码还原如下：
 
     for (int i = 0; i < s.length(); i++) {
         sb.append(s.charAt(i));
@@ -23,33 +20,23 @@ RootsClassic 1.5.7 的 `ResearchPage.makeLines(String)` 是自己写的折行，
         else cur += w;
     }
 
-英文靠单词间的空格切得开。中文一个 ASCII 空格都没有，整段就是一个「词」，
-永远大于 160，于是整条画成一行冲出书页。这不是漏翻，是模组的折行算法碰上中文
-就失效，跟 CC 终端画不出汉字、blockui 不认 textalign 是同一类：病在上游，
-但只有我们能绕。
+它只在 ASCII 空格处切词。中文没有 ASCII 空格，整段是一个「词」，宽度总是超过 160，整段画成一行
+超出书页。
 
-## 绕法
+所以往中文里插 ASCII 空格。`makeLines` 把空格算进前一个词，也就是该行最后一个词，行尾的空格看不见。
+把每段预先切成刚好一行宽的块，块之间插一个空格，模组切出的行就与这里算的一致，没有多余空隙。
 
-唯一的杠杆是往中文里插 ASCII 空格。关键在于空格落在行尾就是看不见的：
-`makeLines` 把空格算进它前面那个词，而那个词正是该行最后一个。所以只要把每段
-预切成一个个「刚好一行宽」的块、块之间插一个空格，模组照着切出来的行就跟我们
-算的一模一样，视觉上没有任何多余空隙。
+每行连同行尾空格必须 ≤ 160px：模组先加宽度再判断 `> 160`，等于 160 不换行。所以行内容的预算是
+160 − 空格(6) = 154。
 
-要让这条成立，必须保证每一行连同行尾那个空格 ≤ 160px：模组是先加宽度再判
-`> 160`，等于 160 不会换行。所以行内容的预算是 160 − 空格(6) = 154。
+正文只用到三类字符，宽度都往大了取（行可以排不满，但不能溢出）：
 
-## 宽度怎么来的
+  - CJK 与全角标点  9px    unifont 的全角字形，MC 里 advance 固定为 9
+  - ASCII           6px    原版位图字体里最宽的是 6
+  - 其余            9px    保守取值
 
-正文实测只用到三类字符，取值都往大了算（宁可行排不满，不可能溢出）：
-
-  - CJK 与全角标点  9px    unifont 的全角字形，MC 里 advance 固定 9
-  - ASCII           6px    原版位图字体里最宽的也就 6
-  - 其余            9px    保守
-
-本包自带的那几个字形 provider（CJK 标点 / 二字线 / 省略号）在这 81 条正文里
-一个都没用到（跑 rcchars 核过），所以不必去算它们的 advance。将来正文里
-真出现了，`WIDE` 这条按 9 估仍然偏小的话会溢出，所以下面的自检把每一行都
-重新按模组的算法量一遍，量出来超 160 就直接报错，不会静默发出去。
+本包自带的字形 provider（CJK 标点、二字线、省略号）在这 81 条正文里没有用到（用 rcchars 核对过）。
+以后用到时，`WIDE` 按 9 估计如果偏小会溢出，所以下面的自检按模组的算法重新量每一行，超过 160 就报错。
 
 用法:
     python3 scripts/gen_rootsclassic_wrap.py
@@ -67,10 +54,9 @@ KEY = re.compile(r'\.page\d+info$')
 
 MOD_LIMIT = 160          # ResearchPage.makeLines 里的常数
 
-# 160 是从下面这几份 jar 的字节码里逐份读出来的（sipush 160，紧跟着 if_icmple）。
-# 模组一升级这个数就可能变，而变了之后这里算出来的行宽全是错的、还不会有人发现。
-# 所以把它钉到版本库已经记着的那些 jar 上：出现没登记过的 jar 就红，逼人回去重读一次
-# 字节码再往这里加。不许只因为「又升了一版」就把新 sha 填进来，填之前必须真读。
+# 160 是从下面这几份 jar 的字节码里逐份读出的（sipush 160，后面紧跟 if_icmple）。模组升级后这个数
+# 可能变，行宽会全部算错且不报错。所以只认这里记录的 jar，出现没登记的 jar 就失败。
+# 新 jar 要重新读字节码确认后才能加进来。
 JAR_PREFIX = 'rootsclassic'
 VERIFIED_JARS = {
     # fileID: sha256
@@ -147,7 +133,7 @@ def check_jar_pinned():
             if name.lower().startswith(JAR_PREFIX):
                 seen[p.parent.name] = (name, meta.get('sha256'), meta.get('fileID'))
     if not seen:
-        raise SystemExit('❌ versions/db/*/jars.json 里找不到 %s——没法确认 makeLines '
+        raise SystemExit('❌ versions/db/*/jars.json 里找不到 %s，无法确认 makeLines '
                          '的行宽常数还是不是 %d' % (JAR_PREFIX, MOD_LIMIT))
     bad = {v: s for v, s in seen.items()
            if VERIFIED_JARS.get(s[2]) != s[1]}
@@ -157,11 +143,11 @@ def check_jar_pinned():
             '读一遍\n'
             '   （javap -c elucent/rootsclassic/research/ResearchPage.class，'
             '看 makeLines 里 if_icmple 前面那个 sipush）\n'
-            '   读出来确实还是 %d，才把它加进 VERIFIED_JARS；不是就改 MOD_LIMIT。\n'
+            '   读出来仍是 %d，才把它加进 VERIFIED_JARS。不是的话改 MOD_LIMIT。\n'
             '   已登记：%s\n   没登记：%s'
             % (MOD_LIMIT, MOD_LIMIT,
                '、'.join('fileID %d' % f for f in sorted(VERIFIED_JARS)),
-               '；'.join('%s→%s' % (v, s) for v, s in sorted(bad.items()))))
+               ' / '.join('%s→%s' % (v, s) for v, s in sorted(bad.items()))))
     return seen
 
 
@@ -170,7 +156,7 @@ def main():
     pinned = check_jar_pinned()
     p = PACK / LANG
     if not p.is_file():
-        raise SystemExit('❌ 出货树里没有 %s——先跑 assemble.py' % LANG)
+        raise SystemExit('❌ 出货树里没有 %s，先运行 assemble.py' % LANG)
     d = json.loads(p.read_text(encoding='utf-8'))
 
     done = skipped = 0
@@ -179,21 +165,20 @@ def main():
     for k, v in d.items():
         if not KEY.search(k) or not isinstance(v, str):
             continue
-        # 已经切得开就不动。这一条同时管两件事：短到本来就不满一行的，
-        # 以及已经跑过一遍的，否则重复跑会一层层往里加空格。
+        # 已经能切开的不处理：本来就不满一行的短文本，以及处理过的文本（否则重复运行会一层层加空格）。
         if all(width(ln) <= MOD_LIMIT for ln in make_lines(v)):
             skipped += 1
             continue
         lines = wrap(v)
         out = ' '.join(lines)
         got = make_lines(out)                      # 自检①：模组会切成我们算的那些行
-        # 行尾那个空格模组是算进词里的，会跟着留在行末，屏幕上看不见，比对时去掉
+        # 行尾的空格被模组算进词里，会留在行末，屏幕上看不见，比对时去掉
         if [x.rstrip(' ') for x in got] != lines:
             raise SystemExit('❌ %s：模组切出来的行与预期不一致\n  预期 %r\n  实际 %r'
                              % (k, lines, got))
         for ln in got:                             # 自检②：每行不许超（行尾空格已含在里面）
             if width(ln) > MOD_LIMIT:
-                raise SystemExit('❌ %s：这一行 %dpx，超过 %dpx —— %r'
+                raise SystemExit('❌ %s：这一行 %dpx，超过 %dpx：%r'
                                  % (k, width(ln), MOD_LIMIT, ln))
         widest = max(widest, max(width(x) for x in got))
         if len(got) > most[1]:
