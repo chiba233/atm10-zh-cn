@@ -84,6 +84,7 @@ python3 scripts/gen_upstream_patches.py "$UPROOT" "$TREE" "$MC"
 # 资源包译文按命名空间和键索引，各版本通用。例外是 versions/<版本>/pack_overrides.json：
 # 同一个键在两版里参数个数不同时，一份中文对不了两版。
 python3 scripts/gen_pack_overrides.py "$MC" "$TREE"
+python3 scripts/gen_quest_banner_overrides.py "$UPROOT" "$TREE" "$MC"
 # 任务书缺图按版本判断：ATM 从 8.1 起自带 create_shaft.png，7.0–8.0 没有。
 # 版本中立的树里照样画了（老版本要用），这里按该版官方文件剔除，不覆盖上游。
 python3 scripts/gen_missing_questpics.py --prune "$UPROOT" "$TREE"

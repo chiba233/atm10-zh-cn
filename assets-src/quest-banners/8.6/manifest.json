@@ -1,0 +1,1775 @@
+{
+  "aether/aether_mobs.png": {
+    "source_sha256": "2e0ff4b7a9843fff10f3308abbd6ff4583480de25ce2c6c2c3d2545eeb3274ae",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "1de3f5a0cd58672887106cdb1b2f09c836e8a6dba8b556e2e6a63cd09e57e2d5",
+    "text": "生物"
+  },
+  "aether/aether_queen.png": {
+    "source_sha256": "a70d25b2aa842bd990aa9e35e7bb6565e1d8f12ae84e3a649f0231ba41d6d760",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "9e87545b45d7fbd9098e6fa5936485a91600a9f7aa78adae64007d008da706f6",
+    "text": "武神女王"
+  },
+  "aether/aether_slider.png": {
+    "source_sha256": "16332f91021c852b630e98a6ec0362e2e62f70231a1858b0631f03ddc6120f5a",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "8b90f45a90d395abe79a04001c07ae93c7e299d1b05fbecc7af81b2c598d2fac",
+    "text": "滑行魔石"
+  },
+  "aether/aether_spirit.png": {
+    "source_sha256": "b595f7d1050bbc0aaeda033824aab1d74c8932a5aa7f78e37761c8dba7ddbb69",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "8b74b5d57a7f8c17dc34dd2e0d83e2b74caf74580fee135a82a3c0e3f278a797",
+    "text": "烈阳巨灵"
+  },
+  "aether/aether_title.png": {
+    "source_sha256": "f25ec6f9e627d634e81b13291f698efb986480acc43c14b0ad868a9dff92e314",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "e8ea56230d4bf8c076d54c08752fe635c2d3dc4da701d3d798255b0ee4754ddd",
+    "text": "天境"
+  },
+  "aether/aether_tools.png": {
+    "source_sha256": "bca0196154dee3a78f708e5b601507ef2e6dd7dddaa8d67b0b769b0dbe2a1b01",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "baaab66d41b3febade6cd38c2c8e24c31edbe9db106c610300966121bedc15d8",
+    "text": "工具"
+  },
+  "allthemodium/all_title.png": {
+    "source_sha256": "ce946e9ffd5b9ce207b674cbce337491a6da0cb94492e41df7cfa97ff3ddfb44",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "f197f9ff6aac3139660df017f9431a257ce4874c0d56179c5fe14fb7b0378cc0",
+    "text": "第二章"
+  },
+  "apothic/apotheosis_gear.png": {
+    "source_sha256": "01dbbb996a64c887efb3967a6bc1ba9a2b785fd732635066c6025c777b6b0258",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "10c9ebb68c9da22776f71f187307b6a73df96a3a2cbca93ac3289f6555d78332",
+    "text": "神化\n装备"
+  },
+  "apothic/enchant_arcana.png": {
+    "source_sha256": "adb066afe6f396b77c1666a2af061c6fd8eb902df9ed7c39041b215ee54709cc",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "a61b17689eee5d43372e8d3095404fd0960c1641373a541aaa88f708f63a8341",
+    "text": "阿卡那"
+  },
+  "apothic/enchant_eterna.png": {
+    "source_sha256": "908a0d15dda0d242f42c68544c0d2a675969e8d135bb61e11a17c207929e1d7f",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "a67f4b1d8c6c60916fdcc9b5cf73e359ad94cb15e64dfc100e18060e1199ea58",
+    "text": "位阶"
+  },
+  "apothic/enchant_infusions.png": {
+    "source_sha256": "641a19c84b97f411e62355c46415d8096483bda3d3cee3d59be43f4af4989066",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "563b19b58e5b2f664f77ec830320a614bde9a81cd9e131f055f92cd4602d179f",
+    "text": "灌注"
+  },
+  "apothic/enchant_quanta.png": {
+    "source_sha256": "42b86da51a71cfcd84db0883dd34892dc907a75cefe136eef87b9bc89b4aba30",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "1e8568e8c1ba269b1cf0950e032d133f928b209fb22f26ec1218088ed63de440",
+    "text": "量子化"
+  },
+  "apothic/gear_sigils.png": {
+    "source_sha256": "c00e0d8ed9fc49d5f20997eace63f4d92e3521e95aad665913a060a7652bed17",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "4c47d48bb2621388112885214daf867ea5bca2416f86a091ded1d9c12de0de25",
+    "text": "印记"
+  },
+  "apothic/gear_tiers.png": {
+    "source_sha256": "27ccfbeb80394eb7739dc7d96d6fddb362bb9962b84b1c99199e25e2c8757e0f",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "06020fae69fa86cf6934d2e6f60627ae79b387e59751541615326a20374c05a8",
+    "text": "世界层级"
+  },
+  "apothic/logo.png": {
+    "source_sha256": "7008d3d7fea0a719030e5d4946458b77654182b92ccb0aab31222f190f2c16d0",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "cd76bfafcb33f826956c1683baeb1c854da6c4b0163b922591c971ad4381bf4b",
+    "text": "神化\n附魔"
+  },
+  "apothic/other_spawners.png": {
+    "source_sha256": "ab7ad818a21831f6eee9781b4104c78040b185f64cbffdf883c2e461a84f81ed",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "54423d49391d2d7903d633b8733e1104c0cdff4f8d9d9b167c04e93d491a82c5",
+    "text": "其他刷怪笼"
+  },
+  "apothic/spawn_eggs.png": {
+    "source_sha256": "73f13a8e2673ba2c1fcc81003085722c80838ad6ac1ce6d0436abc9a2cd5aaba",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "b9ac08bb86e69b49f3f2b93746a4ce16a1fc00505714fda0b1319d416b9b6073",
+    "text": "刷怪蛋"
+  },
+  "apothic/spawners_title.png": {
+    "source_sha256": "38fbd18ba9e8508eaad4972bd255d93937c54676954d9214ba38c6f5d96b3159",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "1022a18bf74cf7e0cd84fe6862d77d066946251532b5f0128d3e234476e9e873",
+    "text": "神化\n刷怪笼"
+  },
+  "ars/ars_nouveau_title.png": {
+    "source_sha256": "7ccb43ec27bac5dca562c3fb119df67567bbcc6a36a06a3b284d7ee36a7b21fb",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "8f2083764826d79220c7d27bd62b7fe3a5e4dd92d5f148d59a4c9e450b8422dc",
+    "text": "新生魔艺"
+  },
+  "artifacts/artifacts_belt.png": {
+    "source_sha256": "00c7b6096cac7ab035be604688723c012d00f0e920208a859e86975c79151c9a",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "55e207f9234e37534dcad7a984024ee6eaca410558890042c3507b09387427c2",
+    "text": "腰带"
+  },
+  "artifacts/artifacts_hands.png": {
+    "source_sha256": "977eac1bde0a92a1796a41680204ab760a1e6610eb216a711e2a46fee7e11d5b",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "397eeb43341a30a014ad272f2914fcdf1d3942c68177871b3a570d7e13284ba1",
+    "text": "手饰"
+  },
+  "artifacts/artifacts_necklace.png": {
+    "source_sha256": "a702d0cef584ee5971cf14b3189525aa25ee34324a2b2ab907962979b972e256",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "e64f3c520265763cfccde411ee3ac609c465a1f02fc7effb6c7de2c92f6e7269",
+    "text": "项链"
+  },
+  "artifacts/artifacts_title.png": {
+    "source_sha256": "d8933835db28fb6fbe32098cb49d8b9dfd61b699572c52b7f1974c68ec66d102",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "33e4b1da2f31c54fc4d32a8936c1d0d335204b4091eb5da5ffb9539ac4c56d51",
+    "text": "奇异饰品"
+  },
+  "artifacts/feet_olyfans.png": {
+    "source_sha256": "f087639e9b6834d9a95aa44fea7ea5e4fdd620225c4c86aecc390933fedec640",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "693c4d462e30c556d07e8b6471855efda086b58bcc6807695ded562d42a3497a",
+    "text": "足部"
+  },
+  "aurora/aurora_title.png": {
+    "source_sha256": "48a1633c5867e5f3036f4e6854b18135f74e449141b3e01c4fc0eb7d8ab4ca3a",
+    "offset": [
+      4,
+      3
+    ],
+    "rgba_sha256": "cf50b78b5b3f5c1e13d3e918d2fbc1203e4f535ca7fd0add7d1c93f032258386",
+    "text": "极光"
+  },
+  "basic_power/allthepower.png": {
+    "source_sha256": "ded7b3c4b429f2f3132e5ef717d29285d934fa29bad0edd6f7b718b435f1ac32",
+    "offset": [
+      125,
+      0
+    ],
+    "rgba_sha256": "83786a3de212c399e291e4e0a29ca6a0a5a6849b40ed52ae1c808570416d56ec",
+    "text": "基础能量"
+  },
+  "basicarmor/armor_colors.png": {
+    "source_sha256": "bf0041a1f16a119afcfaa678fa5b9b8fc600f44cd68ad4d6e24b7996ac1aa8f7",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "8932e46390ba13ac211ef8edede121439bb6fe55153e8e1da41624568f93e392",
+    "text": "纹饰颜色"
+  },
+  "basicarmor/armor_title.png": {
+    "source_sha256": "b4cbb1f327539c194297a35d086aac353f3bfc4594f602f329458751589c8efc",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "a772e83361e08cf3c020d8877a596802c27dfccbeea57e2c5d4aa0ca0f79cf4d",
+    "text": "基础护甲"
+  },
+  "basicarmor/armor_trims.png": {
+    "source_sha256": "355e0d9467db1f8b68841ef6ff27ee5b7310c940d1228d2332e99ab0f3635d24",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "8bc3ae064ac143961d717445aabf10cd4e816b4ab74fd7da5ccf30f779916000",
+    "text": "盔甲纹饰"
+  },
+  "bees/productive_bees.png": {
+    "source_sha256": "0a7852fe05b6a17d0443df6d2eea0c6ff700e2981b81f54bc30a6ccdc5c87776",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "d4927546433ace8616ef32e92b15b1372b94cf6a8f0c630697e37526913bf7bf",
+    "text": "资源蜜蜂"
+  },
+  "bounty.png": {
+    "source_sha256": "848efad69625022f9e122170b5a26aee7305db84273545750cd6d8ae7fca5144",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "d2710a232b5b4074fd54692e0c9d8eff8806ea1ee4aa14bbb7dbf64146e8da74",
+    "text": "悬赏板"
+  },
+  "building_tips/building_building.png": {
+    "source_sha256": "8ec506043cc771c1681f4db3c7313fa5d6c3e7c39c6c63ef53ec09d59166ca4f",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "97a4099e43bd6258c1003743e6434f16e5db72d4c807056106d1984a60dfe859",
+    "text": "建造"
+  },
+  "building_tips/building_tips.png": {
+    "source_sha256": "cb77bf889ff5b4ff099dfb15a0f23dcfe5665806f6fd998f414c20c11fd78105",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "0413323e17dad7215279e0a2232e5f6b309661834d0e21769b4114c3b3231eaf",
+    "text": "技巧"
+  },
+  "bumblezone/bumble_title.png": {
+    "source_sha256": "9e16bc7c58e6f7509b7f191883b3dfc243b816c4c7030f65f8a5a9308cc0a241",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "e6e39b484a371abfdd6756a34d95c4d74c35dc66995f9c0435a9973efc4c6b90",
+    "text": "蜜蜂领域"
+  },
+  "bumblezone/bumble_title_armor.png": {
+    "source_sha256": "ac36a3f6e0868963673cbdc70d6f30890c28b739020ea913c5d64d4bd35ac250",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "99cf7eff6fa3e6313d4b5a66bb048984a7b7cdbd1ad6b2f3c71e3dfb475a31c4",
+    "text": "护甲"
+  },
+  "bumblezone/bumble_title_mobs.png": {
+    "source_sha256": "d96561c1f32e1ebbced6f25c434d6811fb614d2c36ea868762a3e94392f0e905",
+    "offset": [
+      4,
+      3
+    ],
+    "rgba_sha256": "2cb51f83deac310fd66a0d83d0b75956443bf93093afe11303ba955f8dc94488",
+    "text": "生物"
+  },
+  "bumblezone/bumble_title_progression.png": {
+    "source_sha256": "ce517a5e1c0da91a4c3f2ba14556c8adcd64e7411fe13a7d6263f7de8744e717",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "c13227c9052ef9e7fea7807b0eea8492ec97023079e32924be9d1029a42486db",
+    "text": "进度"
+  },
+  "bumblezone/bumble_title_special.png": {
+    "source_sha256": "7cf43a3b5d5b762e0b71070e92c31cc08380a3afab05bbb48978d97facf7ce8b",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "b035f2c6ef5c240c77a7ec3e2ff309eb973f201e8c649f4c0bfab3609cce0948",
+    "text": "特殊"
+  },
+  "bumblezone/bumble_title_structures.png": {
+    "source_sha256": "34cc3a1b727799056adae7131586251c36451daf01b967609d6a70d19b8479f2",
+    "offset": [
+      4,
+      3
+    ],
+    "rgba_sha256": "79f52e2a48c81cae5742e1c50d702cc6d2c2d9ee85f9dfd29a31b2744f0f8f2c",
+    "text": "结构"
+  },
+  "bumblezone/bumble_title_tools.png": {
+    "source_sha256": "6dc99a45bd9d8505a0e913b01ec911c03ee5920a3b0cd47afca9b2fb7522dcc1",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "133267164e9c358e7eeac7b36e52614a2d8f92e13d19d8ab78cc5020b529f030",
+    "text": "工具"
+  },
+  "cataclysm/cataclysm_title.png": {
+    "source_sha256": "9331a317b7ba9b46d4f090a442847c501f5a666415c1c273f08d25dbc67bfc78",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "33a0b41257868f32bb19826b0b9db743ce9b086cedcb090ce6ea4814f4d4a90a",
+    "text": "灾变"
+  },
+  "cataclysm/cataclysm_title_guardian.png": {
+    "source_sha256": "8ed41d16e50e68748ce970ce24dd8b4ca7002fb9ada4b98c503434ecaed81e4c",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "460215ae4219c3e4fa6b85d9d246ad4e5286e1f183139fc178dbcf74869a8c66",
+    "text": "末影守卫"
+  },
+  "cataclysm/cataclysm_title_habinger.png": {
+    "source_sha256": "647dd217325be89149c1f5d914afa0264669716b87b21076c83ae7632ed41056",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "82980d0a6ccce7495456646a25baad36af180a97996801167efeae4773812b53",
+    "text": "先驱者"
+  },
+  "cataclysm/cataclysm_title_ignis.png": {
+    "source_sha256": "f90b267c8c36f87e7420a1b67d51510d5421146aa3706281aa8bfc5d2abcab0a",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "a19b99bd44101a188dd57b4475a474b0145dbeedf86ce573d8f812c1f13b35c2",
+    "text": "焰魔"
+  },
+  "cataclysm/cataclysm_title_items.png": {
+    "source_sha256": "b6c6747f30a8e434fc5b0d137c99b4aa5437d7a6cafd18d7ac59cc5158856d42",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "01aee6bcc2d0a70a8ad3425146042fb2d778cf47c74f67ae8d64bbcfd352c471",
+    "text": "组合物品"
+  },
+  "cataclysm/cataclysm_title_leviathan.png": {
+    "source_sha256": "8b08d0ad60002e5b046940cfa5c869cd9ed8ae06d4f95ea40d3e2d8d15aa1aa6",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "ab2b08787d0ea91c3575d7535e841cea39d995d077a98cdef8b81cdaa3d34562",
+    "text": "利维坦"
+  },
+  "cataclysm/cataclysm_title_maledictus.png": {
+    "source_sha256": "ff98f453341f0c5d7f038e15ff645593d82cb267c5402860cf8a0d66c89cbac0",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "e6446fb4f41e60f094f24cf0b83179c36e5e67725b6f5e846f858f1c49babdda",
+    "text": "咒翼灵骸"
+  },
+  "cataclysm/cataclysm_title_monstrosity.png": {
+    "source_sha256": "504b33380a744eca648430a0098ae0b0408f11607fd7de32458c5abb35631a65",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "15a1693057ec945f8f2755bb3366df92c8eb282cd739703d624685d195cf85b0",
+    "text": "下界合金巨兽"
+  },
+  "cataclysm/cataclysm_title_remnant.png": {
+    "source_sha256": "b4a09dcb42020635f414bdc101185caef5a2f6b5d9bdaa77a0f1035057f020f3",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "012a2319647ce7f9312276e5cf5a97369fec5bf805007431fa2b927f06612ac8",
+    "text": "远古遗魂"
+  },
+  "cataclysm/cataclysm_title_scylla.png": {
+    "source_sha256": "34304d8472bcdbe9a9af0c9daf1c6e0ba0f3b0b38ad8e5ef5b4420c301da34a5",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "41b24a557a16563291115a1843f843537fad4f93539c494f4c1a595c94115b6e",
+    "text": "斯库拉"
+  },
+  "chap2/atmstar_title1.png": {
+    "source_sha256": "5a03d4d6c63d620acef2cd556993377c5a532550f979e207923f02cf58e8f6b9",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "25da4999ece1a8d55ffd00248eccdc0dd894f101313263c3a6fe4829e4d083b5",
+    "text": "第三章"
+  },
+  "chap2/atmstar_title2.png": {
+    "source_sha256": "467b1b35b58fa8948115ac05790e76320bb56f8ec8814c753f38129e6d89f615",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "3af735052e56d23b70bacb883b2790bfb6055722421954c26832c1544a0acba1",
+    "text": "ATM之星"
+  },
+  "chap3/creative_chap4.png": {
+    "source_sha256": "af1d6a76f4e69ac2a11f505acc07431cf06657bb6f0f3847abb371f97fd2e780",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "31c6ef76df02123d31944d1d3ebe2d1ab0cd3cc9cf64afc3596598af7597e6ce",
+    "text": "第四章"
+  },
+  "chap3/creative_creative.png": {
+    "source_sha256": "64cbfea94c17c54182492a9e4ca1e1bc7ec4652d0f4be96255d1516d0cd97499",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "090d89c84402e89afdb8fa9aa571e60b619c502f0c95f2cc8c974ae270eb4c61",
+    "text": "创造"
+  },
+  "chap3/creative_items.png": {
+    "source_sha256": "f94c02eb847177ca3911d4f9ac723f7df21aa2331eed12d79133ac524115d723",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "f4e1fbf3b98157fe49425097a978f82844004283600a8297500829dd32da8c97",
+    "text": "创造物品"
+  },
+  "chap3/creative_star.png": {
+    "source_sha256": "b718bd2ca275ce9bb931f363d480b96694a54e63cacccd725af68b582e68296b",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "3eba85f77551fb15e89338e53e8f3719b82d05343996d99c7f1840909907d3b5",
+    "text": "ATM之星自动化"
+  },
+  "create/caddon_aquatic.png": {
+    "source_sha256": "f9e87d7d263c56282e5c14da117111566de289c3663d6bbf529ca9ff206876a7",
+    "offset": [
+      5,
+      3
+    ],
+    "rgba_sha256": "f08992638c8bfe8b7ec010435efeb76aca34f015f1b2b99294ecca6f2078e2cb",
+    "text": "瀚海雄心"
+  },
+  "create/caddon_ars.png": {
+    "source_sha256": "dddfdf35bf09a1ed70949aec3063697a3d01d58c68f93f9203b78f263470ac53",
+    "offset": [
+      4,
+      3
+    ],
+    "rgba_sha256": "012813bff61d1f7a002ae7248d69fdff7713ef7763fcdd41d3682749d05a5f0b",
+    "text": "新生魔艺造物"
+  },
+  "create/caddon_crafts.png": {
+    "source_sha256": "980b63942f7b543c9887f5ef82e628a8480d2a59b7c9548a8518d50d48b15905",
+    "offset": [
+      5,
+      3
+    ],
+    "rgba_sha256": "b6abfa69bce47e67e40ef36fd5f6044e5d5a33a65b7bdc9c82af1278d85c0ec8",
+    "text": "创想附加"
+  },
+  "create/caddon_dragon.png": {
+    "source_sha256": "5d06e0a14c90680ca5729bf422f30c5fc1939ddef5f8948b4f84847b2ea2f88b",
+    "offset": [
+      4,
+      3
+    ],
+    "rgba_sha256": "cc69f41cf7ab25e5497540275ff551b24b5db8084add0c4d98a80889c3f084d6",
+    "text": "龙+"
+  },
+  "create/caddon_enchantment.png": {
+    "source_sha256": "3a1ac1bff31bf768b395e92a924cfa0a5c44848439fc329dddc20c4802a4d9b3",
+    "offset": [
+      5,
+      3
+    ],
+    "rgba_sha256": "d258aa43971283f494b65235dc6efab88058c585fce0adb46433dccc40bf4a5d",
+    "text": "附魔工业"
+  },
+  "create/create_title.png": {
+    "source_sha256": "2140ac5e11b89a144aa187f68df2e617d0a9076d533673effe23d9d6ffc18c10",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "62c1b1c6c4bd4256fc2dfdb309c5e26ec865c91eb4821cfe2bc21994eeff8915",
+    "text": "机械动力"
+  },
+  "create/create_title_contrapt.png": {
+    "source_sha256": "9480c43f14552b256f6685641fc02459b821a984b4b0aa5033ca0ce05160fe9f",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "b05645adce40c732c6fc40b89f8fe93a585f3610c1956cfa4df5f64f742f0507",
+    "text": "装置"
+  },
+  "create/create_title_fluid.png": {
+    "source_sha256": "3c8a1dbd57870f99040d648ea6bc271c8121a5075f16ef5c226e6fadd866c03f",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "d062f8aee896065aca4f94575c498513430911e13135b6120ac7ebb5050d1c33",
+    "text": "流体物流"
+  },
+  "create/create_title_item.png": {
+    "source_sha256": "7307ab554eb6a4676a3d1a5d15138ad334d865b999ab8d55329d730a70d0cf74",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "b06e4741f5bfd35ce695432709cba9d3c88a73a2a717ec871abdc4b72f7d14a7",
+    "text": "物品物流"
+  },
+  "create/create_title_machines.png": {
+    "source_sha256": "e5367232aba5d1fcb54a2916ae91b3c44c1829189cd1bc8c4ce3a635beb424fe",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "3ed553abd847449f6f8b5b4cca82343275da40c94d5c0b629b28bed6c80ab474",
+    "text": "机器"
+  },
+  "create/create_title_power.png": {
+    "source_sha256": "3b46d05a82122509281afcd4a13bc48fe03c07efb6890f2c4ab3648bb9dd0a13",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "ae762e40a1e80591ef36c0ed5917225ae63df82a0edd114486ff544d79bfa17d",
+    "text": "旋转\n动力"
+  },
+  "create/create_title_tool.png": {
+    "source_sha256": "c1854835438853e9cee6b427f51350db564a76464a10ebefd5dbeb2c024bf860",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "aae6e1fdd2dd990e6aec0f2a37a8b63e86de7cb21f576355c1e179936e4f4cd1",
+    "text": "工具"
+  },
+  "create/create_title_trains.png": {
+    "source_sha256": "89e13374996d55aedaf1fbafb605e8828de1038db01da683f1651c2ed1102048",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "017d2b019fc16184885cc25ff03701264e56bf2eb23cb22b2827a7a42c5cfe00",
+    "text": "火车"
+  },
+  "deepndark/dnd_biome.png": {
+    "source_sha256": "1bb60d83269bb4ec901611ae9658c62b90b28af30faaf4469e520c1404a68e38",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "bd6494b9c56b6bf5b35dde5d1dec957cf0f03231b72d23b31f745e626f5b497b",
+    "text": "生物群系"
+  },
+  "deepndark/dnd_blocks.png": {
+    "source_sha256": "95f0fdf177607dca2b32a981c13fbf6dc0be72315de59d3ae427bcb48062aa99",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "9f2c7f8b931023040f3bc041282f17f9f06d97379d94b63b41400fe46e5d9482",
+    "text": "方块"
+  },
+  "deepndark/dnd_gear.png": {
+    "source_sha256": "f5628fa50c76b04e6bed1010055f6daad96b84627665d48a280dcbb40cbebf03",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "260bca395b2e96f6f9eb22a7964498443fc04d080caf990c8f16fa346cd6c9fa",
+    "text": "装备"
+  },
+  "deepndark/dnd_mobs.png": {
+    "source_sha256": "d99fba767f29d7a6dd5bf348b026add6f95c639ed1e70f0946f5e2ce71c37927",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "2a81972e50220394d032f83dd073648478dfca25754b53261effc86419b69c37",
+    "text": "生物"
+  },
+  "deepndark/dnd_plants.png": {
+    "source_sha256": "a71ac95bd0115309b5c2672ea02fc080cec17b5bb10f637e092359fd16bc0e1b",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "e924cb5a2e7b6f036bf810567afd0d4e013280a6ba5765a91efa7b5aff4445bc",
+    "text": "植物"
+  },
+  "draconic/draconic_title.png": {
+    "source_sha256": "402edbdcc1f50f4c34338f1f94b33ef67d2d340f64df7c4c3f9686ad5519e551",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "46d2b26c929d20b3e6fc205c9637ac71a1bba6b5dcc54aae07da2809878d70b5",
+    "text": "龙之\n进化"
+  },
+  "eternal/starlight_armor.png": {
+    "source_sha256": "363b98e68cff7ed5d45039e4062509eb3984565d3733e7961b810ff1c982934e",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "da384d91afc0c9b807f14d1c186ad040b438eb9a616825d26518e6e229d088b6",
+    "text": "护甲"
+  },
+  "eternal/starlight_bosses.png": {
+    "source_sha256": "311c81ecb510bf834a095b6edf971d3e6ac47b43e0222d097a82cd990f70e5ba",
+    "offset": [
+      4,
+      3
+    ],
+    "rgba_sha256": "01de88dc70fc2257b14b6bd6950b2f5e7f0e186f27426be4cdb5fbda227d4493",
+    "text": "首领"
+  },
+  "eternal/starlight_items.png": {
+    "source_sha256": "364548e46f3b5664d4192bf80a638fd9628b20c9345bf242c7f63fe0f94816d3",
+    "offset": [
+      4,
+      3
+    ],
+    "rgba_sha256": "0c6f73f72e1006371391e64fc3dffdb09e81d9a50011769c6577c16b119e113a",
+    "text": "独特物品"
+  },
+  "eternal/starlight_title1.png": {
+    "source_sha256": "11c6d962dbc131950ee212df1d802f6f415941a0cd956b8ff0dfa20d830da58c",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "265738f33d29ca818093072d21b6434f4f890332e7a20b894be7491389e1f52b",
+    "text": "永恒"
+  },
+  "eternal/starlight_title2.png": {
+    "source_sha256": "9c73e9e6a0d17b34018de15c4d87b6e9dc23889afe7dda49b2fe58867e5f1a98",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "bf7302cd11ceb72ccddcf1780d5028c92abf3518ef6124854feb14be1d607759",
+    "text": "星光"
+  },
+  "eternal/starlight_tools.png": {
+    "source_sha256": "b163eaccfdd992fe332015937355adc87bd1f38d57e50085381986dc71f5deb2",
+    "offset": [
+      4,
+      3
+    ],
+    "rgba_sha256": "83506dd6c6053d0ebdc56aa55ae96d387f7b93b8ba9c9eba5adc7d40ca8b8218",
+    "text": "工具"
+  },
+  "extended_advanced_ae/title.png": {
+    "source_sha256": "31e28497ec9937b651d017024ce8139404047f3724141959d4225c0767637d48",
+    "offset": [
+      22,
+      27
+    ],
+    "rgba_sha256": "22761e16b024254dfd2720bfcfe19b030463ef26460ee493df71beae5fe81538",
+    "text": "拓展AE\n与高级AE"
+  },
+  "extremereactors/title2.png": {
+    "source_sha256": "ee90a435e9510435d1f6196fcefe8605080f8563857e9871cc423fad4c002638",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "67d5163e28e53707cc871cb38247fc1608ce67866843b4dd12077cd432c6fb96",
+    "text": "极限反应堆"
+  },
+  "food_and_farming.png": {
+    "source_sha256": "b16445023b182eb8a74e8ece2d9c5c8981e4aca8acded7bc9432de2f1410bfc6",
+    "offset": [
+      93,
+      0
+    ],
+    "rgba_sha256": "cbc3199f2b8566172ed70022150ba5e2955124e8318b59c346e7e3cf000cb10c",
+    "text": "食物与耕种"
+  },
+  "forbidden/forbidden_automatic.png": {
+    "source_sha256": "f16ef57a23814a4012e9f5ca54ab8031396c1c7c87e82dc556bfdff72a34a25a",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "819df561c596a00c285d30b23cbda293482d3e3378a884177f9fcc1ff26f3e7b",
+    "text": "自动化锻炉"
+  },
+  "forbidden/forbidden_title.png": {
+    "source_sha256": "b57850c6ffda87e56ec2b1ce92c96e11157dec0ca2ec9fe490d85ae31c08958e",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "828939a5549e07ed242026e7de1ba32ee80517783d2cd59cd8490c48283918d7",
+    "text": "禁忌与奥秘"
+  },
+  "forbidden/forbidden_title_clibano.png": {
+    "source_sha256": "a39ee8953f58431232c13efc3536e7ba071a891b2b3a0711af38c76a4029edb9",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "184cf276233340ccddb9f424ab925d6a1d5d2b0ed6126483e428086cd958a4a5",
+    "text": "炽炉"
+  },
+  "forbidden/forbidden_title_relics.png": {
+    "source_sha256": "6c2b0b68e2de42b01800caa4f7f9c97e47d40fddd0d5efe040a4aa83f2264741",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "691ba9b00e462b5cd677669b341a7fe7edb388eb2b90a27f8be58a6eeb4c0e37",
+    "text": "遗物"
+  },
+  "forbidden/forbidden_title_tier1.png": {
+    "source_sha256": "af97e2c3f31a0c5d0af059b336d7d9a8992f44aaa70f960616dffa6182fa5368",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "2f15382a5ecc0772988acd9876c15e7a7ce188934a6a97f7eb7eba90ba4fdc37",
+    "text": "第一阶"
+  },
+  "forbidden/forbidden_title_tier2.png": {
+    "source_sha256": "22c781f3e0d4bf9c6cc75bc14261b2db17274375b31bef3a45f7845aa6244c0f",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "36949edfecd852ae7fd32475386926a3b08f319b8d28e4ed518168b64a588153",
+    "text": "第二阶"
+  },
+  "forbidden/forbidden_title_tier3.png": {
+    "source_sha256": "95259e5c890075893653125d6f97f0010a8156d04408f71b7725b480ba6b3653",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "95959e731f71ac87e50cc0a012b933b81f31584650decfb7ae57a04738019ea9",
+    "text": "第三阶"
+  },
+  "forbidden/forbidden_title_tier4.png": {
+    "source_sha256": "a67f61f6a77b841f49a23ef47889168d2d63011e44f14941b8dcfb9c07757980",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "054d3074a4968eb821621c2620890bc0ff076ed0330887569eefd455bafedc9b",
+    "text": "第四阶"
+  },
+  "forbidden/forbidden_title_tier5.png": {
+    "source_sha256": "b948120007eaa57737fb333eb51cb58bcd45eec26e565fd31dbf8c6e85615b40",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "dae9608fdd8ba578f1a50114eb6939b4b1fdb0240cf44a3c40e55c6721be487f",
+    "text": "第五阶"
+  },
+  "furnaces/iron_furnaces.png": {
+    "source_sha256": "1fe66228eb2931ac467c49b757f42036b29c7dc89e0dbc243f4ebcadff5bc054",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "bbe818ded54afbda7ea13351653a26fec8ccd36ddd35aad39c909b11ce25f166",
+    "text": "更多熔炉"
+  },
+  "generator/generator_galore.png": {
+    "source_sha256": "b64cc482173dd5ab99c374c6f7ae17322395d552f8a25f9e6bd886d784ff4922",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "1075f747fee5368d9958d1e02570605c04d8c4e776f1ec7339cf1d158cf9e41f",
+    "text": "发电机盛会"
+  },
+  "gettingstarted/titleimage1.png": {
+    "source_sha256": "6ce3eac88c5ee4f12b8d3d2dc6e9270144081872ccee3882b545b4ff725275b3",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "d1a42bf8c9b95a079ceae992fabf09bef6878635660a2853a445af1b4bc44980",
+    "text": "第一章"
+  },
+  "iceandfire/iaf_title_1.png": {
+    "source_sha256": "a10e8d6b1b3f22094f9d4340c33278705289be8d9d1d212aeeb10d597d2de7ff",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "8977045733f21a7a1323686fb5aa31c44cfa5f5c10877627d9a1efcdc158f3b3",
+    "text": "冰"
+  },
+  "iceandfire/iaf_title_2.png": {
+    "source_sha256": "9b0a8a59bf3f3d6714de7b3590e64b91b37562f682f1fa472a7f4a4b6ea113ea",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "b1d9d64a4afd8a7082cb4d053a11142e56de1d444ccd1e1ba6e0842160603943",
+    "text": "与"
+  },
+  "iceandfire/iaf_title_3.png": {
+    "source_sha256": "88c8811d4f75ff519fa51a06b32f8b5108112c37a1a177d5ccdc1246f308b01b",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "0069cadb4d5fee1d67e2dd1790bb9a304a6bf262f65771c1ef01659f889fd43b",
+    "text": "火"
+  },
+  "iceandfire/iaf_title_amphithere.png": {
+    "source_sha256": "7dc9c4d50d3e11df5e50c6e4d62965f778166a629aa0e73fa56c3376606f1f77",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "573ae4c941c969f27f50006fb10940295cf876f0b4e6c79820951121617c4fff",
+    "text": "翼蚺"
+  },
+  "iceandfire/iaf_title_birds.png": {
+    "source_sha256": "782a1284cfb671ba783715ca07962d3a90639c4beca3bdefe7cec056fb9997aa",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "65416cc491d0c22eae9b2e19784b43e70be1808f55c5705b3be666469a71e8bf",
+    "text": "鸟类"
+  },
+  "iceandfire/iaf_title_cockatrice.png": {
+    "source_sha256": "53cfdbc260f8f02f5e7cf9257d789dae6ae3eea70e966a8e11565d29e7402961",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "f54af98cfe5ac2698e27fefaa250e6380ac264f8a5a5c252b2f48b604dff0662",
+    "text": "鸡蛇"
+  },
+  "iceandfire/iaf_title_cyclops.png": {
+    "source_sha256": "890bc0ed9bfda2502da9f8f9ee187d2d752ff351e82bdb12185be7c7d6bd8d7d",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "137941151b52f4362433d47b451852cce682702a227be684c16e9077d2341c44",
+    "text": "独眼巨人"
+  },
+  "iceandfire/iaf_title_firedragon.png": {
+    "source_sha256": "f99d4f62da7d17a857b0125855ce5eea2adf95d266f987ece73b93695e971236",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "1f676db5b0b9a5bc281f04502a911af35e0bcfa81381a7461d5e2d382317f120",
+    "text": "火龙"
+  },
+  "iceandfire/iaf_title_ghosts.png": {
+    "source_sha256": "3603121b4ec9e689d7631bbe28a7dce457646286ff595a2f5f3990acad72b598",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "96b71f3442d96b330f5cec7f6453bd8ebe4395ef22deba33fa5b1676ee08117c",
+    "text": "幽灵"
+  },
+  "iceandfire/iaf_title_gorgon.png": {
+    "source_sha256": "c6fd15623a45cf5514bc2b7d4241a0e7c03a7e25559db849d838139fb94235d1",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "ac2f9e4ceb9225e3810428856907157effdfb7ec3e7dbc0e31ad77b09a2dd5dc",
+    "text": "蛇发女妖"
+  },
+  "iceandfire/iaf_title_hippocampus.png": {
+    "source_sha256": "26ff9a342fa3b63c99dd34fa797a1947dff45d7cb68d5f70074cf9fd48f38973",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "9779c346aa28be58c1d51d1bb68f7011c352c3ba96c21865aa7e7dd364353812",
+    "text": "海马"
+  },
+  "iceandfire/iaf_title_hippogryth.png": {
+    "source_sha256": "48c65553db41e33618b2255ec988bb735b44aea8dd9509f325620ced9f34c621",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "8dc12b795ccb02ec08666095574a45126a5d45c593956e45a74d1ef20fec85f7",
+    "text": "骏鹰"
+  },
+  "iceandfire/iaf_title_hydra.png": {
+    "source_sha256": "7e4dc1769511121b731322810104a71ded9a269855dec55a60ca77e3115aed2c",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "6e77f794e6a9e74b5b79f5a7252ae23551045c3452d9982c3c35528ba883a1d4",
+    "text": "九头蛇"
+  },
+  "iceandfire/iaf_title_icedragon.png": {
+    "source_sha256": "bdd462233d2dad40d3d686a75130019cf2d5e5c004c62d5c54080bc54f6d4016",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "6aecedbdcefafcd7953fcea75a591cbccbc816fd608aea311ef10489ea4e3540",
+    "text": "冰龙"
+  },
+  "iceandfire/iaf_title_lightningdragon.png": {
+    "source_sha256": "27c50f7d54623dada0779d893ab5da6f8c7e3d381196e9b65b9d2d2c007d81a7",
+    "offset": [
+      5,
+      3
+    ],
+    "rgba_sha256": "236098bf106fb0c1eb96a3f02ee8e6848cfc28d6cf82a2ac61ed57b73b458b71",
+    "text": "电龙"
+  },
+  "iceandfire/iaf_title_pets.png": {
+    "source_sha256": "d8043cc0d0df511804564bc0745371efc6ee08d274dc97cb115f72405da17674",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "7f184c0c6d3e8d63902be7680cae145706856ac7547b7e9ba3c98e641e56473b",
+    "text": "宠物"
+  },
+  "iceandfire/iaf_title_pixie.png": {
+    "source_sha256": "c6a4f59963497334bec4611a87898012b1b88a876cf649f93b94e6f54e94545c",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "19d927626a216893851e301ce86c5adefed9a2cd212de4ced72ec6ef13d7eb91",
+    "text": "小精灵"
+  },
+  "iceandfire/iaf_title_serpent.png": {
+    "source_sha256": "9ddfa255bb5f3d1db33a6458e4b93c3c88be4036bc5cb53e9ca5153b3e85aaef",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "950323e3ff33b8f5e65ef926b7bcd6dff3a7b8ccd53d725cfd779756b4f6a390",
+    "text": "海蟒"
+  },
+  "iceandfire/iaf_title_siren.png": {
+    "source_sha256": "b8bc06110693eab2a56d56e63927655560255f7f2b6b33447113989167568f8b",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "57cfd2f7f43611d9b48145e13cf29fb410f38bdaba44c71939e68d9265643f41",
+    "text": "塞壬"
+  },
+  "iceandfire/iaf_title_stymphalian.png": {
+    "source_sha256": "1717fcf8a3056978154b23ae9a175e5dcac385be438a57e96a6521323ff6c37d",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "649cb84d4b8ba9c07d6875ebe3c82388fc1344ba980030a0f839c1cd108c5aac",
+    "text": "铜羽泽鹗"
+  },
+  "iceandfire/iaf_title_trolls.png": {
+    "source_sha256": "807d26d0783d66ba7ba85c20567014e12a2ad30e1f1c710ddd25df64d58ac4ca",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "a0c4e2ca6e6c03ee55c2551400baa83f6e43c8b2ff0d688277f7c798239b7c95",
+    "text": "食人妖"
+  },
+  "iceandfire/iaf_title_worm.png": {
+    "source_sha256": "09df749f49d520359349426c94a9931b38014f91c04aabc591d7db2f5f747b25",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "465ddfca687634756668c5b95060cb62fb2fc22f574637a4c9e7a9497ee0f46c",
+    "text": "死亡蠕虫"
+  },
+  "id_title.png": {
+    "source_sha256": "76b6a9854311bfb39600dbf220e2353b1e140cb46e39389b752e82ff303881db",
+    "offset": [
+      6,
+      87
+    ],
+    "rgba_sha256": "8d9441e0d209db1213f2f1c9d7e601c132daecea2d4717bd2351bf06bbbec9a1",
+    "text": "动态\n联合"
+  },
+  "immersive/immersive_title.png": {
+    "source_sha256": "93e52cc4e338020a975c4af1d7baa754494a483b898c978be6c72b7642e091b5",
+    "offset": [
+      5,
+      3
+    ],
+    "rgba_sha256": "3b65438e570f3f78042b7af50ce49343c2600fe974a9b8bf204110c3c29c489d",
+    "text": "沉浸工程"
+  },
+  "immersive/immersive_title_log.png": {
+    "source_sha256": "1cd1fd8f6ed3e33d0a1c0bd639f3cc9675d2f582c151d00ded674630f51c2619",
+    "offset": [
+      4,
+      3
+    ],
+    "rgba_sha256": "4099084040fa388d9a8e587f0a947f09359b24e573786d68b1614d83b20e9ced",
+    "text": "物流"
+  },
+  "immersive/immersive_title_mac.png": {
+    "source_sha256": "4a80f9af1d9530230b33af35f85a7f1438754858368e275ccbdc28cf1cb5d708",
+    "offset": [
+      4,
+      3
+    ],
+    "rgba_sha256": "2c8334c0be3ddcea51ac288c2ecd8c4dc3eba7fdffc19b99123ddd779840efee",
+    "text": "机器"
+  },
+  "immersive/immersive_title_sma.png": {
+    "source_sha256": "4f78d103103a25404d9dbd1a0820fe726e4c63d20d2033335cfdb5c35861389d",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "23d4cecb04634257937af8ab351d3a53636508d200e7308670ea8b3b1b261f7c",
+    "text": "小型机器"
+  },
+  "immersive/immersive_title_tol.png": {
+    "source_sha256": "1c6fa749b46d59b28b41e2a4d1fac55bf2cf86fa2923fee1c9e2c7ba38fb91ec",
+    "offset": [
+      4,
+      3
+    ],
+    "rgba_sha256": "292a4e83b3de012a94b4cf9dfb1a75a22b303071bb0bd5b6d890c0a4941a0947",
+    "text": "工具"
+  },
+  "immersive/immersive_title_upg.png": {
+    "source_sha256": "369c4cb8b806107f1fe7c6d43886aa723709dd25e1f7eb0c30110a0615f0e686",
+    "offset": [
+      4,
+      3
+    ],
+    "rgba_sha256": "0f61b82d9b7d9239067c7e49090e8c758d6912a4c5dafc8fa1e1bd8dc2ee42dc",
+    "text": "升级"
+  },
+  "immersive/immersive_title_wir.png": {
+    "source_sha256": "59180e6735741730c89af3aff3cee583d5797b7a47e4a4cd6d36e0f0e2d0708e",
+    "offset": [
+      4,
+      3
+    ],
+    "rgba_sha256": "ecef624b79c737f774912a600a862209c7794d25eb996ed04e21d1dad75138f6",
+    "text": "布线"
+  },
+  "industrialforegoing/industrial_foregoing_title.png": {
+    "source_sha256": "8ab130a75ea7c4c3b368f455e0bba9aa520a43191dc96e7280a97263691fa371",
+    "offset": [
+      5,
+      3
+    ],
+    "rgba_sha256": "b9ce38b2cfbf06b02ea204dd3c9944f0106d12e4049fce2345b9db970d3ebf4a",
+    "text": "工业先锋\n万物皆可自动化"
+  },
+  "iron_spells/spells_title.png": {
+    "source_sha256": "662359ed63a65a35c99ff3c74b05be387e7097378800099096491db64919e568",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "1efd9e9641f8ae686380e6ad16748ea64549a460290b1a416386cda246837ff1",
+    "text": "铁魔法"
+  },
+  "logistics/basic.png": {
+    "source_sha256": "dfc485e6fe7fb6caa457db9d6fc124fa63a435d4761f73332c98e3a32fec8fc0",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "e91235a4b814a856f97e79a6272714645d8f7fe3bab5e606c2a7920f49d3b265",
+    "text": "基础"
+  },
+  "logistics/integrated-.png": {
+    "source_sha256": "de0afab6eb5ebb740ad51fd3edd2adc3cc39ce471224f5abbd4c8eee82e4fc93",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "d629b6350fe50b53b62b4336e7f477e5afd0942c1159cb501f3896fb4104872a",
+    "text": "动态\n联合"
+  },
+  "logistics/logistics.png": {
+    "source_sha256": "f4a7040107c38c41580a29a2a1d9851f6b1b8e9c9011aaf847c988918d6a9a5e",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "f3378d3aeef926cedceb66faac336db641fcf57754d0fa863af6eaccffe2defb",
+    "text": "物流"
+  },
+  "logistics/mekanism.png": {
+    "source_sha256": "6b0403da2a1adfcab9c848dca548fbd6c593db7922d8aec11f568bdb05194b69",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "9704d7f50a7959c170099128b36e3135f446c04b8ae3ef4ae8791a3e7b137e9f",
+    "text": "通用机械"
+  },
+  "logistics/pipez.png": {
+    "source_sha256": "6e1696376ac02bead072f423d0705cfd56c3495338c5a17f130abdc1367dbbb3",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "db9e23f9d83ac94bbdafe1eacd487374dcf2db26e97b9893a0f934aca3f72989",
+    "text": "管道"
+  },
+  "mahou/mahou_bow.png": {
+    "source_sha256": "1cef239dc1af98ef5598fe224d372be91da6d0c146b6e9e9357b3877753ecebd",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "e59f7c042213593e8252db1ce1ae4a18bd3dc571baa51a7560615b2472b4c70c",
+    "text": "武器投影之弓"
+  },
+  "mahou/mahou_caliburn.png": {
+    "source_sha256": "1bb43652c70229e27a3b98c878026c71b1304d594fd02c238cb457b221ef3790",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "5a054b8986b044dc0d4e793dc96a838cd6f360d4c1aaf78e8c2fd4726bcf0e6a",
+    "text": "石中剑"
+  },
+  "mahou/mahou_clarent.png": {
+    "source_sha256": "49854ac7d495a58c76ea976fa5cd1618d426c9bc0d7580b851bcd7618df91f13",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "f78a4e38477f0c5ca84b8aa8f204d932ea14dbb0d9da3e78704e301a66a1ee31",
+    "text": "克拉伦特"
+  },
+  "mahou/mahou_disorientation.png": {
+    "source_sha256": "5eca76efb7781f8cc945b749a17224da125ba3ae90a0dd69da454bf37b21bfe3",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "fd939756b0982c44599ae23bc66d2803cc54ee6660c0bbb0e40603717669f546",
+    "text": "次元扭曲魔杖"
+  },
+  "mahou/mahou_emrys.png": {
+    "source_sha256": "f1e07ed3fe5f67103ff76f9719ef85bb685aafa36990c7c04cb755017b37f660",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "cac052f877c337ef9b792b5a205a7e0062608d9ea1fb836e2fb8fb20490e2b05",
+    "text": "艾米雷斯"
+  },
+  "mahou/mahou_explosion.png": {
+    "source_sha256": "a7d04138b1dfb8ae0f5e0b446c5b2a6d65066e9790654a5d036ba98d28983d1d",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "a115e37bec82ca7d8c27bc98de2371e2ccb00d08cea3d3595146f360a43f0fb3",
+    "text": "爆炸魔杖"
+  },
+  "mahou/mahou_generation.png": {
+    "source_sha256": "84ddbb79a3e9274edfa992e0b74ab15dd8e31cb7bf5d13969f1eab46dec01582",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "756c79e0a860746c73524a0fa02054dc199afed7fb48f81e8538909ce459900e",
+    "text": "魔力生成"
+  },
+  "mahou/mahou_keys.png": {
+    "source_sha256": "c3985432e6b844b31d0f508cd41bb622f12e394d82fc8568a80d937c32c7239d",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "e37a09011e1995baed2c1a0e97583a30f0b4f69140340b6b38b057282b0f597f",
+    "text": "赤之黑键"
+  },
+  "mahou/mahou_morgan.png": {
+    "source_sha256": "75e93390757cbb7fff88ee09350e82a2fe3dd6bef6e2852fdada65fc1eaaf543",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "d40e6d4f25bfd53bedb3b4fddf69e24871cd4e227d2c94aaae0ab98be89c8aad",
+    "text": "摩根"
+  },
+  "mahou/mahou_nobu.png": {
+    "source_sha256": "b2b057b1a57f95002d34c1ac011e5a7310ade84e5da43a74a272b5127a295b08",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "44dcf2822c12d624069b46f17ac5c39d6c02f232b0526160513fd4b33bd14da3",
+    "text": "诺布"
+  },
+  "mahou/mahou_replica.png": {
+    "source_sha256": "d09d184b4a5aa66cd7490de37731ccc031769d6e35385ba30da453fbd08c435c",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "f370d1c7f381bfa599c87ac3496f568fd16451a9f5396de4cd7f61aad42c1969",
+    "text": "暗夜之影"
+  },
+  "mahou/mahou_tsukai.png": {
+    "source_sha256": "6638351b5beb51af2dffbd5518e281ecfe037c763aa7de46941a357c9f54f37a",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "88ea8f2b5bf476f81c41a8ea3c673183eddc47b5977f8df4e81a398d70ecf36b",
+    "text": "魔法使"
+  },
+  "mek/mek_title.png": {
+    "source_sha256": "58e2ab61be4494a56888749a30c7847f928fbfc8b11e0fd83b4cc7b982f34794",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "3cbe42cb047bbe2fcca85eececfbec4c77860df2bf41f0d265e3c4162fb10afa",
+    "text": "通用机械"
+  },
+  "mek/mek_title_1.png": {
+    "source_sha256": "5cb22b0e8a157de87bb3a49c57b05dd12520aa8cda4f88b3058e5f77355ec6c9",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "2b178618557611761f077fb8c530b631283dda84c9245a50f047b55d76b7ada2",
+    "text": "一级矿物处理"
+  },
+  "mek/mek_title_2.png": {
+    "source_sha256": "087a72a830c2f3329edf1d5289e7beffe1e1e3e6f44cfb49052ed1a83d5fbbfa",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "36e5a3650f919b850e383f718a3bbd168b7e65f346e17e97c27a68b7e27a840f",
+    "text": "二级矿物处理"
+  },
+  "mek/mek_title_3.png": {
+    "source_sha256": "97fcaeb57cbb691536186c4c639ef3f227f87fd782c3ff032d47b730d8402093",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "f0b97218741b22441f0462c88eebdb2be4f3dd2b1c4372566080ec033770b146",
+    "text": "三级矿物处理"
+  },
+  "mek/mek_title_4.png": {
+    "source_sha256": "f1c9af9cf7a10fff03bf85965dda7c8034817127f993c2fac92642f132661fa2",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "b3d98e66bd86c2f2c6883024f393f2f74a638da5e5a9cdfc9712d85795c7caf2",
+    "text": "四级矿物处理"
+  },
+  "mek/mek_title_advanced.png": {
+    "source_sha256": "36bcf0b8a5e4a4b9adfe798d7e5b9b4010b4990371ecdede85267919a42e2f50",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "cd8a34de0e9dc66f26b1e4d43db55e10cb61aef412eca06f02b1335fde1176fd",
+    "text": "高级"
+  },
+  "mek/mek_title_antimatter.png": {
+    "source_sha256": "b21ea7326ccd1adff46841fd607cb7a4303b5f583a773017e9839007d820eee1",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "a4d1a630f4d1227b5c666222a1736c536722d86e5771efdc28e75ae13f7e8c84",
+    "text": "反物质"
+  },
+  "mek/mek_title_basic.png": {
+    "source_sha256": "548c30e79c790f61eb2ba721dea26676b72d4ffa187b1f30d808d5fba7b26656",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "541df39ceb1370e6ea0b2424dc3d373bdff5c69eac230afea765d848ab80695a",
+    "text": "基础"
+  },
+  "mek/mek_title_boiler.png": {
+    "source_sha256": "c6f27efad3cba6f3ad1b158793de58383d2d5a2b7dc4638b6c3992018fde1484",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "27ba9d5482d300231b0f4615b52b8ff9ae8dd93490cded5e9b7d7b2ced2c149f",
+    "text": "热力锅炉"
+  },
+  "mek/mek_title_elite.png": {
+    "source_sha256": "2b6949fed979a5bdbe53269a5f8c1952ff6bdf3744c0d2a7921054aa19f30caf",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "5262bb118c33c6226d178970fd420c83a690bab6aa8c60dfeb7e3633d5db9b85",
+    "text": "精英"
+  },
+  "mek/mek_title_energy.png": {
+    "source_sha256": "3c0a3e28680f2fca2cdb8c30cc7af5f73ff7dbb7ea2a02a34d3f9b4c48913dbe",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "0bb269cc12a1a5b66cf610634cd3ceb12fd39f4ef09e45030b9e96140114dc9d",
+    "text": "能量"
+  },
+  "mek/mek_title_fission.png": {
+    "source_sha256": "66edf910302d1213cfe1166d528046f379bd2623ddd722af2f6824961117d399",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "c4af3d1f2415833807509bb77194cf2d7a90da3bd548079580cdb7cc18d7c4a8",
+    "text": "裂变反应堆"
+  },
+  "mek/mek_title_fusion.png": {
+    "source_sha256": "f6f83cff4027a562261e788e10b7fd79211abc5b34947ba2f997fe6f70410fde",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "892987750a0f9ccfa68991de30e249c1d4be20647a70fa1ea96897dbe7ec5f91",
+    "text": "聚变反应堆"
+  },
+  "mek/mek_title_logistics.png": {
+    "source_sha256": "bf65853f6e2d9c409d612fe821c517275917f767632220013dda17fab9957554",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "b9a70f9f68bb31447f8c90ebb78d35658a8d66a204354a8d264a83820cddf9ce",
+    "text": "物流"
+  },
+  "mek/mek_title_machines.png": {
+    "source_sha256": "c3766b015fa4b54af5a41f5e87bab39b6ebc65986e55fc461fe36154807430ef",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "4d888ae6261a1ef37f76b67e8c158bd6cdf0a90a4f9ccb9853f3c61ce8d7bb83",
+    "text": "机器"
+  },
+  "mek/mek_title_matrix.png": {
+    "source_sha256": "604506acf9f69cef6358ac3811a034c069290c669ed826399150ea54d2f308d4",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "ee2e9498f7c0b5cfeb566d624c4b70817db4105d422fa5cad44daca600dbb80a",
+    "text": "感应矩阵"
+  },
+  "mek/mek_title_mo.png": {
+    "source_sha256": "b7d54af8849065d6230f3c1dd60c05ca074644863f835b8653f2ff20d92f779c",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "24791acca121a0f5c2b0bb859fa17756187612e4a50e7fffe7a9e1b2f6a58215",
+    "text": "更多机器"
+  },
+  "mek/mek_title_module.png": {
+    "source_sha256": "eefab639d545eee191e3ddfdd235a6cf51797e51c1838b46b2e6357173000311",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "979b5b90d8aee960a9a6d215ac32c22ed75f19b4b7d86f4b72a378f74e368cbd",
+    "text": "模块"
+  },
+  "mek/mek_title_reactor.png": {
+    "source_sha256": "160c8641aaf942cf98a500b92dc99f865d8f576d204a6ce216ad1b1bf4075afe",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "8701b244950ccc7fa5e8c65f78af559bf50326392663afa1efc5631d4ab39c1e",
+    "text": "通用机械反应堆"
+  },
+  "mek/mek_title_suit.png": {
+    "source_sha256": "74fc67ee940de976575b9c1dab2c1fd70b6cfeff4fea024332aa297202279504",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "1a8d07af3590e0e962d4fda84a88082dbd035ca60dd67b39eff29a76bd736af9",
+    "text": "通用装甲"
+  },
+  "mek/mek_title_tools.png": {
+    "source_sha256": "c086cd86eb34b2598b57e0fd1ecd56f31029708d62e08df7a00e8d8538d3e38f",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "479e28ec2b47c896b14ad10c4a44458276c7e6c73be36a9f7d75e7c40d53437c",
+    "text": "工具"
+  },
+  "mek/mek_title_turbine.png": {
+    "source_sha256": "9fd306fd6d45a8bac7a850cbcc10a1b588e33748227a157c96cc1fceaf52a49c",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "592e1cd8806cb8504229e5c9a307f2c680b5e07c560156aab6f2030f8d32468e",
+    "text": "涡轮"
+  },
+  "mek/mek_title_ultimate.png": {
+    "source_sha256": "0c7d79eca2a6cdfaacb0eb461975a9f6945b083ec01606357084be6c5eabc29e",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "336b97ae1c40bbf23c4342c0b2e23fda683d1fa2f52dc49b441eca3770ad9104",
+    "text": "终极"
+  },
+  "mek/mek_title_upgrades.png": {
+    "source_sha256": "4fe3c656894c7cda8bdcfd85bb582ed4f07ced7b1c7d928d98202c6f68fcb6e5",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "0a65d06de1d76e0e2b6c6e7e560b7fece16c706bed3df961fe80fd8d80e56efb",
+    "text": "升级"
+  },
+  "mystical_agriculture/machines.png": {
+    "source_sha256": "f0f41f4c9f7b369eb1c17de66c84a2aee5528dfceb512d055fea4f3c4a330e81",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "526eea8737f164a6721ef64ccf1549f2bcc3041dfed996e4585c61f80571b96a",
+    "text": "机器"
+  },
+  "mystical_agriculture/title.png": {
+    "source_sha256": "c99cbeff688b5fa7a92ea8d4e422fa44a57cd4824f2f1f411f4eaa6ea8a9f5d2",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "450f62ad3240a72c3e742aa784c4c07fb0093ee2a29c3236e122b81bbbaeb3a0",
+    "text": "神秘农业"
+  },
+  "natures_aura/natures_aura_title.png": {
+    "source_sha256": "9d11d2614213fab88aa2aa8db8828e773c5d5c253d3c126ca3cfd4377016b761",
+    "offset": [
+      16,
+      16
+    ],
+    "rgba_sha256": "47813febc12637fe69fdc199da119eeeac057d00d11579b77608c7b9c6e2a22f",
+    "text": "自然灵气"
+  },
+  "neovitae/neovitae.png": {
+    "source_sha256": "7689212b5bd3ba1d36a3c4113286dcde192a13250115701ffc77a0fff10dd605",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "bafbba85ab689b17d52cd75433cbf67b1410237fa1f2a5be25431cdd0b692385",
+    "text": "新血魔法"
+  },
+  "occultism/occultism_title.png": {
+    "source_sha256": "8b47fdcdba8effe8cdb4d3ad89279b82ee064fec1cb5899010c2193edb2113ab",
+    "offset": [
+      168,
+      107
+    ],
+    "rgba_sha256": "0c1715860d59690ef41f0e2dec93ab075b1f95c9933033de79ca4dcf307b0df1",
+    "text": "神秘学"
+  },
+  "oritech/ori-addons.png": {
+    "source_sha256": "5f4d9672a3894f9ebe2f87e3eea1445f50b3df92736ef9a6ff9ab4360db6d3b0",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "10429b4a31bb47e11e15981c1805ded668dd4494228d7822bbfec840c75bf327",
+    "text": "附属"
+  },
+  "oritech/ori-energy.png": {
+    "source_sha256": "0d9012a636136b4fb3bcf952fbd27af5838b75b1020bb41f39bd4cff91b89a2c",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "bbb6c461e2692ca802ffd3554a3e91a64e9b74c7d8a3660f2eaf9059bb80f6ff",
+    "text": "能源"
+  },
+  "oritech/ori-logistics.png": {
+    "source_sha256": "551ccf22bac15435e3d507a2d5a2059223e034fdd34d2b78dc035ff5b940bb27",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "045d177fbb1727d8b4329ea0a57d8716d6fd1ff486c61889e5fa4e6f85abe48a",
+    "text": "物流"
+  },
+  "oritech/oritech-logo.png": {
+    "source_sha256": "eb26fd32e176cc1faf36b99f3e1ccf11f92713cc6a5f9137e29ca8d3cf852391",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "612e8d8161e5c97b79c8129f131591c6668648d5dcfe68d317d04c2bcbd493b0",
+    "text": "奥瑞科技"
+  },
+  "pneumaticcraft/pnc_title.png": {
+    "source_sha256": "1c30ada2f09a98cf6f53895fca28847b6278c3e9acfae32b1e3230f780bfaba0",
+    "offset": [
+      5,
+      5
+    ],
+    "rgba_sha256": "d044f035b0378ed0f52bea8cc7886dad59a9543f7f558c570a0f8ec139f382c2",
+    "text": "气动工艺\n重新加压"
+  },
+  "powah/text/generation_text.png": {
+    "source_sha256": "7f456af23a90be6bd8d5e015777bd22259d9f674c5b78b34a673f74a951bf98f",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "3d6c2683d10d57eaa5a8a6a5ac7ba914d729a8bdaad7b8e76df90fb65fdbd929",
+    "text": "发电"
+  },
+  "powah/text/storage_text.png": {
+    "source_sha256": "b017adac9e4643de21233d1062ed4b66613fb9acf3f48b999292a2fb2c9ddfb0",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "5bb4e56d3768d5cb3d092b8704381c60b44f35c467ed080ace836bc84c7f8140",
+    "text": "储能"
+  },
+  "powah/text/transfer_text.png": {
+    "source_sha256": "30a588b45a73cac8d6e622d260ee1dd85798da73f8ebfe83fb0261ae72033550",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "a98c6c16c97222a83072604a3219645801f401fbe72e501b1eaab381d1c3bd38",
+    "text": "传输"
+  },
+  "powah/text/useful_items_text.png": {
+    "source_sha256": "19fb31a1df6c024bfb362d9eb22185f9ddcae13c9d27259bd5357691d3047f2f",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "69a104d3959046538f57163f251510fc75d1341ed4fe11d515830de0db358c23",
+    "text": "实用物品"
+  },
+  "pylons/pylon_title.png": {
+    "source_sha256": "2439b59ee105712b89fe70bb6fb49863cd8b481eee8e54130a2337d656741472",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "1ce1a68b3b5d3e158d7895d1dd0712d46eb9f027dd81c2497be34ca83550124a",
+    "text": "实用塔"
+  },
+  "railcraft/railcraft.png": {
+    "source_sha256": "889b0f670e3615438bc0308dd31d3344b0fae0d57b36483d9f38c4c1fc16061f",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "48fadb6e61e63ed97f0168e133ad26dca72a699b1ad9ce5f617afaf1f8204116",
+    "text": "铁路工艺"
+  },
+  "relics/relics_title.png": {
+    "source_sha256": "76cfcaaaa74ed3951ac3e45131149bc9fbfc1628132422c5b7ad0bbcb33e9406",
+    "offset": [
+      92,
+      26
+    ],
+    "rgba_sha256": "44925e763a77c5eb4c4abe1395e78be9d4f03195df2574b6234ee680ba6f3b13",
+    "text": "遗物"
+  },
+  "router/router_title.png": {
+    "source_sha256": "1456f53579dc9d8e9590f8f7a85ce74f7b41328c7cf8a362eb16b6591c00fea9",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "34f9b5dacfef663f1cfc0495bd5149435ff014f3513ced5f42fc6e49b786bbaf",
+    "text": "模块化\n路由器"
+  },
+  "theurgy/theurgy.png": {
+    "source_sha256": "958de44e4d3bafec2280a5c897a8246f5ef2a7ba1e1f581b0caf48a0a3d81196",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "efabd14e04de19922f2f7e97be241d7e19ecdb968f6e24cfdfd56671e34fde88",
+    "text": "神通术"
+  },
+  "tips_and_tricks.png": {
+    "source_sha256": "c3231aa3c0b3c7080c674421fd3bd6aa13a0ba7863a88afea936bb587a6a8bf8",
+    "offset": [
+      106,
+      0
+    ],
+    "rgba_sha256": "d67a03e9cb600c76bd1f421ec142c580459901694c64084a5e8a924bd59202d3",
+    "text": "技巧与窍门"
+  },
+  "twilight_forest_title.png": {
+    "source_sha256": "03555b88b12c19e833bae4e534ea197216856d8d7ee4fc935cc4e1be209719a3",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "511115bf22ea2a95c81370de8490d0c20d0f1534e8f2eb7c5ff644869bf6e328",
+    "text": "暮色森林"
+  },
+  "undergarden/undergarden_biomes.png": {
+    "source_sha256": "39e1ec0fab35e70f55ac5df3348ed812ec1aaf577c920aa478ad458eb25c3d2d",
+    "offset": [
+      4,
+      3
+    ],
+    "rgba_sha256": "c9a52cd4bcc1c24055896111edba7b5a5c64fb46d630847fffcacd8143ba28f5",
+    "text": "生物群系"
+  },
+  "undergarden/undergarden_friendly.png": {
+    "source_sha256": "f6db34432b424df4fad7226aa90e55261455274c4f23dbde259a68cc3f6a4e07",
+    "offset": [
+      4,
+      3
+    ],
+    "rgba_sha256": "2ab0692e29f478d8410e0c6dc8a11bd853061f7b53e38fd43191cebe35d48309",
+    "text": "友好"
+  },
+  "undergarden/undergarden_hostile.png": {
+    "source_sha256": "da983b48a8ef92d1607e33e80cabc8903822b7408b5737918c659d728e890b54",
+    "offset": [
+      4,
+      3
+    ],
+    "rgba_sha256": "3a728d02b1b019333da8944de1b91f8654eafe5c07e74336f39e0b769b8b85bc",
+    "text": "敌对"
+  },
+  "undergarden/undergarden_neutral.png": {
+    "source_sha256": "c65f78403f8e40189c199d3414ddb323308d76165605f1bc4093b72f1f4ef5e4",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "345bdd07a9da022a632b45711b6786bcd34c49ce9e84224bc2e93daa7d7886de",
+    "text": "中立"
+  },
+  "undergarden/undergarden_title.png": {
+    "source_sha256": "0f1ea5a0fabe49467f6c3c5d69b0d1da992c933940ee881a63ecadc067b377ce",
+    "offset": [
+      5,
+      3
+    ],
+    "rgba_sha256": "4f9de0b9897e6edc6e1735afb55a3a7a5db4480127d98ae690f65900aafe17ab",
+    "text": "深暗之园"
+  },
+  "undergarden/undergarden_tools.png": {
+    "source_sha256": "c1d98d8d076ea2285b4668965cebd4c327dcca7205141c018d1012d1fc5271b4",
+    "offset": [
+      5,
+      3
+    ],
+    "rgba_sha256": "9f923d0c59fe5acc0b266dddfd95bde0c9a3f5f6b2b0331867e0ac42ba68a1e1",
+    "text": "工具与护甲"
+  },
+  "undergarden/undergarden_vegetation.png": {
+    "source_sha256": "81dd86589a625a0d3b5c42b2c4f2f3b889595454a8d1be1c98ef9aaffa1db475",
+    "offset": [
+      0,
+      0
+    ],
+    "rgba_sha256": "f4695a79749a9b52096b4ae0d6a3b019fe1ef372b95c07e43f0f8c8deef98463",
+    "text": "植被"
+  }
+}
