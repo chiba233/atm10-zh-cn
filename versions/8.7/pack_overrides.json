@@ -512,14 +512,6 @@
    "relics.description.relic.rankup.description": {
     "value": "提升遗物等阶，从而提高其最高等级，并改变某些能力的行为模式。",
     "why": "8.7 的 Relics 0.12.13 改写了这条英文。公共树那份按 8.6 及以前的英文译。"
-   },
-   "relics.description.ability.reroll.auto": {
-    "value": "在此操作期间按住[Shift]键，将自动重置属性，直至达成最高可能稀有度或耗尽经验点数。",
-    "why": "8.7 的 Relics 0.12.13 把这条英文里的 [%1$s] 写死成 [Shift]，不再传参数。公共树那份带 %1$s，在 8.7 会因参数不足而报错。"
-   },
-   "relics.description.ability.reroll.max_quality": {
-    "value": "该能力已达最高品质，执行此操作必然使其品质下降。使用前请按住[Shift]键确认您已充分了解可能后果！",
-    "why": "8.7 的 Relics 0.12.13 把这条英文里的 [%1$s] 写死成 [Shift]，不再传参数。公共树那份带 %1$s，在 8.7 会因参数不足而报错。"
    }
   },
   "moogs_structures": {
@@ -533,7 +525,7 @@
    },
    "moogs_structures.config.mod_frequency.tooltip": {
     "value": "这个模组的结构的常见程度。",
-    "why": "8.7 的 MoogsStructureLib 4.1.0 改写了这条英文，去掉了 %s 参数。公共树那份带 %s，在 8.7 会因参数不足而报错。"
+    "why": "8.7 的 MoogsStructureLib 4.1.0 改写了这条英文，去掉了 %s 参数和倍数说明。公共树那份按 8.6 及以前的英文译。"
    },
    "moogs_structures.config.preview.unavailable": {
     "value": "这个模组没有预览。",
