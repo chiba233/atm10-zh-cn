@@ -17,11 +17,18 @@
   "filled_map.mvs.pillager_map": "掠夺者地图",
   "filled_map.mvs.fisherman_s_chart": "渔夫海图",
   "filled_map.mvs.large_floating_island_map": "大型浮空岛地图",
-  "advancements.mvs.root.description": "发现一处 Moog's Voyager Structures 的结构",
+  "advancements.mvs.root.description": "发现一处 Moog 的远航者结构",
   "advancements.mvs.cartographer_tower.description": "登上制图师之塔",
   "advancements.mvs.cathedral.description": "找到大教堂，它离出生点非常远",
   "advancements.mvs.floating_islands.description": "发现浮空群岛或大型浮空岛",
   "advancements.mvs.landmarks.description": "找到大教堂、水晶、丛林之塔、红色塔楼、海洋之塔、大型蘑菇和下界魔像",
   "advancements.mvs.ocean_tower.description": "越过守卫者，抵达海洋之塔",
-  "advancements.mvs.duck.description": "找到鸭子雕像"
+  "advancements.mvs.duck.description": "找到鸭子雕像",
+  "advancements.mvs.root.title": "Moog 的远航者结构",
+  "advancements.mvs.cartographer_tower.title": "按图索骥",
+  "advancements.mvs.cathedral.title": "神乎其神",
+  "advancements.mvs.floating_islands.title": "云里雾里",
+  "advancements.mvs.landmarks.title": "见多识广",
+  "advancements.mvs.ocean_tower.title": "海见为实",
+  "advancements.mvs.duck.title": "什么鸭"
 }
