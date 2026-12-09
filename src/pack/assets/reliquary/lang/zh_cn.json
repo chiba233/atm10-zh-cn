@@ -552,5 +552,8 @@
   "reliquary.configuration.fishingWrapperRetractDelay": "钓鱼收杆延迟",
   "block.reliquary.wall_interdiction_torch": "墙上禁锢火把",
   "fluid_type.reliquary.xp": "经验",
-  "effect.reliquary.pacification": "安抚"
+  "effect.reliquary.pacification": "安抚",
+  "reliquary.configuration.pushableEntitiesBlockList": "被阻挡的推开实体",
+  "reliquary.configuration.pushableProjectilesBlockList": "被阻挡的弹射物推开",
+  "reliquary.configuration.huntableEntitiesBlockList": "被阻挡的追踪实体"
 }
