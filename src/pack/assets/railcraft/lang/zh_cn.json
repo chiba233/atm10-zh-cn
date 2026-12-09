@@ -1155,5 +1155,14 @@
   "tips.railcraft.tag_filter.change_tag": "使用以切换标签",
   "tips.railcraft.tag_filter.prototype": "物品：",
   "tips.railcraft.tag_filter.tag": "标签：",
-  "tips.railcraft.wire": "在方块之间传输电荷"
+  "tips.railcraft.wire": "在方块之间传输电荷",
+  "item.railcraft.iceman_backpack": "冰原旅者背包",
+  "item.railcraft.signalman_backpack": "信号工背包",
+  "item.railcraft.trackman_backpack": "铁路工背包",
+  "item.railcraft.woven_iceman_backpack": "编织的冰原旅者背包",
+  "item.railcraft.woven_signalman_backpack": "编织的信号工背包",
+  "item.railcraft.woven_trackman_backpack": "编织的铁路工背包",
+  "railcraft.configuration.smoothCartMovement": "平滑矿车移动",
+  "railcraft.configuration.turbineEnergyOutputRateMultiplier": "蒸汽涡轮机能量输出速率倍率",
+  "railcraft.configuration.turbinePowerMultiplier": "蒸汽涡轮机功率倍率"
 }
