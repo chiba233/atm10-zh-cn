@@ -292,6 +292,18 @@
    "ftbquests.reward.team_reward": {
     "value": "每队奖励",
     "why": "沿用 8.4–8.6：8.4 的 FTB Quests 2101.1.37 把「Team Reward」改成「Per-Team Reward」，强调奖励按队伍各发一份。公共树那份是 8.3 及以前的「队伍奖励」。"
+   },
+   "key.ftbquests.gui_quest_panel.add_line": {
+    "value": "插入行",
+    "why": "8.7 的 FTB Quests 2101.1.40 把这两个按键的英文对调回来：add_line 是 Insert Line。8.6 及以前写反了，公共树那份跟着旧英文写成「插入图片」。"
+   },
+   "key.ftbquests.gui_quest_panel.add_image": {
+    "value": "插入图片",
+    "why": "8.7 的 FTB Quests 2101.1.40 把这两个按键的英文对调回来：add_image 是 Insert Image。8.6 及以前写反了，公共树那份跟着旧英文写成「插入行」。"
+   },
+   "ftbquests.pinned.pinned_quests_scale": {
+    "value": "置顶任务面板缩放（游戏内）",
+    "why": "8.7 的 FTB Quests 2101.1.40 在这条后面加了 (In-Game)，与新加的 pinned_quests_scale_widget（Quest Screen）区分。公共树那份按旧英文译。"
    }
   },
   "structurize": {
