@@ -1,0 +1,248 @@
+{
+ "_": "该版专属的资源包差异。lang 单键与 files 整页覆盖都必须写 why，见 scripts/gen_pack_overrides.py。8.7 的这份从 8.6 照抄，按 8.7 的 jar 逐键、逐页核过。8.7 升级了其中 12 个 jar：Integrated Scripting 1.1.1、Integrated Terminals 1.11.3、Integrated Crafting 1.8.2、JEI 19.76.1.484、Neo Vitae 1.1.55、FTB Quests 2101.1.40、Structurize 1.0.840、FancyMenu 3.11.1、物流网络 1.18.1、RFTools Utility 7.0.16、精妙存储 1.6.27、Modern Industrialization 2.5.14。被覆盖的英文键与书页都与 8.6 逐字节相同，只有 Neo Vitae 的 spirit_accumulator.cost.text 被改写，这一条按 8.7 的英文重译。其余 jar 与 8.6 是同一份。",
+ "files": {
+  "books-8.0": {
+   "why": "沿用 8.4–8.6：8.4 的 EnderDrives 1.5.23、Tombstone 9.5.6 与 8.3 是同一份 jar，散文页与 8.0 新版正文相同；公共树保留 7.0–7.3 的旧中文，因此本版必须叠加 books-8.0。"
+  },
+  "books-8.2": {
+   "why": "沿用 8.4–8.6：8.4 的 AE2 Import Export Card 1.9.1、Oracle Index 1.4.0 与 8.3 是同一份 jar；Modern Industrialization 升到 2.5.11，但 large_steam_boiler.md 与 oil_processing.md 的英文与 2.5.10 逐字节相同，所以沿用 books-8.2；8.1 及以前仍须保留旧正文。"
+  },
+  "books-8.5": {
+   "why": "energymeter 0.6.0（8.5–8.7 同一份 jar）改写了导览书 index.md 与 interface.md：新增初始各面禁用的说明、单位后缀、图表上下限虚线和整个红石面板。8.3、8.4 是 0.5.x，公共树保留旧中文，因此 0.6.0 的版本必须叠加 books-8.5。"
+  },
+  "books-8.6": {
+   "why": "沿用 8.6：logisticsnetworks 1.18.0 改写了导览书 integrations/index.md（加 Curios 一行）与 integrations/computercraft.md（getChannels 与实时数据多了 types、totals）。8.5 及以前是 1.17.2，公共树保留旧中文，因此本版必须叠加 books-8.6。8.7 的 1.18.1 里这两页英文与 1.18.0 逐字节相同。"
+  },
+  "kubejs-questpics": {
+   "why": "沿用 8.4–8.6：8.4 的 KubeJS 2101.7.2 build 377（提交 7973e69e）把 kubejs/assets 排到玩家资源包之上，汉化包里的中文任务书横幅被 ATM 原图盖住。这一层只给 8.4 带上客户端脚本，进世界时把汉化包里的横幅注册回原路径。8.1–8.3 的 KubeJS 是 build 374，汉化包仍在 kubejs/assets 之上，不需要。"
+  }
+ },
+ "lang": {
+  "apotheosis": {
+   "text.apotheosis.touched_by_malice": {
+    "value": "受恶意侵蚀（x%s）",
+    "why": "沿用 8.4–8.6：8.4 的 Apotheosis 8.9.0 与 8.3 是同一份 jar，这条英文仍带一个层数参数；公共树那份不带参数，沿用 8.3 的分叉。"
+   },
+   "book.apotheosis.landing": {
+    "value": "欢迎来到神化的世界。$(br2)神化属于 $(#8080FF)Apothic$() 系列模组，这本书把它们全写进来了。$(br2)只有装了对应的模组，相应章节才会出现。",
+    "why": "8.7 的 Apotheosis 8.9.0 里，这一页英文改成讲 Apothic 系列模组：这本书收录整个系列，装了对应的模组才显示相应章节。8.2 及以前讲的是「Modules」，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn，那边是同一份 jar。"
+   },
+   "item.apotheosis.sigil_of_malice.desc": {
+    "value": "过度充能一个词缀并重置另一个",
+    "why": "8.7 的 Apotheosis 8.9.0 里这条英文是「Overcharges one Affix and resets another」。8.1 及以前是「Applies Touch of Malice to an Affix Item」，公共树那份按旧英文译。译文取 Apotheosis 8.9.0 自带的中文，atm10sky-zh-cn 也是这样写的。"
+   }
+  },
+  "lootr": {
+   "lootr.commands.summon": {
+    "value": "已使用战利品表 %3$s 于 %2$s 处生成出了 Lootr %1$s。",
+    "why": "沿用 8.4–8.6：8.4 的 lootr 1.11.38.127 与 8.3 是同一份 jar：种类、坐标、战利品表三个参数；公共树那份按两个参数写，沿用 8.3 的分叉。译文照抄 atm10sky-zh-cn。"
+   },
+   "lootr.configuration.notification_delay": {
+    "value": "通知延迟",
+    "why": "8.7 的 Lootr 1.11.38.127 里这条英文是「Notification Delay」。8.2 及以前是「Delay」，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn，那边是同一份 jar。"
+   }
+  },
+  "integratedscripting": {
+   "info_book.integratedscripting.terminal.text7": {
+    "value": "编辑器支持有限的语法高亮，并会把第一处语法错误所在的行标成红色。将鼠标悬停在那一行上可以查看错误信息。",
+    "why": "沿用 8.4–8.6：8.4 的 Integrated Scripting 改写了这句：编辑器现在会标出第一处语法错误。公共树那份写的是 8.3 及以前「无法检测语法错误」的旧说法。"
+   },
+   "info_book.integratedscripting.writing.methods.text4": {
+    "value": "例如，全局函数&oitemstackIsStackable&r接受单个&8物品&0参数，并返回一个&9布尔型&0。相应的对象方法为&oisStackable&r，不接受参数。",
+    "why": "沿用 8.4–8.6：8.4 的 Integrated Scripting 把示例里的函数名改成 itemstackIsStackable 与 isStackable。公共树那份是 8.3 及以前的 itemstackStackable 与 stackable。"
+   },
+   "info_book.integratedscripting.advanced.external_editing.text2": {
+    "value": "脚本文件位于&oworld/integratedscripting/scripting-disks/&r目录下（单人世界见&osaves/&r目录）。各&l脚本磁盘&r分属不同的子目录，目录名称则分别是它们的ID。&l脚本磁盘&r的目录下即是该磁盘中存有的所有脚本文件。",
+    "why": "沿用 8.4–8.6：8.4 的 Integrated Scripting 把脚本目录改成 world/integratedscripting/scripting-disks/。公共树那份是 8.3 及以前的 world/integratedscripting/。"
+   },
+   "info_book.integratedscripting.tutorials.functions.text7": {
+    "value": "此示例脚本中调用了物品的内置方法，诸如&oisStackable()&r和&osize()&r。有关哪些方法可用的详细信息，后续可见完整手册。",
+    "why": "沿用 8.4–8.6：8.4 的 Integrated Scripting 把示例方法 stacksize() 改成 size()。公共树那份是 8.3 及以前的 stacksize()。"
+   }
+  },
+  "integratedterminals": {
+   "gui.integratedterminals.craftingplan.status.invalid_inputs": {
+    "value": "原料未被接受",
+    "why": "沿用 8.4–8.6：8.4 的 Integrated Terminals 1.11.1 把这条状态从「Recipe Not Allowed」改成「Inputs Not Accepted」。公共树那份是 8.3 及以前的说法。译文照抄 atm10sky-zh-cn。"
+   },
+   "gui.integratedterminals.craftingplan.status.invalid_inputs.desc": {
+    "value": "合成目标拒收了原料，稍后会重试",
+    "why": "沿用 8.4–8.6：8.4 的 Integrated Terminals 1.11.1 改了这条说明：合成目标拒收输入后会稍后重试。公共树那份是 8.3 及以前「无法插入」的说法。译文照抄 atm10sky-zh-cn。"
+   }
+  },
+  "jei": {
+   "jei.config.client.ingredientList.overlaysEnabled.description": {
+    "value": "显示或隐藏原料与书签叠加层。这项偏好在重启游戏后仍会保留。",
+    "why": "沿用 8.4–8.6：8.4 的 JEI 19.70 改了这条说明：叠加层的显示状态现在会跨游戏保存。公共树那份是 8.3 及以前「只对本次游戏生效、不写入配置文件」的说法。"
+   },
+   "key.jei.cheatItemStack": {
+    "value": "作弊获得一组物品",
+    "why": "8.7 的 JEI 19.76.1.484 里这条英文是「Cheat One Stack」。8.1 及以前是「Cheat 1 Stack」，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn，那边 JEI 19.64.0.455 的英文与本版相同。"
+   },
+   "key.jei.cheatOneItem": {
+    "value": "作弊获得一个物品",
+    "why": "8.7 的 JEI 19.76.1.484 里这条英文是「Cheat One Item」。8.1 及以前是「Cheat 1 Item」，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn，那边 JEI 19.64.0.455 的英文与本版相同。"
+   },
+   "key.jei.showRecipe": {
+    "value": "显示悬停原料的配方",
+    "why": "8.7 的 JEI 19.76.1.484 里这条英文是「Show Recipe for Hovered Ingredient」。8.1 及以前是「Show Recipe」，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn，那边 JEI 19.64.0.455 的英文与本版相同。"
+   },
+   "key.jei.showUses": {
+    "value": "显示悬停原料的用途",
+    "why": "8.7 的 JEI 19.76.1.484 里这条英文是「Show Uses for Hovered Ingredient」。8.1 及以前是「Show Uses」，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn，那边 JEI 19.64.0.455 的英文与本版相同。"
+   },
+   "jei.config.client.lists.drawBackground": {
+    "value": "背景样式",
+    "why": "8.7 的 jei-1.21.1-neoforge-19.76.1.484.jar 里这条英文「Background Style」与 atm10sky-zh-cn 2.5.0 相同。8.2 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "jei.config.client.lists.drawBackground.description": {
+    "value": "选择原料列表、书签列表和查询历史列表后面的背景。",
+    "why": "8.7 的 jei-1.21.1-neoforge-19.76.1.484.jar 里这条英文与 atm10sky-zh-cn 2.5.0 相同。8.2 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "jei.config.client.lists.navigationMode.scrolling.description": {
+    "value": "用滚动条浏览两个列表。",
+    "why": "8.7 的 jei-1.21.1-neoforge-19.76.1.484.jar 里这条英文「Use scroll bars to move through both lists.」与 atm10sky-zh-cn 2.5.0 相同。8.2 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "jei.config.client.lists.navigationVisibility": {
+    "value": "导航显示",
+    "why": "8.7 的 jei-1.21.1-neoforge-19.76.1.484.jar 里这条英文「Navigation Visibility」与 atm10sky-zh-cn 2.5.0 相同。8.2 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "jei.config.client.lists.navigationVisibility.auto_hide.description": {
+    "value": "只有内容装不下时才显示导航控件和配方滚动条。",
+    "why": "8.7 的 jei-1.21.1-neoforge-19.76.1.484.jar 里这条英文与 atm10sky-zh-cn 2.5.0 相同。8.2 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "jei.config.client.lists.navigationVisibility.description": {
+    "value": "选择原料列表和书签列表的导航控件什么时候显示。同时也是配方滚动条的默认设置。",
+    "why": "8.7 的 jei-1.21.1-neoforge-19.76.1.484.jar 里这条英文与 atm10sky-zh-cn 2.5.0 相同。8.2 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "jei.config.client.lists.navigationVisibility.disabled.description": {
+    "value": "隐藏导航控件和配方滚动条。",
+    "why": "8.7 的 jei-1.21.1-neoforge-19.76.1.484.jar 里这条英文「Hide navigation controls and recipe scrollbars.」与 atm10sky-zh-cn 2.5.0 相同。8.2 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "jei.config.client.lists.navigationVisibility.enabled.description": {
+    "value": "始终显示导航控件和配方滚动条。",
+    "why": "8.7 的 jei-1.21.1-neoforge-19.76.1.484.jar 里这条英文「Always show navigation controls and recipe scrollbars.」与 atm10sky-zh-cn 2.5.0 相同。8.2 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "key.jei.cheatItemStack2": {
+    "value": "作弊获得一组物品（备用）",
+    "why": "8.7 的 jei-1.21.1-neoforge-19.76.1.484.jar 里这条英文「Cheat One Stack (Alternate)」与 atm10sky-zh-cn 2.5.0 相同。7.0–8.1 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "key.jei.cheatOneItem2": {
+    "value": "作弊获得一个物品（备用）",
+    "why": "8.7 的 jei-1.21.1-neoforge-19.76.1.484.jar 里这条英文「Cheat One Item (Alternate)」与 atm10sky-zh-cn 2.5.0 相同。7.0–8.1 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "key.jei.showRecipe2": {
+    "value": "显示悬停原料的配方（备用）",
+    "why": "8.7 的 jei-1.21.1-neoforge-19.76.1.484.jar 里这条英文「Show Recipe for Hovered Ingredient (Alternate)」与 atm10sky-zh-cn 2.5.0 相同。7.0–8.1 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "key.jei.showUses2": {
+    "value": "显示悬停原料的用途（备用）",
+    "why": "8.7 的 jei-1.21.1-neoforge-19.76.1.484.jar 里这条英文「Show Uses for Hovered Ingredient (Alternate)」与 atm10sky-zh-cn 2.5.0 相同。7.0–8.1 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "jei.config.client.sorting.ingredientTypeSortOrder.value": {
+    "value": "%s（%s）",
+    "why": "8.7 的 jei-1.21.1-neoforge-19.76.1.484.jar 里这条英文「%s (%s)」与 atm10sky-zh-cn 2.5.0 相同。8.2 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   }
+  },
+  "mahoutsukai": {
+   "mahoutsukai.book.displacement_boundary.desc": {
+    "value": "位移结界会把进入其范围（%%val2）的实体传送到另一侧；如果目的地被挡住，会向上寻找空位。 %%n %%n它每%%val1秒消耗施法者%%val0点法力。",
+    "why": "沿用 8.4–8.6：8.4 的 Mahou Tsukai 1.36.29 改了位移结界的行为说明：目的地被挡住时向上找空位，不再替换方块。公共树那份是 8.3 及以前的说法。"
+   },
+   "mahoutsukai.config.authority_break_slow_down_factor.comment": {
+    "value": "保留设置；破坏方块后的额外减速目前已停用。",
+    "why": "沿用 8.4–8.6：8.4 的 Mahou Tsukai 1.36.29 把这项改成保留设置。公共树那份是 8.3 及以前「目标碰到墙时的缓慢因数」的说法。"
+   },
+   "mahoutsukai.config.authority_break_slow_down_factor.name": {
+    "value": "假借之权保留缓慢因数",
+    "why": "沿用 8.4–8.6：8.4 的 Mahou Tsukai 1.36.29 把这项改名为保留设置。公共树那份是 8.3 及以前的「假借之权缓慢因数（墙）」。"
+   }
+  },
+  "neovitae": {
+   "book.neovitae.guide.spiritus.spirit_accumulator.cost.text": {
+    "value": "在炼金炉里装上共鸣器，放入魂结斑粒、常见灵质宝石、注灵石板、原生[#](8B0000)灵质结晶[#]()和气血储罐，再供给 2,000 mB 生命源质和[#](8B0000)45 点原生[#]()灵质。",
+    "why": "8.7 的 Neo Vitae 1.1.55 把这一段改写成配方说明，材料与数量和 jar 里的 recipe/athanor/resonator/spirit_accumulator.json 一致。8.4–8.6 是「烧一块灵质结晶补足灵质」的旧段落，模组自带的中文也还是旧段落。物品名取 Neo Vitae 自带的中文。"
+   }
+  },
+  "ftbquests": {
+   "ftbquests.reward.team_reward": {
+    "value": "每队奖励",
+    "why": "沿用 8.4–8.6：8.4 的 FTB Quests 2101.1.37 把「Team Reward」改成「Per-Team Reward」，强调奖励按队伍各发一份。公共树那份是 8.3 及以前的「队伍奖励」。"
+   }
+  },
+  "structurize": {
+   "structurize.preview_renderer.exception": {
+    "value": "蓝图预览渲染期间发生了错误。如果不介意，请将 latest.log 提交到 Structurize 的 Issue 追踪器。谢谢！",
+    "why": "沿用 8.4–8.6：8.4 的 Structurize 1.0.837 把「our issue tracker」改成「Structurize's issue tracker」。公共树那份是 8.3 及以前的「我们的」。"
+   },
+   "structurize.preview_renderer.cannot_render": {
+    "value": "渲染蓝图“%s”时发生了无法恢复的错误。如果您不介意，请将 latest.log 提交到 Structurize 的问题追踪器。谢谢！",
+    "why": "沿用 8.4–8.6：8.4 的 Structurize 1.0.837 把「our issue tracker」改成「Structurize's issue tracker」。公共树那份是 8.3 及以前的「我们的」。"
+   }
+  },
+  "fancymenu": {
+   "fancymenu.overlay.menu_bar.customization.settings.custom_window_title.tooltip": {
+    "value": "设置一个自定义窗口标题，用它来替换\n默认的“Minecraft 1.X.X”标题。\n\n支持占位符。占位符的值变化时，\n标题会自动更新。",
+    "why": "沿用 8.6：8.6 的 FancyMenu 3.10.0 改了这条英文：补了一段「支持占位符，值变化时标题自动更新」。公共树那份是 8.5 及以前的说法。"
+   },
+   "fancymenu.placeholders.negate_number.desc": {
+    "value": "把给定数字变成负数返回。\n如果给定数字本来就是负数或零，就原样返回。",
+    "why": "沿用 8.6：8.6 的 FancyMenu 3.10.0 改了这条英文：从「取相反数」改成「一律返回负数，负数和零原样返回」。公共树那份是 8.5 及以前的说法。"
+   },
+   "fancymenu.placeholders.video_background_paused_state.desc": {
+    "value": "按标识符返回 Video 菜单背景的暂停状态。\n如果背景已暂停，则返回 'true'，否则返回 'false'。\n\n要获取背景的标识符，右键编辑器背景，\n然后点“复制背景标识符”。",
+    "why": "沿用 8.6：8.6 的 FancyMenu 3.10.0 改了这条英文：把 element 改成 background。公共树那份是 8.5 及以前的说法。"
+   }
+  },
+  "logisticsnetworks": {
+   "gui.logisticsnetworks.node.filter.unfilterable": {
+    "value": "能量和魔源无法过滤",
+    "why": "沿用 8.6：8.6 的 物流网络 1.18.0 改了这条英文：写明是能量和魔源不能过滤。公共树那份是 8.5 及以前的说法。"
+   },
+   "gui.logisticsnetworks.computer.lnet_invalid_file": {
+    "value": ".lnet 文件无效：%s",
+    "why": "沿用 8.6：8.6 的 物流网络 1.18.0 改了这条英文：多了一个 %s 参数，带出无效的原因。公共树那份是 8.5 及以前的说法。"
+   },
+   "key.logisticsnetworks.wrench_colors": {
+    "value": "扳手设置",
+    "why": "8.7 的 logisticsnetworks-1.21.1-1.18.1.jar 里这条英文「Wrench Settings」与 atm10sky-zh-cn 2.5.0 相同。8.2 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "message.logisticsnetworks.wrench.colors.no_wrench": {
+    "value": "手持扳手才能编辑它的设置",
+    "why": "8.7 的 logisticsnetworks-1.21.1-1.18.1.jar 里这条英文「Hold a wrench to edit its settings」与 atm10sky-zh-cn 2.5.0 相同。8.2 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   }
+  },
+  "rftoolsutility": {
+   "message.rftoolsutility.redstone_receiver.gold": {
+    "value": "右击红石信号发信器或其他红石信号接收器进行链接",
+    "why": "沿用 8.6：8.6 的 RFTools Utility 7.0.13 改了这条英文：把 Matter Transmitter 改正为 Redstone Transmitter。公共树那份是 8.5 及以前的说法。"
+   }
+  },
+  "sophisticatedstorage": {
+   "item.sophisticatedstorage.pump_upgrade.tooltip": {
+    "value": "在储罐和相邻方块之间泵送流体",
+    "why": "沿用 8.6：8.6 的 精妙存储 1.6.18 改了这条英文：把「储罐升级」改成「储罐」，储罐方块也能用。公共树那份是 8.5 及以前的说法。"
+   },
+   "item.sophisticatedstorage.xp_pump_upgrade.tooltip": {
+    "value": "在储罐和玩家之间泵送经验",
+    "why": "沿用 8.6：8.6 的 精妙存储 1.6.18 改了这条英文：把「储罐升级」改成「储罐」，储罐方块也能用。公共树那份是 8.5 及以前的说法。"
+   },
+   "item.sophisticatedstorage.advanced_pump_upgrade.tooltip": {
+    "value": "在储罐和相邻方块之间泵送流体\n适用于手持流体容器和世界中的流体方块\n允许过滤泵送的流体",
+    "why": "沿用 8.6：8.6 的 精妙存储 1.6.18 改了这条英文：把「储罐升级」改成「储罐」，储罐方块也能用。公共树那份是 8.5 及以前的说法。"
+   }
+  },
+  "integratedcrafting": {
+   "info_book.integratedcrafting.crafting_interface.crafting.text3": {
+    "value": "不过，&l合成接口&r &l不会&r从已绑定的机器中导入合成结果。玩家需要自行确保合成结果最终会回到网络中。合成台是个例外，使用它进行合成时只需要一个 &l合成接口&r。只有当预期输出被&l插入&r存储网络时，&l合成接口&r 才会把合成任务标记为完成。这可以通过两种方式实现：在机器上放置一个启用的 &l集成管道导入器&r，或者让机器自动将产物输出到 &l合成接口&r 中。产物若是走别的路径进了相连的存储——比如别的模组的管道或漏斗直接写进箱子或抽屉——就&l不会&r被识别到，即使终端里已经看得见产物，合成任务也会一直等下去。任何被插入到 &l合成接口&r 中的内容（物品、流体、能量）都会被插入到该已配置频道的存储网络中。",
+    "why": "8.7 的 Integrated Crafting 1.8.2 里，这一段英文把「出现在存储网络中」改成「被插入存储网络」，并加了一句：产物经别的路径进入相连的存储时不会被识别。8.1 及以前是旧英文，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn，那边 Integrated Crafting 1.8.2 的英文与本版相同。"
+   }
+  },
+  "modern_industrialization": {
+   "modern_industrialization.configuration.hatchPlacementOverlay.tooltip": {
+    "value": "手持舱口时，显示多方块结构中可以放置舱口的位置。",
+    "why": "8.7 的 Modern-Industrialization-2.5.14.jar 里这条英文与 atm10sky-zh-cn 2.5.0 相同。7.0–8.1 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   }
+  }
+ }
+}
