@@ -4,5 +4,7 @@
  "LaserIO": "本包 laserio 的中文里写作「LaserIO 入门」，模组名保留、物品名译作「激光中继器」",
  "Pipez": "模组名，中文社区通称 Pipez；本包与 CFPA 均无中文先例，另译反而对不上玩家认知",
  "TrueType": "字体格式名，与 PNG、JSON 同类，中文语境不译",
- "ATM": "整合包简称，玩家通称 ATM"
+ "ATM": "整合包简称，玩家通称 ATM",
+ "Dinnerbone": "Mojang 开发者 Nathan Adams 的玩家 ID，原版命名牌彩蛋按这个英文名触发。中文 Minecraft Wiki「命名牌」页照写 Dinnerbone。Iron's Lib 的雕像姿势名照此保留",
+ "Him": "Minecraft 都市传说 Herobrine 相关的称呼，出自 him.html 页面。中文介绍照写 HIM，没有中文译名。Iron's Lib 的雕像姿势名照此保留"
 }

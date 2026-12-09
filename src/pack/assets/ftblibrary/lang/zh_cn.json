@@ -111,5 +111,6 @@
   "dimension.hyperbox.hyperbox": "超立方盒",
   "dimension.ae2.spatial_storage": "AE2空间存储",
   "itemGroup.ftbsuite.creative_tab": "FTB套件",
-  "item.ftblibrary.icon_item": "FTB图标"
+  "item.ftblibrary.icon_item": "FTB图标",
+  "ftblibrary.gui.loading": "加载中…"
 }

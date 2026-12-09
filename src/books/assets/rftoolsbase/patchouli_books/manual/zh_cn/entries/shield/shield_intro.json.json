@@ -1,6 +1,6 @@
 {
  "src": "assets/rftoolsbase/patchouli_books/manual/en_us/entries/shield/shield_intro.json",
- "sha1": "5497686f40226600fc9b9d9b5b462a2738f79f3a",
+ "sha1": "0804b6c4f76828147bac212cbd9a2b43ceead30a",
  "t": [
   [
    [
@@ -15,8 +15,8 @@
     0,
     "text"
    ],
-   "The Shield Projector can be used to protect areas against mobs or keep mobs in some area. It can also cause damage",
-   "护盾投射仪可用于保护区域免受生物侵扰，或将生物限制在某个区域内。它也能造成伤害。"
+   "The Shield Projector keeps mobs in or out and can damage them.$(br2)Place Shield Template blocks next to it or insert a Shape Card. Right-click the projector with a Smart Wrench in wrench mode to form the shield. Right-click again to dismantle it.",
+   "护盾投射仪可以把生物挡在区域外或困在区域内，也能对它们造成伤害。$(br2)在它旁边放置护盾支架，或者放入一张塑形卡片。手持扳手模式的智能扳手右键投射仪即可形成护盾，再次右键则拆除护盾。"
   ]
  ]
 }

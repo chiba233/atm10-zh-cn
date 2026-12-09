@@ -2382,5 +2382,11 @@
   "block.ars_nouveau.planarium_projector": "星象投影仪",
   "ars_nouveau.preview": "预览",
   "painting.ars_nouveau.resting_drygmy.title": "休憩的德格米",
-  "painting.ars_nouveau.starbuncle.title": "星宝石兽"
+  "painting.ars_nouveau.starbuncle.title": "星宝石兽",
+  "ars_nouveau.book_offset": "法术书 Y 偏移：",
+  "ars_nouveau.click_to_add": "点击收藏颜色",
+  "ars_nouveau.gradient_color_2": "可选，右键移除。",
+  "ars_nouveau.gradient_mode": "渐变色模式",
+  "ars_nouveau.right_click_to_remove": "右键移除",
+  "ars_nouveau.solid_mode": "纯色模式"
 }

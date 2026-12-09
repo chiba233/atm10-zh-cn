@@ -3,7 +3,7 @@
  "mod": "ars_elemental",
  "files": {
   "data/ars_elemental/recipe/tomes/camel_tome.json": {
-   "sha1": "968f3f412304051590e67a54845971e3c899e75f",
+   "sha1": "417bf88c46b65bb0eedcf2f1884a5555a87b1302",
    "t": [
     [
      "Summon a Camel for a short time.",
@@ -12,7 +12,7 @@
    ]
   },
   "data/ars_elemental/recipe/tomes/dolphin_tome.json": {
-   "sha1": "f518e7fabfe7f3951f7e85969fe05ad4de70a520",
+   "sha1": "f3439b7391a6ca2b8f5d75514398bf267108d188",
    "t": [
     [
      "Summon two rideable Dolphins for a short time.",
@@ -21,7 +21,7 @@
    ]
   },
   "data/ars_elemental/recipe/tomes/flower_tome.json": {
-   "sha1": "4b8a84785d70f0c664de6e26686db897d1e054d7",
+   "sha1": "9489ca9d723676035de29060cfa06efae43974c9",
    "t": [
     [
      "May the venom become the seed of a flower that will blossom in undeath.",
@@ -30,7 +30,7 @@
    ]
   },
   "data/ars_elemental/recipe/tomes/frostbite_tome.json": {
-   "sha1": "a6bf59925b0d17127116dcfc5ef780a8b0677047",
+   "sha1": "8d3591627bba7a34bb43a7d2c9827c7bb13c57f2",
    "t": [
     [
      "It's not easy to heal while you're a meat popsicle.",
@@ -39,7 +39,7 @@
    ]
   },
   "data/ars_elemental/recipe/tomes/glassmaker_tome.json": {
-   "sha1": "03e3900225456ae2ee9db2ecc9cb9d5972e0f768",
+   "sha1": "0042b3c1985e65d14f7c38b1499649af576af06c",
    "t": [
     [
      "Encase yourself in glass.",
@@ -48,7 +48,7 @@
    ]
   },
   "data/ars_elemental/recipe/tomes/hellflare_tome.json": {
-   "sha1": "b4c43ff90f31b2ccc989ceffbc4425deb21938d6",
+   "sha1": "fe0982098546844b5939adedc43a5527700425e9",
    "t": [
     [
      "These wicked flames cook so well that even armor becomes weaker to magic.",
@@ -57,7 +57,7 @@
    ]
   },
   "data/ars_elemental/recipe/tomes/leviosa_tome.json": {
-   "sha1": "57ebf14ecb6c9a1009129bd278e1ccfd864404b5",
+   "sha1": "4f8e5a82082f4f92a903b4fc0028257b0612773c",
    "t": [
     [
      "Way worse than being shulked, wind feels sharp today.",
@@ -66,7 +66,7 @@
    ]
   },
   "data/ars_elemental/recipe/tomes/magnet_tome.json": {
-   "sha1": "c71f41129af577e31c90832a6ac428276dcc0c0b",
+   "sha1": "33b34e5638414bc1980980008dce4906c599c645",
    "t": [
     [
      "Creates a gravity center that also attract nearby blocks.",
@@ -75,7 +75,7 @@
    ]
   },
   "data/ars_elemental/recipe/tomes/shrimp_pistol_tome.json": {
-   "sha1": "c3b5f1fc71121c806ff848f9799080950234f698",
+   "sha1": "4e76810528aa8173a3981eeeb53f97808e509048",
    "t": [
     [
      "Trap the enemy in a bubble that detonates shortly after from cavitation.",
@@ -84,7 +84,7 @@
    ]
   },
   "data/ars_elemental/recipe/tomes/skelehorse_tome.json": {
-   "sha1": "d4edf927aa7f4d49b77065a421db88766523f31d",
+   "sha1": "5a7e2821082b47bdf1508a17473330514ca10fc4",
    "t": [
     [
      "Summon a Skeletal Horse for a short time.",
@@ -93,7 +93,7 @@
    ]
   },
   "data/ars_elemental/recipe/tomes/strider_tome.json": {
-   "sha1": "3c29556a468028430afa3bb5615e0d34580efc55",
+   "sha1": "6ef881c5c68aea6ed28613bf98857bbb04d996ba",
    "t": [
     [
      "Summon a rideable Strider for a short time.",
@@ -102,7 +102,7 @@
    ]
   },
   "data/ars_elemental/recipe/tomes/zap_tome.json": {
-   "sha1": "580915a88a041c695b55804cbcade104e61061bb",
+   "sha1": "8122e86864dc97b78f01fc383fcb2dbc47753ef5",
    "t": [
     [
      "Starbchu, I Choose You!.",

@@ -1,0 +1,582 @@
+{
+ "_": "该版专属的资源包差异。lang 单键与 files 整页覆盖都必须写 why，见 scripts/gen_pack_overrides.py。8.7 的这份从 8.6 照抄，按 8.7 的 jar 逐键、逐页核过。8.7 升级了其中 12 个 jar：Integrated Scripting 1.1.1、Integrated Terminals 1.11.3、Integrated Crafting 1.8.2、JEI 19.76.1.484、Neo Vitae 1.1.55、FTB Quests 2101.1.40、Structurize 1.0.840、FancyMenu 3.11.1、物流网络 1.18.1、RFTools Utility 7.0.16、精妙存储 1.6.27、Modern Industrialization 2.5.14。被覆盖的英文键与书页都与 8.6 逐字节相同，只有 Neo Vitae 的 spirit_accumulator.cost.text 被改写，这一条按 8.7 的英文重译。其余 jar 与 8.6 是同一份。",
+ "files": {
+  "books-8.0": {
+   "why": "沿用 8.4–8.6：8.4 的 EnderDrives 1.5.23、Tombstone 9.5.6 与 8.3 是同一份 jar，散文页与 8.0 新版正文相同；公共树保留 7.0–7.3 的旧中文，因此本版必须叠加 books-8.0。"
+  },
+  "books-8.2": {
+   "why": "沿用 8.4–8.6：8.4 的 AE2 Import Export Card 1.9.1、Oracle Index 1.4.0 与 8.3 是同一份 jar；Modern Industrialization 升到 2.5.11，但 large_steam_boiler.md 与 oil_processing.md 的英文与 2.5.10 逐字节相同，所以沿用 books-8.2；8.1 及以前仍须保留旧正文。"
+  },
+  "books-8.5": {
+   "why": "energymeter 0.6.0（8.5–8.7 同一份 jar）改写了导览书 index.md 与 interface.md：新增初始各面禁用的说明、单位后缀、图表上下限虚线和整个红石面板。8.3、8.4 是 0.5.x，公共树保留旧中文，因此 0.6.0 的版本必须叠加 books-8.5。"
+  },
+  "books-8.6": {
+   "why": "沿用 8.6：logisticsnetworks 1.18.0 改写了导览书 integrations/index.md（加 Curios 一行）与 integrations/computercraft.md（getChannels 与实时数据多了 types、totals）。8.5 及以前是 1.17.2，公共树保留旧中文，因此本版必须叠加 books-8.6。8.7 的 1.18.1 里这两页英文与 1.18.0 逐字节相同。"
+  },
+  "kubejs-questpics": {
+   "why": "沿用 8.4–8.6：8.4 的 KubeJS 2101.7.2 build 377（提交 7973e69e）把 kubejs/assets 排到玩家资源包之上，汉化包里的中文任务书横幅被 ATM 原图盖住。这一层只给 8.4 带上客户端脚本，进世界时把汉化包里的横幅注册回原路径。8.1–8.3 的 KubeJS 是 build 374，汉化包仍在 kubejs/assets 之上，不需要。"
+  }
+ },
+ "lang": {
+  "apotheosis": {
+   "text.apotheosis.touched_by_malice": {
+    "value": "受恶意侵蚀（x%s）",
+    "why": "沿用 8.4–8.6：8.4 的 Apotheosis 8.9.0 与 8.3 是同一份 jar，这条英文仍带一个层数参数；公共树那份不带参数，沿用 8.3 的分叉。"
+   },
+   "book.apotheosis.landing": {
+    "value": "欢迎来到神化的世界。$(br2)神化属于 $(#8080FF)Apothic$() 系列模组，这本书把它们全写进来了。$(br2)只有装了对应的模组，相应章节才会出现。",
+    "why": "8.7 的 Apotheosis 8.9.0 里，这一页英文改成讲 Apothic 系列模组：这本书收录整个系列，装了对应的模组才显示相应章节。8.2 及以前讲的是「Modules」，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn，那边是同一份 jar。"
+   },
+   "item.apotheosis.sigil_of_malice.desc": {
+    "value": "过度充能一个词缀并重置另一个",
+    "why": "8.7 的 Apotheosis 8.9.0 里这条英文是「Overcharges one Affix and resets another」。8.1 及以前是「Applies Touch of Malice to an Affix Item」，公共树那份按旧英文译。译文取 Apotheosis 8.9.0 自带的中文，atm10sky-zh-cn 也是这样写的。"
+   }
+  },
+  "lootr": {
+   "lootr.commands.summon": {
+    "value": "已使用战利品表 %3$s 于 %2$s 处生成出了 Lootr %1$s。",
+    "why": "沿用 8.4–8.6：8.4 的 lootr 1.11.38.127 与 8.3 是同一份 jar：种类、坐标、战利品表三个参数；公共树那份按两个参数写，沿用 8.3 的分叉。译文照抄 atm10sky-zh-cn。"
+   },
+   "lootr.configuration.notification_delay": {
+    "value": "通知延迟",
+    "why": "8.7 的 Lootr 1.11.38.127 里这条英文是「Notification Delay」。8.2 及以前是「Delay」，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn，那边是同一份 jar。"
+   }
+  },
+  "integratedscripting": {
+   "info_book.integratedscripting.terminal.text7": {
+    "value": "编辑器支持有限的语法高亮，并会把第一处语法错误所在的行标成红色。将鼠标悬停在那一行上可以查看错误信息。",
+    "why": "沿用 8.4–8.6：8.4 的 Integrated Scripting 改写了这句：编辑器现在会标出第一处语法错误。公共树那份写的是 8.3 及以前「无法检测语法错误」的旧说法。"
+   },
+   "info_book.integratedscripting.writing.methods.text4": {
+    "value": "例如，全局函数&oitemstackIsStackable&r接受单个&8物品&0参数，并返回一个&9布尔型&0。相应的对象方法为&oisStackable&r，不接受参数。",
+    "why": "沿用 8.4–8.6：8.4 的 Integrated Scripting 把示例里的函数名改成 itemstackIsStackable 与 isStackable。公共树那份是 8.3 及以前的 itemstackStackable 与 stackable。"
+   },
+   "info_book.integratedscripting.advanced.external_editing.text2": {
+    "value": "脚本文件位于&oworld/integratedscripting/scripting-disks/&r目录下（单人世界见&osaves/&r目录）。各&l脚本磁盘&r分属不同的子目录，目录名称则分别是它们的ID。&l脚本磁盘&r的目录下即是该磁盘中存有的所有脚本文件。",
+    "why": "沿用 8.4–8.6：8.4 的 Integrated Scripting 把脚本目录改成 world/integratedscripting/scripting-disks/。公共树那份是 8.3 及以前的 world/integratedscripting/。"
+   },
+   "info_book.integratedscripting.tutorials.functions.text7": {
+    "value": "此示例脚本中调用了物品的内置方法，诸如&oisStackable()&r和&osize()&r。有关哪些方法可用的详细信息，后续可见完整手册。",
+    "why": "沿用 8.4–8.6：8.4 的 Integrated Scripting 把示例方法 stacksize() 改成 size()。公共树那份是 8.3 及以前的 stacksize()。"
+   }
+  },
+  "integratedterminals": {
+   "gui.integratedterminals.craftingplan.status.invalid_inputs": {
+    "value": "原料未被接受",
+    "why": "沿用 8.4–8.6：8.4 的 Integrated Terminals 1.11.1 把这条状态从「Recipe Not Allowed」改成「Inputs Not Accepted」。公共树那份是 8.3 及以前的说法。译文照抄 atm10sky-zh-cn。"
+   },
+   "gui.integratedterminals.craftingplan.status.invalid_inputs.desc": {
+    "value": "合成目标拒收了原料，稍后会重试",
+    "why": "沿用 8.4–8.6：8.4 的 Integrated Terminals 1.11.1 改了这条说明：合成目标拒收输入后会稍后重试。公共树那份是 8.3 及以前「无法插入」的说法。译文照抄 atm10sky-zh-cn。"
+   }
+  },
+  "jei": {
+   "jei.config.client.ingredientList.overlaysEnabled.description": {
+    "value": "显示或隐藏原料与书签叠加层。这项偏好在重启游戏后仍会保留。",
+    "why": "沿用 8.4–8.6：8.4 的 JEI 19.70 改了这条说明：叠加层的显示状态现在会跨游戏保存。公共树那份是 8.3 及以前「只对本次游戏生效、不写入配置文件」的说法。"
+   },
+   "key.jei.cheatItemStack": {
+    "value": "作弊获得一组物品",
+    "why": "8.7 的 JEI 19.76.1.484 里这条英文是「Cheat One Stack」。8.1 及以前是「Cheat 1 Stack」，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn，那边 JEI 19.64.0.455 的英文与本版相同。"
+   },
+   "key.jei.cheatOneItem": {
+    "value": "作弊获得一个物品",
+    "why": "8.7 的 JEI 19.76.1.484 里这条英文是「Cheat One Item」。8.1 及以前是「Cheat 1 Item」，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn，那边 JEI 19.64.0.455 的英文与本版相同。"
+   },
+   "key.jei.showRecipe": {
+    "value": "显示悬停原料的配方",
+    "why": "8.7 的 JEI 19.76.1.484 里这条英文是「Show Recipe for Hovered Ingredient」。8.1 及以前是「Show Recipe」，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn，那边 JEI 19.64.0.455 的英文与本版相同。"
+   },
+   "key.jei.showUses": {
+    "value": "显示悬停原料的用途",
+    "why": "8.7 的 JEI 19.76.1.484 里这条英文是「Show Uses for Hovered Ingredient」。8.1 及以前是「Show Uses」，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn，那边 JEI 19.64.0.455 的英文与本版相同。"
+   },
+   "jei.config.client.lists.drawBackground": {
+    "value": "背景样式",
+    "why": "8.7 的 jei-1.21.1-neoforge-19.76.1.484.jar 里这条英文「Background Style」与 atm10sky-zh-cn 2.5.0 相同。8.2 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "jei.config.client.lists.drawBackground.description": {
+    "value": "选择原料列表、书签列表和查询历史列表后面的背景。",
+    "why": "8.7 的 jei-1.21.1-neoforge-19.76.1.484.jar 里这条英文与 atm10sky-zh-cn 2.5.0 相同。8.2 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "jei.config.client.lists.navigationMode.scrolling.description": {
+    "value": "用滚动条浏览两个列表。",
+    "why": "8.7 的 jei-1.21.1-neoforge-19.76.1.484.jar 里这条英文「Use scroll bars to move through both lists.」与 atm10sky-zh-cn 2.5.0 相同。8.2 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "jei.config.client.lists.navigationVisibility": {
+    "value": "导航显示",
+    "why": "8.7 的 jei-1.21.1-neoforge-19.76.1.484.jar 里这条英文「Navigation Visibility」与 atm10sky-zh-cn 2.5.0 相同。8.2 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "jei.config.client.lists.navigationVisibility.auto_hide.description": {
+    "value": "只有内容装不下时才显示导航控件和配方滚动条。",
+    "why": "8.7 的 jei-1.21.1-neoforge-19.76.1.484.jar 里这条英文与 atm10sky-zh-cn 2.5.0 相同。8.2 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "jei.config.client.lists.navigationVisibility.description": {
+    "value": "选择原料列表和书签列表的导航控件什么时候显示。同时也是配方滚动条的默认设置。",
+    "why": "8.7 的 jei-1.21.1-neoforge-19.76.1.484.jar 里这条英文与 atm10sky-zh-cn 2.5.0 相同。8.2 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "jei.config.client.lists.navigationVisibility.disabled.description": {
+    "value": "隐藏导航控件和配方滚动条。",
+    "why": "8.7 的 jei-1.21.1-neoforge-19.76.1.484.jar 里这条英文「Hide navigation controls and recipe scrollbars.」与 atm10sky-zh-cn 2.5.0 相同。8.2 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "jei.config.client.lists.navigationVisibility.enabled.description": {
+    "value": "始终显示导航控件和配方滚动条。",
+    "why": "8.7 的 jei-1.21.1-neoforge-19.76.1.484.jar 里这条英文「Always show navigation controls and recipe scrollbars.」与 atm10sky-zh-cn 2.5.0 相同。8.2 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "key.jei.cheatItemStack2": {
+    "value": "作弊获得一组物品（备用）",
+    "why": "8.7 的 jei-1.21.1-neoforge-19.76.1.484.jar 里这条英文「Cheat One Stack (Alternate)」与 atm10sky-zh-cn 2.5.0 相同。7.0–8.1 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "key.jei.cheatOneItem2": {
+    "value": "作弊获得一个物品（备用）",
+    "why": "8.7 的 jei-1.21.1-neoforge-19.76.1.484.jar 里这条英文「Cheat One Item (Alternate)」与 atm10sky-zh-cn 2.5.0 相同。7.0–8.1 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "key.jei.showRecipe2": {
+    "value": "显示悬停原料的配方（备用）",
+    "why": "8.7 的 jei-1.21.1-neoforge-19.76.1.484.jar 里这条英文「Show Recipe for Hovered Ingredient (Alternate)」与 atm10sky-zh-cn 2.5.0 相同。7.0–8.1 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "key.jei.showUses2": {
+    "value": "显示悬停原料的用途（备用）",
+    "why": "8.7 的 jei-1.21.1-neoforge-19.76.1.484.jar 里这条英文「Show Uses for Hovered Ingredient (Alternate)」与 atm10sky-zh-cn 2.5.0 相同。7.0–8.1 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "jei.config.client.sorting.ingredientTypeSortOrder.value": {
+    "value": "%s（%s）",
+    "why": "8.7 的 jei-1.21.1-neoforge-19.76.1.484.jar 里这条英文「%s (%s)」与 atm10sky-zh-cn 2.5.0 相同。8.2 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   }
+  },
+  "mahoutsukai": {
+   "mahoutsukai.book.displacement_boundary.desc": {
+    "value": "位移结界会把进入其范围（%%val2）的实体传送到另一侧；如果目的地被挡住，会向上寻找空位。 %%n %%n它每%%val1秒消耗施法者%%val0点法力。",
+    "why": "沿用 8.4–8.6：8.4 的 Mahou Tsukai 1.36.29 改了位移结界的行为说明：目的地被挡住时向上找空位，不再替换方块。公共树那份是 8.3 及以前的说法。"
+   },
+   "mahoutsukai.config.authority_break_slow_down_factor.comment": {
+    "value": "保留设置；破坏方块后的额外减速目前已停用。",
+    "why": "沿用 8.4–8.6：8.4 的 Mahou Tsukai 1.36.29 把这项改成保留设置。公共树那份是 8.3 及以前「目标碰到墙时的缓慢因数」的说法。"
+   },
+   "mahoutsukai.config.authority_break_slow_down_factor.name": {
+    "value": "假借之权保留缓慢因数",
+    "why": "沿用 8.4–8.6：8.4 的 Mahou Tsukai 1.36.29 把这项改名为保留设置。公共树那份是 8.3 及以前的「假借之权缓慢因数（墙）」。"
+   }
+  },
+  "neovitae": {
+   "book.neovitae.guide.spiritus.spirit_accumulator.cost.text": {
+    "value": "在炼金炉里装上共鸣器，放入魂结斑粒、常见灵质宝石、注灵石板、原生[#](8B0000)灵质结晶[#]()和气血储罐，再供给 2,000 mB 生命源质和[#](8B0000)45 点原生[#]()灵质。",
+    "why": "8.7 的 Neo Vitae 1.1.55 把这一段改写成配方说明，材料与数量和 jar 里的 recipe/athanor/resonator/spirit_accumulator.json 一致。8.4–8.6 是「烧一块灵质结晶补足灵质」的旧段落，模组自带的中文也还是旧段落。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.alchemy_arrays.ender_sever_array.description": {
+    "value": "阻止附近的末影人和潜影贝传送。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.alchemy_arrays.ender_sever_array.intro.text": {
+    "value": "末影人和潜影贝无法传送进出法阵周围[#](8B0000)16 格[#]()内的保护区域。其他经由同一传送事件传送的生物也会被拦住。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.alchemy_arrays.ender_sever_array.usage.text": {
+    "value": "依次放入[#](8B0000)强固石板[#]()和[#](8B0000)末影之眼[#]()。阵列不需要维持。在它的范围内仍然可以使用[#](8B0000)末影珍珠[#]()和[#](8B0000)紫颂果[#]()。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.alchemy_arrays.liquified_experience_array.compat.text": {
+    "value": "阵列默认使用新血魔法的[#](4A0080)液化经验[#]()。服务端设置 liquified_experience.preferred_fluid 可以改用别的经验流体。同一配置节还设定每点经验对应多少 mB。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.alchemy_arrays.liquified_experience_array.description": {
+    "value": "在经验手册和储罐之间转移经验。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.alchemy_arrays.liquified_experience_array.intro.text": {
+    "value": "把经验手册放进箱子，在箱子上方画出阵列，依次放入紫水晶碎片和青金石。在箱子或阵列旁边放一个流体储罐。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.alchemy_arrays.liquified_experience_array.usage.text": {
+    "value": "阵列每秒把手册里存的经验转进储罐一次。给阵列通上红石信号，就会反过来把储罐里的经验灌回手册。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.alchemy_arrays.sentient_upgrades.aquatic.text": {
+    "value": "穿上整套才能用鳃和水生敏捷。鳃要在水下待 600 tick 学会，花 15 点，之后可以在水下一直呼吸。水生敏捷在游泳时训练，五级分别要 200、1,000、2,000、4,000、7,000 tick，花 3、7、13、26、42 点。每级加 20%% 游泳速度，最多 100%%。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.alchemy_arrays.sentient_upgrades.lava_strider.text": {
+    "value": "穿着整套并带着抗火效果，在熔岩里待 600 tick 就能训练出熔岩行者，花 20 点。抗火效果持续期间，可以在熔岩源方块上行走。潜行会沉下去。效果一结束就站不住了。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.alchemy_arrays.upgrade_deus_sanguinis.description": {
+    "value": "伤害敌人时获得 EV，再用 EV 吸收所受伤害。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.alchemy_arrays.upgrade_deus_sanguinis.effect.text": {
+    "value": "每级增加[#](8B0000)10 点血液虹吸[#]()和[#](8B0000)10 点气血护盾[#]()。两项属性在 10 级时都达到 100，但实际百分比默认最高[#](B8860B)95%%[#]()。[#](8B0000)气血护盾[#]()每吸收 1 点伤害消耗[#](4A0080)100 EV[#]()。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.alchemy_arrays.upgrade_deus_sanguinis.intro.text": {
+    "value": "把[#](8B0000)神圣血祭手册[#]()用在狱锻胸甲上。你打出造成伤害的一击时，血液虹吸会往你的本魂里加 EV。气血护盾会从本魂里花 EV 吸收受到的伤害。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.alchemy_arrays.upgrade_deus_sanguinis.severance.text": {
+    "value": "对其他玩家虹吸也会抽取对方的本魂，并让对方[#](8B0000)本魂断绝[#]()十秒。[#](8B0000)本魂断绝[#]()期间，对方无法获得 EV，本魂每次支付都要付双倍。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.alchemy_arrays.upgrade_deus_sanguinis.training.text": {
+    "value": "胸甲需要有[#](B8860B)700 点升级点数[#]()的容量。用过手册之后，花费 EV 就会训练这项升级。两次训练计数之间默认冷却十秒。最后一级花费[#](4A0080)200 点升级点数[#]()。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.alchemy_arrays.utility_arrays.light.text": {
+    "value": "[#](8B0000)光之阵列[#]()会在法阵上方一格的空气中放置 15 级光源，呈菱形分布，离中心最远三格。红石信号会关掉这些光源。对阵列使用一块荧石，破坏阵列时就会留下这些光源。之后要清掉它们，在同一位置放一个新阵列再破坏掉。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.alchemy_arrays.vortex_sigil.tabula_rasa.text": {
+    "value": "对运转中的阵列使用[#](8B0000)空白石板[#]()，它就不再吸引任何玩家，但仍会继续吸引生物。空手右击或破坏阵列可以取回石板。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.altar.ara_vitae.fluid_bottleneck.text": {
+    "value": "管道把 EV 送进祭坛的输入缓冲。没有符文时它装[#](8B0000)1,000 mB[#]()，每 20 tick 往液盆送[#](8B0000)20 mB[#]()。缓冲满了之后，再快的管道也得等下一次脉冲。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.altar.ara_vitae.fluid_runes.text": {
+    "value": "[#](8B0000)位移符文[#]()让每次转移更多，[#](8B0000)促速符文[#]()让脉冲更频繁，[#](8B0000)增容符文[#]()让缓冲更大。输入缓冲在两次脉冲之间就空了的话，再升级路由器。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.rituals.deus_rituals.deus_quarry_terrain.text": {
+    "value": "无尽矿场看的是刚毅灵质和残毁灵质，神圣无尽矿场则按[#](8B0000)仪式配置杖[#]()的设置工作，它提供三种地形模式。\\\n\\\n- [#](8B0000)回填[#]()（默认）把挖掉的矿石换成天然石头。\\\n- [#](8B0000)留洞[#]()只挖矿石，其他岩石留着。\\\n- [#](8B0000)清理岩石[#]()连常见的填充岩石一起清掉，每格 10 EV。\\\n\\\n这三种模式都不耗灵质，精准采集和时运都能用。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.rituals.ritual_diviner.tenebrae_crafting.text": {
+    "value": "搭建下一个法阵时，仪式占卜杖及其薄暮、神圣版本都可以重复使用。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.rituals.ritual_enchanted_vitae.closes.text": {
+    "value": "绑定成功后仪式就会关闭。要附魔第二件物品，再用激活水晶点一次主仪式石。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.rituals.ritual_hellforging.armor.text": {
+    "value": "狱锻的感知盔甲拥有下界合金级的护甲值、盔甲韧性和击退抗性，不会在火焰或熔岩中烧毁。\\\n\\\n狱锻一件 600 点的胸甲，容量会提高到[#](B8860B)700[#]()。它获得的训练经验[#](B8860B)多 50%%[#]()。手册和仪式给的量不变。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.rituals.ritual_hellforging.overcharge.text": {
+    "value": "狱锻工具或生命律法在超过[#](4A0080)4,000 灵质[#]()后还会继续变强。你的灵质每翻一倍，加成就增加同样的量，直到[#](4A0080)32,000[#]()。到那时，伤害、速度、掉落和触及距离的加成比平常的最高值强 50%%。注意每次挥动也会消耗更多灵质。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.rituals.ritual_hellforging.tools.text": {
+    "value": "狱锻的感知工具即使没有灵质，也保持下界合金级的挖掘能力和耐久。默认伤害提高 30%%，每次挥动少耗 25%% 灵质。\\\n\\\n生命律法获得同样的伤害和消耗加成，成长快 50%%。要在时运和精准采集之间切换，按住潜行再按循环模式键。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.rituals.ritual_magnetic.backfill.text": {
+    "value": "矿场默认在挖掉矿石的地方留下空洞。[#](8B0000)刚毅灵质[#]()会用附近天然石头的同种方块填上空洞。附近没有合适的方块时就用石头。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.spiritus.routing_nodes.fluid_bottleneck.text": {
+    "value": "管道把 EV 送进祭坛的输入缓冲。它默认装 1,000 mB，每秒往液盆送 20 mB。缓冲已经满了的话，再快的路由器也填不进去。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.spiritus.routing_nodes.fluid_runes.text": {
+    "value": "位移符文提高每次脉冲的转移量。促速符文缩短间隔。增容符文增加容量。缓冲一直是满的话，先升级祭坛，再提高路由器的吞吐量。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.spiritus.routing_nodes.spiritus_channel.text": {
+    "value": "在输出路由节点或万能路由节点的[#](8B0000)灵质[#]()标签页里，选一种[#](8B0000)要素[#]()并设定[#](8B0000)保留[#]()量。节点会从相连的积聚器取灵质，补满自己所在的区块。它不需要相邻的储罐。选「关」或把[#](8B0000)保留[#]()设为零即可停止。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.spiritus.sanguine_crafter.packing.text": {
+    "value": "压缩把四个或九个相同物品合成一个。解压按相反方向还原。两种模式都要求两个方向都有对应的合成配方，所以单向转换会被跳过。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.spiritus.spirit_accumulator.attunement.text": {
+    "value": "[#](8B0000)右键[#]()积聚器可以循环切换要素，再潜行右键锁定。也可以拿想要的那种要素的结晶使用一次，一步选定并锁定。结晶不会被消耗。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.spiritus.spirit_accumulator.retuning.text": {
+    "value": "要换要素，潜行右键可以往区块里排出最多[#](8B0000)50[#]()。积聚器清空后，再潜行右键一次就会解锁。通过网络把它抽干不会解锁。破坏方块时，它存着的要素和灵质会随方块一起保留。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   }
+  },
+  "ftbquests": {
+   "ftbquests.reward.team_reward": {
+    "value": "每队奖励",
+    "why": "沿用 8.4–8.6：8.4 的 FTB Quests 2101.1.37 把「Team Reward」改成「Per-Team Reward」，强调奖励按队伍各发一份。公共树那份是 8.3 及以前的「队伍奖励」。"
+   },
+   "key.ftbquests.gui_quest_panel.add_line": {
+    "value": "插入行",
+    "why": "8.7 的 FTB Quests 2101.1.40 把这两个按键的英文对调回来：add_line 是 Insert Line。8.6 及以前写反了，公共树那份跟着旧英文写成「插入图片」。"
+   },
+   "key.ftbquests.gui_quest_panel.add_image": {
+    "value": "插入图片",
+    "why": "8.7 的 FTB Quests 2101.1.40 把这两个按键的英文对调回来：add_image 是 Insert Image。8.6 及以前写反了，公共树那份跟着旧英文写成「插入行」。"
+   },
+   "ftbquests.pinned.pinned_quests_scale": {
+    "value": "置顶任务面板缩放（游戏内）",
+    "why": "8.7 的 FTB Quests 2101.1.40 在这条后面加了 (In-Game)，与新加的 pinned_quests_scale_widget（Quest Screen）区分。公共树那份按旧英文译。"
+   }
+  },
+  "structurize": {
+   "structurize.preview_renderer.exception": {
+    "value": "蓝图预览渲染期间发生了错误。如果不介意，请将 latest.log 提交到 Structurize 的 Issue 追踪器。谢谢！",
+    "why": "沿用 8.4–8.6：8.4 的 Structurize 1.0.837 把「our issue tracker」改成「Structurize's issue tracker」。公共树那份是 8.3 及以前的「我们的」。"
+   },
+   "structurize.preview_renderer.cannot_render": {
+    "value": "渲染蓝图“%s”时发生了无法恢复的错误。如果您不介意，请将 latest.log 提交到 Structurize 的问题追踪器。谢谢！",
+    "why": "沿用 8.4–8.6：8.4 的 Structurize 1.0.837 把「our issue tracker」改成「Structurize's issue tracker」。公共树那份是 8.3 及以前的「我们的」。"
+   }
+  },
+  "fancymenu": {
+   "fancymenu.overlay.menu_bar.customization.settings.custom_window_title.tooltip": {
+    "value": "设置一个自定义窗口标题，用它来替换\n默认的“Minecraft 1.X.X”标题。\n\n支持占位符。占位符的值变化时，\n标题会自动更新。",
+    "why": "沿用 8.6：8.6 的 FancyMenu 3.10.0 改了这条英文：补了一段「支持占位符，值变化时标题自动更新」。公共树那份是 8.5 及以前的说法。"
+   },
+   "fancymenu.placeholders.negate_number.desc": {
+    "value": "把给定数字变成负数返回。\n如果给定数字本来就是负数或零，就原样返回。",
+    "why": "沿用 8.6：8.6 的 FancyMenu 3.10.0 改了这条英文：从「取相反数」改成「一律返回负数，负数和零原样返回」。公共树那份是 8.5 及以前的说法。"
+   },
+   "fancymenu.placeholders.video_background_paused_state.desc": {
+    "value": "按标识符返回 Video 菜单背景的暂停状态。\n如果背景已暂停，则返回 'true'，否则返回 'false'。\n\n要获取背景的标识符，右键编辑器背景，\n然后点“复制背景标识符”。",
+    "why": "沿用 8.6：8.6 的 FancyMenu 3.10.0 改了这条英文：把 element 改成 background。公共树那份是 8.5 及以前的说法。"
+   },
+   "fancymenu.actions.play_audio.edit.base_volume.desc": {
+    "value": "音频音量的倍率。100%% 表示满音量。",
+    "why": "8.7 的 FancyMenu 3.11.1 把这条英文里的 % 都写成了 %%，译文跟着写 %%。公共树那份按 3.10.0 及以前的英文写单个 %。"
+   },
+   "fancymenu.backgrounds.browser.media_volume.desc": {
+    "value": "设置音频和视频等媒体元素的基础音量。\n数值应在 0.0（0%%）到 1.0（100%%）之间。\n某些情况下这可能不会生效。",
+    "why": "8.7 的 FancyMenu 3.11.1 把这条英文里的 % 都写成了 %%，译文跟着写 %%。公共树那份按 3.10.0 及以前的英文写单个 %。"
+   },
+   "fancymenu.decoration_overlays.browser.media_volume.desc": {
+    "value": "设置音频和视频等媒体元素的基础音量。\n数值应在 0.0（0%%）到 1.0（100%%）之间。\n某些情况下这可能不会生效。",
+    "why": "8.7 的 FancyMenu 3.11.1 把这条英文里的 % 都写成了 %%，译文跟着写 %%。公共树那份按 3.10.0 及以前的英文写单个 %。"
+   },
+   "fancymenu.elements.browser.media_volume.desc": {
+    "value": "设置音频和视频等媒体元素的基础音量。\n值应在 0.0（0%%）到 1.0（100%%）之间。\n这个在某些情况下可能不会生效。",
+    "why": "8.7 的 FancyMenu 3.11.1 把这条英文里的 % 都写成了 %%，译文跟着写 %%。公共树那份按 3.10.0 及以前的英文写单个 %。"
+   },
+   "fancymenu.buddy.achievement.energizer.desc": {
+    "value": "在整个会话里让 Buddy 的能量保持在 80%% 以上",
+    "why": "8.7 的 FancyMenu 3.11.1 把这条英文里的 % 都写成了 %%，译文跟着写 %%。公共树那份按 3.10.0 及以前的英文写单个 %。"
+   },
+   "fancymenu.buddy.achievement.perfect_harmony.desc": {
+    "value": "在整个会话里让所有 Buddy 状态都保持在 90%% 以上",
+    "why": "8.7 的 FancyMenu 3.11.1 把这条英文里的 % 都写成了 %%，译文跟着写 %%。公共树那份按 3.10.0 及以前的英文写单个 %。"
+   },
+   "fancymenu.elements.animation_controller.keyframe_manager.pause_recording_to_drag_progress": {
+    "value": "把录制速度设为 0%%，这样就能手动拖动进度条了！",
+    "why": "8.7 的 FancyMenu 3.11.1 把这条英文里的 % 都写成了 %%，译文跟着写 %%。公共树那份按 3.10.0 及以前的英文写单个 %。"
+   },
+   "fancymenu.elements.animation_controller.keyframe_manager.pause_recording_to_edit_keyframe": {
+    "value": "把录制速度设为 0%%，这样才能编辑关键帧！",
+    "why": "8.7 的 FancyMenu 3.11.1 把这条英文里的 % 都写成了 %%，译文跟着写 %%。公共树那份按 3.10.0 及以前的英文写单个 %。"
+   },
+   "fancymenu.placeholders.world.player_item_use_progress_fm.desc": {
+    "value": "返回玩家当前的物品使用进度。\n比如吃食物、喝药水、拉弓之类的进度都会显示在这里。\n返回值是 0.0（0%%）到 1.0（100%%）之间的小数。",
+    "why": "8.7 的 FancyMenu 3.11.1 把这条英文里的 % 都写成了 %%，译文跟着写 %%。公共树那份按 3.10.0 及以前的英文写单个 %。"
+   },
+   "fancymenu.requirements.world.is_attack_strength_weakened.desc": {
+    "value": "玩家的攻击强度当前是否未达到 100%%。\n在原版中，这意味着攻击指示器可见。\n如果没有加载世界，则返回 false。",
+    "why": "8.7 的 FancyMenu 3.11.1 把这条英文里的 % 都写成了 %%，译文跟着写 %%。公共树那份按 3.10.0 及以前的英文写单个 %。"
+   },
+   "fancymenu.decoration_overlays.leaves.color_end.desc": {
+    "value": "自定义范围的结束颜色，使用以 # 开头的 HEX 颜色值。",
+    "why": "8.7 的 FancyMenu 3.11.1 改写了这条英文。译文照抄 atm10sky-zh-cn，那边 3.11.0 的这条英文与本版相同。公共树那份按旧英文译。"
+   },
+   "fancymenu.decoration_overlays.leaves.color_start.desc": {
+    "value": "自定义范围的起始颜色，使用以 # 开头的 HEX 颜色值。",
+    "why": "8.7 的 FancyMenu 3.11.1 改写了这条英文。译文照抄 atm10sky-zh-cn，那边 3.11.0 的这条英文与本版相同。公共树那份按旧英文译。"
+   },
+   "fancymenu.decoration_overlays.rain.puddles.desc": {
+    "value": "界面元素和屏幕底部是否会覆上一层薄薄的水膜，雨滴落下的地方会泛起涟漪。",
+    "why": "8.7 的 FancyMenu 3.11.1 改写了这条英文。译文照抄 atm10sky-zh-cn，那边 3.11.0 的这条英文与本版相同。公共树那份按旧英文译。"
+   },
+   "fancymenu.editor.shortcuts.cut": {
+    "value": "Ctrl + X",
+    "why": "8.7 的 FancyMenu 3.11.1 改写了这条英文。译文照抄 atm10sky-zh-cn，那边 3.11.0 的这条英文与本版相同。公共树那份按旧英文译。"
+   },
+   "fancymenu.placeholders.error.text_too_long": {
+    "value": "§c§l错误：§r这段文本太长，无法替换其中的占位符！最多只能有 %s 个字符。",
+    "why": "8.7 的 FancyMenu 3.11.1 改写了这条英文。译文照抄 atm10sky-zh-cn，那边 3.11.0 的这条英文与本版相同。公共树那份按旧英文译。"
+   },
+   "fancymenu.placeholders.nbt_data_get.client.desc": {
+    "value": "直接从客户端的世界状态读取 NBT。\n支持带有 type/name/tag/limit/sort/distance/x/y/z/dx/dy/dz 选项的实体选择器，\n以及绝对、相对（~）或局部（^）方块坐标，完全在客户端返回数值、\n字符串、SNBT 或 JSON 格式。",
+    "why": "8.7 的 FancyMenu 3.11.1 改写了这条英文：坐标多了局部（^），返回格式多了 JSON。公共树那份按旧英文译。"
+   },
+   "fancymenu.actions.variables.set.desc": {
+    "value": "把文本内容存进变量里，以便在\n占位符、条件需求等地方使用。\n\n列表变量仍是列表：像 [\"a\",\"b\"] 这样的 JSON 数组\n会成为它的各个条目，其他文本成为唯一的条目，\n空文本会清空列表。",
+    "why": "8.7 的 FancyMenu 3.11.1 改写了这条英文。公共树那份按 3.10.0 及以前的英文译。"
+   },
+   "fancymenu.decoration_overlays.confetti.particle_cap.desc": {
+    "value": "同时最多能有多少片落地的彩纸。\n超出时，最早落地的会闪一下消失。",
+    "why": "8.7 的 FancyMenu 3.11.1 改写了这条英文。公共树那份按 3.10.0 及以前的英文译。"
+   },
+   "fancymenu.decoration_overlays.fireflies.scale.desc": {
+    "value": "让萤火虫变大。数值会取整，让每个像素都保持方正。\n需要在 1.0 到 4.0 之间。",
+    "why": "8.7 的 FancyMenu 3.11.1 改写了这条英文。公共树那份按 3.10.0 及以前的英文译。"
+   },
+   "fancymenu.decoration_overlays.leaves.scale.desc": {
+    "value": "让树叶变大。数值会取整，让每个像素都保持方正。\n需要在 1.0 到 5.0 之间。",
+    "why": "8.7 的 FancyMenu 3.11.1 改写了这条英文。公共树那份按 3.10.0 及以前的英文译。"
+   },
+   "fancymenu.decoration_overlays.rain.thunder.desc": {
+    "value": "是否不时落下闪电，带有分叉的电光和柔和的闪光。\n\n§z警告：这会让屏幕闪烁！如果你对闪光敏感，请不要使用这个！",
+    "why": "8.7 的 FancyMenu 3.11.1 改写了这条英文。公共树那份按 3.10.0 及以前的英文译。"
+   },
+   "fancymenu.decoration_overlays.string_lights.flicker_speed.desc": {
+    "value": "灯光程序运行的速度。设为 0 时灯光保持不动。\n需要在 0.0 到 2.0 之间。",
+    "why": "8.7 的 FancyMenu 3.11.1 改写了这条英文。公共树那份按 3.10.0 及以前的英文译。"
+   },
+   "fancymenu.decoration_overlays.string_lights.scale.desc": {
+    "value": "调整灯泡大小和间距。大小按整档（1x、2x、3x）取值，让每个像素都保持方正。\n需要在 0.35 到 2.5 之间。",
+    "why": "8.7 的 FancyMenu 3.11.1 改写了这条英文。公共树那份按 3.10.0 及以前的英文译。"
+   },
+   "fancymenu.listeners.on_variable_updated.desc": {
+    "value": "当 FancyMenu 变量被更新/设置时，这个监听器就会触发。\n\n它会为动作和条件提供以下变量：\n\n- §z$$var_name §r= 变量名\n- §z$$old_value §r= 旧变量值\n- §z$$new_value §r= 新变量值\n\n对于列表变量，两个值都是整个列表的\nJSON 数组，例如 [\"a\",\"b\"]。",
+    "why": "8.7 的 FancyMenu 3.11.1 改写了这条英文。公共树那份按 3.10.0 及以前的英文译。"
+   },
+   "fancymenu.placeholders.get_variable.desc": {
+    "value": "获取已存变量的文本内容。\n这只能用于 FancyMenu 保存的变量，\n对模组变量或原版变量无效。\n\n只要把“some_variable”替换成实际变量名就行。\n\n列表变量会以 JSON 数组给出全部条目，例如 [\"apple\",\"banana\"]。要取单个条目，请用列表占位符，例如“获取列表条目”。",
+    "why": "8.7 的 FancyMenu 3.11.1 改写了这条英文。公共树那份按 3.10.0 及以前的英文译。"
+   },
+   "fancymenu.requirements.is_variable_value.desc": {
+    "value": "检查已存储变量的文本内容是否为 X。\n这只适用于通过 FancyMenu 存储的变量，\n对模组或原版变量无效。\n\n对于列表变量，比较的是全部条目组成的 JSON 数组，例如 [\"apple\",\"banana\"]。要检查单个条目，请用“列表包含条目”。",
+    "why": "8.7 的 FancyMenu 3.11.1 改写了这条英文。公共树那份按 3.10.0 及以前的英文译。"
+   },
+   "fancymenu.requirements.screens.manage_screen.add_group.desc": {
+    "value": "添加一个新的需求组。\n\n需求组可以包含多个需求，\n基本上可以把它们\n合成一个大需求。\n\n需求组有两种模式。\n在§zAND §r模式下，所有需求都必须\n返回 TRUE（也就是“行，加载！”），\n但在§zOR §r模式下，只需要一个需求\n返回 TRUE。\n\n组里还可以再放组，\n这样就能组合成\n§z(A AND B) OR (C AND D)§r。",
+    "why": "8.7 的 FancyMenu 3.11.1 改写了这条英文。公共树那份按 3.10.0 及以前的英文译。"
+   },
+   "fancymenu.requirements.screens.manage_screen.group_settings.edit_requirements.desc": {
+    "value": "管理所选组内的需求和组。",
+    "why": "8.7 的 FancyMenu 3.11.1 改写了这条英文。公共树那份按 3.10.0 及以前的英文译。"
+   }
+  },
+  "logisticsnetworks": {
+   "gui.logisticsnetworks.node.filter.unfilterable": {
+    "value": "能量和魔源无法过滤",
+    "why": "沿用 8.6：8.6 的 物流网络 1.18.0 改了这条英文：写明是能量和魔源不能过滤。公共树那份是 8.5 及以前的说法。"
+   },
+   "gui.logisticsnetworks.computer.lnet_invalid_file": {
+    "value": ".lnet 文件无效：%s",
+    "why": "沿用 8.6：8.6 的 物流网络 1.18.0 改了这条英文：多了一个 %s 参数，带出无效的原因。公共树那份是 8.5 及以前的说法。"
+   },
+   "key.logisticsnetworks.wrench_colors": {
+    "value": "扳手设置",
+    "why": "8.7 的 logisticsnetworks-1.21.1-1.18.1.jar 里这条英文「Wrench Settings」与 atm10sky-zh-cn 2.5.0 相同。8.2 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   },
+   "message.logisticsnetworks.wrench.colors.no_wrench": {
+    "value": "手持扳手才能编辑它的设置",
+    "why": "8.7 的 logisticsnetworks-1.21.1-1.18.1.jar 里这条英文「Hold a wrench to edit its settings」与 atm10sky-zh-cn 2.5.0 相同。8.2 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   }
+  },
+  "rftoolsutility": {
+   "message.rftoolsutility.redstone_receiver.gold": {
+    "value": "右击红石信号发信器或其他红石信号接收器进行链接",
+    "why": "沿用 8.6：8.6 的 RFTools Utility 7.0.13 改了这条英文：把 Matter Transmitter 改正为 Redstone Transmitter。公共树那份是 8.5 及以前的说法。"
+   }
+  },
+  "sophisticatedstorage": {
+   "item.sophisticatedstorage.pump_upgrade.tooltip": {
+    "value": "在储罐和相邻方块之间泵送流体",
+    "why": "沿用 8.6：8.6 的 精妙存储 1.6.18 改了这条英文：把「储罐升级」改成「储罐」，储罐方块也能用。公共树那份是 8.5 及以前的说法。"
+   },
+   "item.sophisticatedstorage.xp_pump_upgrade.tooltip": {
+    "value": "在储罐和玩家之间泵送经验",
+    "why": "沿用 8.6：8.6 的 精妙存储 1.6.18 改了这条英文：把「储罐升级」改成「储罐」，储罐方块也能用。公共树那份是 8.5 及以前的说法。"
+   },
+   "item.sophisticatedstorage.advanced_pump_upgrade.tooltip": {
+    "value": "在储罐和相邻方块之间泵送流体\n适用于手持流体容器和世界中的流体方块\n允许过滤泵送的流体",
+    "why": "沿用 8.6：8.6 的 精妙存储 1.6.18 改了这条英文：把「储罐升级」改成「储罐」，储罐方块也能用。公共树那份是 8.5 及以前的说法。"
+   }
+  },
+  "integratedcrafting": {
+   "info_book.integratedcrafting.crafting_interface.crafting.text3": {
+    "value": "不过，&l合成接口&r &l不会&r从已绑定的机器中导入合成结果。玩家需要自行确保合成结果最终会回到网络中。合成台是个例外，使用它进行合成时只需要一个 &l合成接口&r。只有当预期输出被&l插入&r存储网络时，&l合成接口&r 才会把合成任务标记为完成。这可以通过两种方式实现：在机器上放置一个启用的 &l集成管道导入器&r，或者让机器自动将产物输出到 &l合成接口&r 中。产物若是走别的路径进了相连的存储——比如别的模组的管道或漏斗直接写进箱子或抽屉——就&l不会&r被识别到，即使终端里已经看得见产物，合成任务也会一直等下去。任何被插入到 &l合成接口&r 中的内容（物品、流体、能量）都会被插入到该已配置频道的存储网络中。",
+    "why": "8.7 的 Integrated Crafting 1.8.2 里，这一段英文把「出现在存储网络中」改成「被插入存储网络」，并加了一句：产物经别的路径进入相连的存储时不会被识别。8.1 及以前是旧英文，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn，那边 Integrated Crafting 1.8.2 的英文与本版相同。"
+   }
+  },
+  "modern_industrialization": {
+   "modern_industrialization.configuration.hatchPlacementOverlay.tooltip": {
+    "value": "手持舱口时，显示多方块结构中可以放置舱口的位置。",
+    "why": "8.7 的 Modern-Industrialization-2.5.14.jar 里这条英文与 atm10sky-zh-cn 2.5.0 相同。7.0–8.1 的英文不同，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn。"
+   }
+  },
+  "relics": {
+   "relics.description.researching.general.relic_progress.extra_info": {
+    "value": "显示遗物距离其最大潜力的接近程度。由遗物的等阶、等级以及能力的品质决定。",
+    "why": "8.7 的 Relics 0.12.13 改写了这条英文。公共树那份按 8.6 及以前的英文译。"
+   },
+   "relics.description.researching.general.relic_rank.extra_info": {
+    "value": "通过手动提升遗物等阶获得，此举将提高其最高等级。",
+    "why": "8.7 的 Relics 0.12.13 改写了这条英文。公共树那份按 8.6 及以前的英文译。"
+   },
+   "relics.description.researching.relic.experience.extra_info": {
+    "value": "通过按设计用途使用遗物能力获得（更多详情请参阅经验来源章节）。当经验达到上限时，遗物提升1级，其所有已解锁的能力都会变强。",
+    "why": "8.7 的 Relics 0.12.13 改写了这条英文。公共树那份按 8.6 及以前的英文译。"
+   },
+   "relics.description.relic.rankup.cost.entry_1": {
+    "value": "%1$s点经验（%2$s相对等级）",
+    "why": "8.7 的 Relics 0.12.13 把升阶花费从遗物等级改成经验，多了第二个参数。译法与同一句英文的 relics.description.ability.reroll.cost.entry_1 一致。"
+   },
+   "relics.description.relic.rankup.description": {
+    "value": "提升遗物等阶，从而提高其最高等级，并改变某些能力的行为模式。",
+    "why": "8.7 的 Relics 0.12.13 改写了这条英文。公共树那份按 8.6 及以前的英文译。"
+   }
+  },
+  "moogs_structures": {
+   "moogs_structures.config.reload_notice": {
+    "value": "退回标题界面再重新进入世界后，改动会对新区块生效。",
+    "why": "8.7 的 MoogsStructureLib 4.1.0 改写了这条英文。公共树那份按 8.6 及以前的英文译。"
+   },
+   "moogs_structures.config.universal_frequency.tooltip": {
+    "value": "这里所有结构的常见程度。2x 约为两倍数量。",
+    "why": "8.7 的 MoogsStructureLib 4.1.0 改写了这条英文。公共树那份按 8.6 及以前的英文译。"
+   },
+   "moogs_structures.config.mod_frequency.tooltip": {
+    "value": "这个模组的结构的常见程度。",
+    "why": "8.7 的 MoogsStructureLib 4.1.0 改写了这条英文，去掉了 %s 参数和倍数说明。公共树那份按 8.6 及以前的英文译。"
+   },
+   "moogs_structures.config.preview.unavailable": {
+    "value": "这个模组没有预览。",
+    "why": "8.7 的 MoogsStructureLib 4.1.0 改写了这条英文。公共树那份按 8.6 及以前的英文译。"
+   }
+  },
+  "eternal_starlight": {
+   "item.eternal_starlight.music_disc_brisk.desc": {
+    "value": "德普斯 - 轻快",
+    "why": "8.7 的 Eternal Starlight 0.9.2 把这张唱片的作者从 Binke 改成 Depus。Depus 的译法与本包其他唱片一致。"
+   },
+   "jukebox_song.eternal_starlight.brisk": {
+    "value": "德普斯 - 轻快",
+    "why": "8.7 的 Eternal Starlight 0.9.2 把这张唱片的作者从 Binke 改成 Depus。Depus 的译法与本包其他唱片一致。"
+   }
+  },
+  "xnet": {
+   "message.xnet.router.header": {
+    "value": "控制器用彩色连接器接入，路由网络用路由连接器接入。",
+    "why": "8.7 的 XNet 7.0.10 改写了这条英文。公共树那份按 7.0.9 及以前的英文译。物品名取本包已有的译名。"
+   },
+   "message.xnet.wireless_router.header": {
+    "value": "用路由网络线缆连到路由器，线缆两端各接一个路由连接器。",
+    "why": "8.7 的 XNet 7.0.10 改写了这条英文。公共树那份按 7.0.9 及以前的英文译。物品名取本包已有的译名。"
+   }
+  },
+  "reliquary": {
+   "reliquary.configuration.pushableEntitiesBlacklist": {
+    "value": "被阻挡的推开实体（已弃用）",
+    "why": "8.7 的 Reliquary 2.0.87 给这条旧设置加了 (Deprecated)，同名的新设置另用 *BlockList 键。公共树那份按旧英文译，不加的话两项设置显示同一个名字。"
+   },
+   "reliquary.configuration.pushableProjectilesBlacklist": {
+    "value": "被阻挡的弹射物推开（已弃用）",
+    "why": "8.7 的 Reliquary 2.0.87 给这条旧设置加了 (Deprecated)，同名的新设置另用 *BlockList 键。公共树那份按旧英文译，不加的话两项设置显示同一个名字。"
+   },
+   "reliquary.configuration.huntableEntitiesBlacklist": {
+    "value": "被阻挡的追踪实体（已弃用）",
+    "why": "8.7 的 Reliquary 2.0.87 给这条旧设置加了 (Deprecated)，同名的新设置另用 *BlockList 键。公共树那份按旧英文译，不加的话两项设置显示同一个名字。"
+   }
+  },
+  "herbsandharvest": {
+   "item.herbsandharvest.blueberry_pie_slice": {
+    "value": "蓝莓派切片",
+    "why": "8.7 的 Herbs and Harvest 26 把这条英文从 \" Cherry Pie Slice\" 改正为 \"Blueberry Pie Slice\"。译文照抄 atm10sky-zh-cn，那边是同一份 jar。公共树那份按旧英文译成「车厘子派切片」。"
+   }
+  },
+  "modernfix": {
+   "modernfix.option.mixin.feature.registry_event_progress": {
+    "value": "在早期加载界面上显示当前正在注册内容的模组，并为每个注册表显示一个进度条。如果有模组在启动时注册方块或物品的过程中崩溃，请尝试禁用此选项。",
+    "why": "8.7 的 ModernFix 5.28.0 改写了这个选项的说明。译文照抄 atm10sky-zh-cn，那边是同一份 jar。公共树那份按旧英文译。"
+   }
+  }
+ }
+}

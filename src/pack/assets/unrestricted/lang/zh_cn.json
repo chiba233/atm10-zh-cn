@@ -1,0 +1,19 @@
+{
+  "chat.unrestricted.reportable_server": "这个服务器没有安装 Unrestricted：你在这里的聊天消息带有签名，仍可能被其他玩家举报。",
+  "disconnect.unrestricted.banned": "这个服务器不允许被禁止在线游戏的账户进入。",
+  "disconnect.unrestricted.multiplayer_disabled": "这个服务器不允许在微软账户设置中关闭了多人游戏的账户进入。",
+  "unrestricted.configuration.section.unrestricted.server.toml": "服务端设置",
+  "unrestricted.configuration.section.unrestricted.server.toml.title": "Unrestricted 服务端设置",
+  "unrestricted.configuration.section.unrestricted.client.toml": "客户端设置",
+  "unrestricted.configuration.section.unrestricted.client.toml.title": "Unrestricted 客户端设置",
+  "unrestricted.configuration.convertToGameMessage": "以系统消息发送聊天",
+  "unrestricted.configuration.allowBannedAccounts": "允许被封禁的账户",
+  "unrestricted.configuration.allowMultiplayerDisabledAccounts": "允许关闭了多人游戏的账户",
+  "unrestricted.configuration.allowChatDisabledAccounts": "允许关闭了聊天的账户聊天",
+  "unrestricted.configuration.requireUnrestrictedClient": "要求客户端安装 Unrestricted",
+  "unrestricted.configuration.requireUnrestrictedClientMessage": "对未安装 Unrestricted 的客户端显示的消息",
+  "unrestricted.configuration.warnOnReportableServer": "在未安装 Unrestricted 的服务器上发出警告",
+  "unrestricted.configuration.hideWarningToast": "隐藏“无法验证”提示",
+  "unrestricted.configuration.hideSystemMessageIndicators": "隐藏系统消息标识",
+  "unrestricted.configuration.hideInsecureMessageIndicators": "隐藏“不安全”标识"
+}

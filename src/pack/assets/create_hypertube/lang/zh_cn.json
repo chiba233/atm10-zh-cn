@@ -63,5 +63,11 @@
   "create_hypertube.ponder.splitter.text_5": "直行模式下，管道中的实体一律从正前方的管道通过。",
   "create_hypertube.ponder.splitter.text_6": "红石检测管道附件可以让你在这两种强制模式之间切换。",
   "key.categories.hypertube": "机械动力：超级管道",
-  "key.hypertube.tube_escape": "脱离超级管道"
+  "key.hypertube.tube_escape": "脱离超级管道",
+  "hypertube.hud.splitter.front": "直行",
+  "hypertube.hud.splitter.left": "左转",
+  "hypertube.hud.splitter.right": "右转",
+  "hypertube.hud.splitter.forced": "强制路线",
+  "item.create_hypertube.hypertube_funnel.tooltip.recipe": "仅用作合成材料。",
+  "item.create_hypertube.hypertube_funnel.tooltip.placement": "无法放置在世界中。"
 }

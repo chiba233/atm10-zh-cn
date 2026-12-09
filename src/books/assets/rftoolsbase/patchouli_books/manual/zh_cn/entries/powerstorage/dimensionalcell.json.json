@@ -1,6 +1,6 @@
 {
  "src": "assets/rftoolsbase/patchouli_books/manual/en_us/entries/powerstorage/dimensionalcell.json",
- "sha1": "cc42ebed95e0e50ee7696c5104505d56bfccd300",
+ "sha1": "bf3111d84e922ccec80039def6e332fa555080d9",
  "t": [
   [
    [
@@ -33,8 +33,8 @@
     2,
     "text"
    ],
-   "The GUI has card slots for linking/copying, a charge slot for FE items, a network storage bar, side mode buttons, and a Stats button for inserted/extracted FE.",
-   "GUI包含用于链接/复制的卡片插槽、用于FE物品的充能插槽、网络存储条、侧边模式按钮，以及用于查看已插入/提取FE的统计按钮。"
+   "The GUI has card slots for linking/copying, a charge slot for FE items, a network storage bar, and side mode buttons. Click Stats to see the linked network's FE totals or the unlinked cell's own totals. Use Clear to reset the displayed totals.",
+   "GUI包含用于链接/复制的卡片插槽、用于FE物品的充能插槽、网络存储条和侧边模式按钮。点击统计按钮可查看所链接网络的FE总量，未链接时查看该单元自身的总量。点击清除按钮可重置显示的总量。"
   ],
   [
    [

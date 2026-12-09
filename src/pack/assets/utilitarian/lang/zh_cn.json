@@ -109,5 +109,6 @@
   "utilitarian.configuration.despawnWhenHoldingItems": "启用手持物品时消失",
   "utilitarian.configuration.windChargeAirSupplyEnabled": "启用风弹空气补给",
   "utilitarian.configuration.windChargeAirAmount": "风弹空气量",
-  "utilitarian.configuration.cursedEarthEnabled": "启用诅咒之土"
+  "utilitarian.configuration.cursedEarthEnabled": "启用诅咒之土",
+  "utilitarian.configuration.magnetRange": "磁铁范围"
 }

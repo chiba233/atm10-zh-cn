@@ -3,7 +3,7 @@
  "mod": "ars_nouveau",
  "files": {
   "data/ars_nouveau/recipe/tomes/alex_tome.json": {
-   "sha1": "e528680631007bc98e84d974172f03e668a3a2d6",
+   "sha1": "db1897efd4c352568dccd8f1ded0a4c0794fdc58",
    "t": [
     [
      "For those who can't settle with just a tiny hut.",
@@ -16,7 +16,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/arachne_tome.json": {
-   "sha1": "105d4ab6f0b8e631e1a78b600e9070d6ab41184e",
+   "sha1": "27dbf1dd7918b91c335aaa854ed88b9d1b70a4aa",
    "t": [
     [
      "Creates three snaring projectiles.",
@@ -29,7 +29,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/aurellia_tome.json": {
-   "sha1": "0ce6c38f83ddb7c5f189ed17718b25c77113ee5e",
+   "sha1": "b74630e0bb3fa52e38109fc17146172495067fd0",
    "t": [
     [
      "The bite from this storm is worse than its bark.",
@@ -42,7 +42,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/bailey_tome.json": {
-   "sha1": "b2a93baecbb15583d90a2d5af24291a64d341d3f",
+   "sha1": "03d7b9e8d81b077112139674165a5c9170a64963",
    "t": [
     [
      "To the MOOn",
@@ -55,7 +55,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/beepsterr_tome.json": {
-   "sha1": "7d7182f4c3c8e73b8499f8289a4e60ff95a80f76",
+   "sha1": "62e2515f3d4448c5c32e5c47f89315f092b0768e",
    "t": [
     [
      "It's covered in dirt and moss..",
@@ -68,7 +68,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/bugcolez_tome.json": {
-   "sha1": "885c0d209e12046747969a4e8b31f79f2cd783f3",
+   "sha1": "5855ccb81f15f4c38d3ae44b9f9d541094a7f1d4",
    "t": [
     [
      "Their Friends are their power!",
@@ -81,7 +81,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/chems_tome.json": {
-   "sha1": "db9c6bae150b7d302c2494b39c0269df669c1f86",
+   "sha1": "6271f28590d496740a3cc25b6c64b7f0ae73b204",
    "t": [
     [
      "Smothers an area with runes that launch entities upward. Do NOT get covered in the Repulsion Runes.",
@@ -94,7 +94,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/chosenarchitect_tome.json": {
-   "sha1": "e28dc8bf2115d8d9ec45346dbe6c8dbbbd7c3af5",
+   "sha1": "3e64fecdd3740b2ca76cb76c06cc7bab1253fda9",
    "t": [
     [
      "In a flash of magic, the world twists, and what was once here is now there.",
@@ -107,7 +107,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/cocoaeyebrows_tome.json": {
-   "sha1": "714768b42f5e1653cbde236787a81c703ddb98f6",
+   "sha1": "d8aba713f29bb0ac658a5ec70fa948e5f4a41033",
    "t": [
     [
      "Leave the riches untouched. Seek only to carve the earth.",
@@ -120,7 +120,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/crowdrone_tome.json": {
-   "sha1": "39c9f22924742b4daa0f578c60d984f6ab955b61",
+   "sha1": "28884231ede13e20991dca8298c302c6182dd791",
    "t": [
     [
      "Crows are known to collect shiny things, even in the darkest of places.",
@@ -133,7 +133,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/darkfira_tome.json": {
-   "sha1": "054b080ff72b9e3a5326bf23dbeb906a96216311",
+   "sha1": "28ce6a06b9ab08b6fcd713ee4bc5d69e46ff9439",
    "t": [
     [
      "Encases your enemies or friends in a tomb of ice. Guaranteed to leave them shocked and confused.",
@@ -146,7 +146,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/farfalla_tome.json": {
-   "sha1": "4f2283b2e9f56189ce52abf7d83edf2e8bd6e272",
+   "sha1": "a2224b8d7824f3229ac1b493b4ad312475fdbea6",
    "t": [
     [
      "Creates a fire that quickly freezes to ice.",
@@ -159,7 +159,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/fireball_tome.json": {
-   "sha1": "9814473c847a1687bb7bc1334a8b548fd8c9e0de",
+   "sha1": "0eae4ad24e8720c4b713089c240cf226ccf2f6f7",
    "t": [
     [
      "A classic.",
@@ -172,7 +172,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/frantastic_tome.json": {
-   "sha1": "0534814d146353e51175eab8ec4ea2d68e23ec9a",
+   "sha1": "751773d365305bbc3b20888237b44376cf0ce395",
    "t": [
     [
      "It is unknown whether the original author of this spell survived its first casting, or if she was replaced by one of her simulacra in the ensuing chaos. Don't think too hard about it. ",
@@ -185,7 +185,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/glow_tome.json": {
-   "sha1": "8fec2a975ca25efa8ca455f23d7e282200fce2e8",
+   "sha1": "6da57242d4b5219c464b30ed25aa8bf351d934ae",
    "t": [
     [
      "Snares the target and grants other targets Glowing.",
@@ -198,7 +198,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/gootastic_tome.json": {
-   "sha1": "7840e307840bda0febb040684a61fb5174e1b4cf",
+   "sha1": "ec9623f6b586e4246fa7a88c3cadf8b1cd7096e1",
    "t": [
     [
      "The squid's Lovecraftian roots appear to make it immune.",
@@ -211,7 +211,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/ivy_tome.json": {
-   "sha1": "e49de3cfeb79100e6833ab88ef3ad7e9448a1644",
+   "sha1": "12ef055f3373bb53f023224e1d23562d661572ec",
    "t": [
     [
      "Now you never have to be lonely again! You will always have a friend with you! Feel free to change their name to whatever you want! :D",
@@ -220,7 +220,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/kamiihoney_tome.json": {
-   "sha1": "adc0d7964391e8f023713b80db4adb68c45c5df9",
+   "sha1": "f3ca2ea3d04c06ad3b2cd17f850155a0c80f44c2",
    "t": [
     [
      "Safely contain your enemies while they wither away. Some say Kamii is still stuck in a bubble somewhere after miscasting this curse.",
@@ -233,7 +233,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/kirin_tome.json": {
-   "sha1": "e535e9e3cc7d4303614abeb62957513383b47db1",
+   "sha1": "dba4514edf99444386e23a3b4a1b5fc85d6902ee",
    "t": [
     [
      "Heroes are so straightforward, so easily befuddled...",
@@ -246,7 +246,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/lootz_tome.json": {
-   "sha1": "001b8e0ee008e93048767f9d694110520479405d",
+   "sha1": "be0be5ca8a42067eb876586fbb8b4d6d5a70368b",
    "t": [
     [
      "Mobs meet fireworks",
@@ -259,7 +259,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/lufia_tome.json": {
-   "sha1": "414686866c1dd26aac7c8e97a979ba5da3f0d90b",
+   "sha1": "16033d3bc53b0b17bb6d97b377de74482882b159",
    "t": [
     [
      "Your enemies will try to kill you. Use this, to kill them back. Cast under a targets feet to bury them. Results may vary.",
@@ -272,7 +272,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/lyrellion_tome.json": {
-   "sha1": "d87e9d843e822ec3e9685c59c2c70e7e06ba6236",
+   "sha1": "d602539a00dc91fb04c9fbba07821fb24dad666c",
    "t": [
     [
      "You. Shall. Not. Pass.",
@@ -285,7 +285,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/mystifi_tome.json": {
-   "sha1": "9f96c858735456105c72d6e9ea329c726c4a99f8",
+   "sha1": "fc108618a1761a667ae96e9e2c23d02635f421c5",
    "t": [
     [
      "Be careful About digging straight down, People say its like digging your own grave",
@@ -298,7 +298,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/nikk_tome.json": {
-   "sha1": "5a48d02bb26065707854dc0412624ab78f04a0b5",
+   "sha1": "850f4d0b9e9cb38e54c95c84fc53fbe9d0ec06f8",
    "t": [
     [
      "Weaken it, kill it and take it home.",
@@ -311,7 +311,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/othy_tome.json": {
-   "sha1": "a761fd18f183b941d75791fb1c113d0a55409bc0",
+   "sha1": "713ba8d1cd190eb775bae444a2f097c8c4a2f69f",
    "t": [
     [
      "Swarm your enemies with bladed spirits.",
@@ -324,7 +324,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/pandoxyy_tome.json": {
-   "sha1": "4f210ad04b0393f66a85c5182613a3b99d6d5ce1",
+   "sha1": "3af66635870f3202d0096c4c0d1207dbaf2c784c",
    "t": [
     [
      "First you're airborne. Then you're dizzy. Then you're somewhere else. By the time you figure out what happened, it's already happening again.",
@@ -337,7 +337,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/plauged757_tome.json": {
-   "sha1": "dd6e9a09c6045d21096f8010aa89aaf48bb2c80a",
+   "sha1": "31ba2e9d70be44a1d42aa55453d04aea58d0b862",
    "t": [
     [
      "WARNING: ONLY TO BE USED AS A LAST RESORT!!",
@@ -350,7 +350,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/poseidon_tome.json": {
-   "sha1": "fb27022542a3f1ff7e05b23b290e56b265e6d26e",
+   "sha1": "1ac90c0754c4082e3f1a7e7941dc5b758ad09bcf",
    "t": [
     [
      "Fire at a body of water to create a Ice bubble in the depths.",
@@ -363,7 +363,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/pranks_tome.json": {
-   "sha1": "4497f802a633d6ae844e3bd60dfc24f902b461ef",
+   "sha1": "88dd437be74ce3c0a89d54d98409146717707ea0",
    "t": [
     [
      "Tome-Fuzzer sending chaotic magic streams into existence. May be hacking the planet.",
@@ -376,7 +376,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/renew_rune_tome.json": {
-   "sha1": "0da43c153ed2b03498056f7f1be8db99cfc30a16",
+   "sha1": "05ffb598240252b615de28a23ef191f190d1bfe3",
    "t": [
     [
      "Cures status effects and heals the user.",
@@ -389,7 +389,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/riftderp_tome.json": {
-   "sha1": "bae05ed04e53e5a1c95c03ea068c656baa7b190f",
+   "sha1": "2cfd1dffbcbaffe486ed90aac1e17cfc7bafa76e",
    "t": [
     [
      "Just like that one guy, from that one thing! This spell will put you right in the enemy's face, so be ready for some swordplay!",
@@ -402,7 +402,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/sebuss_tome.json": {
-   "sha1": "756057286bf8cb0add42a06e0a5a8809be2f7e5c",
+   "sha1": "b31afd729ca91dae9092e1ec1b1544407656509e",
    "t": [
     [
      "Even the book is burning hot! You might need to use this spell with caution if you don't want your item to burn!",
@@ -415,7 +415,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/shadow_tome.json": {
-   "sha1": "731ff156cf6cc695b3834e604cd995d67546fe69",
+   "sha1": "fffcc0b6c50641d6d400008e4979990c0d3bc496",
    "t": [
     [
      "Creates a temporary tunnel of blocks.",
@@ -428,7 +428,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/shoob_tome.json": {
-   "sha1": "79ec54bdc4f8e6681a1d3b8f38f9e267a88fe650",
+   "sha1": "58b6dd67dbfbc5988be64585cd1914ad9fa7504a",
    "t": [
     [
      "Need a quick getaway? Using Shoob's patented \\\"Tactical retreat\\\" technique, you can escape AND do it gracefully! (Shibe Inc is not liable for misuse or failure in the escape)",
@@ -437,7 +437,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/silvanus_tome.json": {
-   "sha1": "460917c575cf82cab1b1830494c7404da9c18bc1",
+   "sha1": "6f59981a5f21909aa9cb1485d48533da4ed97bab",
    "t": [
     [
      "When you want to go deeper but just don't have the torches",
@@ -450,7 +450,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/sloppybox_tome.json": {
-   "sha1": "413daeb8f784f4868981fa435bc999deff3aa858",
+   "sha1": "4ec8da9b489cd675d9eee2992b48ae1b098acdf0",
    "t": [
     [
      "Enough heat to melt a mountain or evaporate oceans.",
@@ -463,7 +463,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/spinoftw_tome.json": {
-   "sha1": "410061c52d2225c21cb0c97a86bbf8ddd4407123",
+   "sha1": "4ff6bfc2b55d2745c9948a46f62395db10cc30fd",
    "t": [
     [
      " A utility spell to aid you in your adventures",
@@ -476,7 +476,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/takeoff_tome.json": {
-   "sha1": "0f8084b4279bded4ddf34d081de0778dde12ef61",
+   "sha1": "387215868c156156b10412b1379bd05888d68d32",
    "t": [
     [
      "Launches the caster into the air and grants temporary elytra flight!",
@@ -489,7 +489,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/toxin_tome.json": {
-   "sha1": "3576672c719f49c05add0bba6f54bb98e7a2bb36",
+   "sha1": "bb8b84a24169600b417aefee2e011755e56830ba",
    "t": [
     [
      "Poisons that target and causes them to take additional damage from all sources.",
@@ -502,7 +502,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/treeleafs_tome.json": {
-   "sha1": "28e1efc3299c85f5b357e162cf557b085caf4801",
+   "sha1": "9a0f875927f0517b712f1317fa9abfd7016d8980",
    "t": [
     [
      "Just make sure your somewhere you want to be greener",
@@ -515,7 +515,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/uni_tome.json": {
-   "sha1": "0ebf70c421a9d25d22bbb1a9a4ec54ba0462c227",
+   "sha1": "8b580db3693e5a8ae6554d50e5f35823e99a1e79",
    "t": [
     [
      "Stay away!",
@@ -528,7 +528,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/urticantodin_tome.json": {
-   "sha1": "9ebcab132ea8243d4f36f9e36e311b93241b2297",
+   "sha1": "3ba7d006f753eb0e11a29a9e2aabb450c4308cd1",
    "t": [
     [
      " Traveling issues? Nonsense, all it takes is one leap and you get there in no time! Why the sticky feeling? Safety precautions, your legs aren't strong enough for the sudden stop with the ground, so we made them bouncy!",
@@ -537,7 +537,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/vault_tome.json": {
-   "sha1": "0936edc22b65891b36c013ee389b47be236d6af3",
+   "sha1": "773b61430ee49cbdc64bf80fa6c63819ffe50c83",
    "t": [
     [
      "Sometimes you just need to get over that wall.",
@@ -550,7 +550,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/warp_impact_tome.json": {
-   "sha1": "f03a2d6e0b54094674e3f5dd1486cc30529b5e2f",
+   "sha1": "380138a25b11385b18813e0ba1c6844efb2fb5c8",
    "t": [
     [
      "Teleportation, with style!",
@@ -563,7 +563,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/worsecookie_tome.json": {
-   "sha1": "8ac9967e76a30ce5fa52f8b57afb250735016ad6",
+   "sha1": "25c2f6f29a30982993d1c8cb388dc67fe500576f",
    "t": [
     [
      "Along the shore the cloud waves break, The twin suns sink beneath the lake, The shadows lengthen. In Carcosa",
@@ -576,7 +576,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/xacris_2_tome.json": {
-   "sha1": "2e67715f49d20e180c80ac4cf236b89125da84e1",
+   "sha1": "bc379dabb7c661db7a203a87bf1ed2d44bb96011",
    "t": [
     [
      "Light up the sky",
@@ -589,7 +589,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/xacris_tome.json": {
-   "sha1": "1d70462a18f39a404cc29d4c68d0e632bac82f6f",
+   "sha1": "207963fbf6e15f54bd588faeb008eb29afaf1cee",
    "t": [
     [
      "Builds a small hut around the user.",
@@ -602,7 +602,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/yeet_tome.json": {
-   "sha1": "104ce2dbc4167ccf6d2128e64aa54e6be623a605",
+   "sha1": "967fc9714f0796536177afaedb27ecda68e88bbf",
    "t": [
     [
      "Summons orbiting projectiles that will launch nearby enemies.",
@@ -615,7 +615,7 @@
    ]
   },
   "data/ars_nouveau/recipe/tomes/yuukiukami_tome.json": {
-   "sha1": "13facc75986745e095964fbd614c751d51454df5",
+   "sha1": "c417b665c63ed3163f89110a709436fac515ea2d",
    "t": [
     [
      "One of YuukiUkami’s earliest creations, this spell reflects their desire for precision and mastery. Infused with the arcane finesse of its creator, it draws minerals from the earth at a distance, as if the ores themselves were eager to join the mage’s growing legacy",

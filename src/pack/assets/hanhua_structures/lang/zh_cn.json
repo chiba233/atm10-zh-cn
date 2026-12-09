@@ -839,5 +839,9 @@
   "structure.astralsorcery.rotunda_structures": "圆顶厅",
   "structure.mvs.lil_house": "迷你小屋",
   "structure.mvs.medium_igloo_2": "中型雪屋(变体)",
-  "structure.mss.trees": "树木"
+  "structure.mss.trees": "树木",
+  "structure.mes.bloody_mary": "血腥玛丽",
+  "structure.mes.royalty_mega_ship": "皇家巨型船",
+  "structure.mes.royalty_mega_ship_3": "皇家巨型船·3号",
+  "structure.mes.royalty_mega_ship_crashed": "皇家巨型船坠毁的"
 }

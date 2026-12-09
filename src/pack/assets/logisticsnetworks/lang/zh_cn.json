@@ -408,5 +408,12 @@
   "message.logisticsnetworks.wrench.worn.stowed": "已收起佩戴的扳手",
   "message.logisticsnetworks.wrench.worn.none": "先在物流扳手饰品栏里放一把扳手",
   "pack.logisticsnetworks.original_textures": "旧版纹理",
-  "pack.logisticsnetworks.original_textures.description": "1.17.1 之前的升级与扳手纹理"
+  "pack.logisticsnetworks.original_textures.description": "1.17.1 之前的升级与扳手纹理",
+  "gui.logisticsnetworks.graph.channel_filter": "频道：%s",
+  "gui.logisticsnetworks.graph.channel_filter.all": "全部",
+  "gui.logisticsnetworks.graph.role.sender": "发",
+  "gui.logisticsnetworks.graph.role.receiver": "收",
+  "gui.logisticsnetworks.graph.role.both": "发/收",
+  "gui.logisticsnetworks.create_network.name_required": "请先在输入框里填写名称",
+  "gui.logisticsnetworks.config.client.sidesFromClickedFace": "按点击的面设定面"
 }

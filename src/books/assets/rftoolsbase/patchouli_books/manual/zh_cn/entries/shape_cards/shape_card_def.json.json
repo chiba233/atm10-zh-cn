@@ -1,6 +1,6 @@
 {
  "src": "assets/rftoolsbase/patchouli_books/manual/en_us/entries/shape_cards/shape_card_def.json",
- "sha1": "569713529d6007c7e33743d13982d44a5a1ab557",
+ "sha1": "0abbeefe2213bf558f3bdc38aa9861099eece4d1",
  "t": [
   [
    [
@@ -24,8 +24,8 @@
     2,
     "text"
    ],
-   "Right-click the card to edit shapes such as box, sphere, cylinder, cone, torus, prism, scan, or composition. Sneak-use can help select positions in the world.",
-   "右键卡片可编辑盒状、球状、圆柱状、圆锥状、环状、棱柱状、扫描或复合等形状。潜行使用可辅助在世界中精确定位。"
+   "Right-click the card to edit its shape. Sneak-use can help select positions in the world.$(br2)Use the Scanner or Composer to link a card. Scan and Composition become available in the shape picker once the card has the matching link.",
+   "右键卡片可编辑其形状。潜行使用可辅助在世界中精确定位。$(br2)用模式扫描机或构建器绑定卡片。卡片有了对应的绑定后，形状选择中才会出现扫描与复合两种形状。"
   ]
  ]
 }

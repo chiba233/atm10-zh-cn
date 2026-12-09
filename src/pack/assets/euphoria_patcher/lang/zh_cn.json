@@ -1,0 +1,6 @@
+{
+  "euphoria_patcher.shader_error.copy": "复制信息",
+  "euphoria_patcher.shader_error.failed": "光影包编译失败！请将错误报告给光影开发者。%s",
+  "euphoria_patcher.shader_error.report": "在此向光影开发者报告：%s",
+  "euphoria_patcher.shader_error.report.link": "在 Discord 上报告"
+}

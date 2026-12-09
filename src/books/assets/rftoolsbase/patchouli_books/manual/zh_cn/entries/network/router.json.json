@@ -1,6 +1,6 @@
 {
  "src": "assets/rftoolsbase/patchouli_books/manual/en_us/entries/network/router.json",
- "sha1": "d94c4909c7eb79b404ca4fe7fe8095270bc60a45",
+ "sha1": "5490ec10b412740025761e4a7bdee8bc6f410447",
  "t": [
   [
    [
@@ -15,8 +15,8 @@
     0,
     "text"
    ],
-   "The Router connects multiple XNet controller networks. Attach it to a routing cable network, then publish or consume channels from the linked controllers.",
-   "路由器用于连接多个XNet控制器网络。将其接入路由网络线缆后，即可从已连接控制器中发布或订阅频道。"
+   "A Router links XNet Controller networks. To share a channel, name it in the Controller, then give it a published name in the Router. Channels with the same published name and type can connect.",
+   "路由器用于连接多个XNet控制器网络。要共享一个频道，先在控制器里为它命名，再在路由器里为它设置发布名称。发布名称与类型都相同的频道即可相连。"
   ],
   [
    [
@@ -24,8 +24,8 @@
     1,
     "text"
    ],
-   "Use routing cables and routing connectors for the router network. Normal colored cables stay local to one controller network.",
-   "请使用路由网络线缆与路由连接器搭建路由器网络。普通彩色线缆仅限单个控制器网络内部使用。"
+   "For a local Controller network, run colored Network Cable to a matching Connector against the Router.$(br2)To link this Router to another Router or a Wireless Router, place a Routing Connector at each end and join them with Routing Network Cable.",
+   "本地的控制器网络：用彩色网络线缆连到贴着路由器放置的同色连接器上。$(br2)要把这台路由器连到另一台路由器或无线路由器：在两端各放一个路由连接器，再用路由网络线缆把它们连起来。"
   ]
  ]
 }

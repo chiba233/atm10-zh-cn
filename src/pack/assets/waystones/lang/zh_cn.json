@@ -34,5 +34,6 @@
   "commands.waystones.cooldown.add.success.multiple": "已为%3$d名玩家的%2$s冷却时间增加%1$d秒",
   "commands.waystones.cooldown.add.success.single": "已为%3$s的%2$s冷却时间增加%1$d秒",
   "commands.waystones.cooldown.set.success.multiple": "已将%3$d名玩家的%1$s冷却时间设为%2$d秒",
-  "commands.waystones.cooldown.set.success.single": "已将%3$s的%1$s冷却时间设为%2$d秒"
+  "commands.waystones.cooldown.set.success.single": "已将%3$s的%1$s冷却时间设为%2$d秒",
+  "gui.waystones.manage_groups.limit_reached": "已达到分组上限"
 }

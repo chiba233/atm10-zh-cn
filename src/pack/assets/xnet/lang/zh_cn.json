@@ -189,5 +189,7 @@
   "block.xnet.advancedcableitem": "高级线缆",
   "block.xnet.connectoritem": "连接器",
   "block.xnet.netcableitem": "网络线缆",
-  "block.xnet.terminal": "终端"
+  "block.xnet.terminal": "终端",
+  "message.xnet.routing_cable.tooltip": "通过路由连接器连接路由器与无线路由器。",
+  "message.xnet.routing_connector.tooltip": "贴着路由器或无线路由器放置，用路由网络线缆相连。"
 }

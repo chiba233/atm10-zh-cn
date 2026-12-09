@@ -691,5 +691,17 @@
   "jei.config.client.ingredientList.hideIngredientsWhenNotSearching.value.false.description": "始终显示原料。",
   "jei.key.command": "Command",
   "jei.key.command.short": "Cmd",
-  "jei.key.command.tiny": "Cmd"
+  "jei.key.command.tiny": "Cmd",
+  "jei.tooltip.config.open.quick": "点击打开 JEI 快捷配置菜单。",
+  "jei.tooltip.config.open.full": "再次点击打开配置界面。",
+  "jei.tooltip.config.open.full.direct": "点击打开配置界面。",
+  "jei.config.client.quickMenu": "JEI 快捷菜单",
+  "jei.config.client.bookmarkList.bookmarkPreviewMode": "配方书签预览",
+  "jei.config.client.bookmarkList.bookmarkPreviewMode.description": "选择配方书签上何时显示配方预览和额外详情。Shift 选项使用设置好的书签详情按键。",
+  "jei.config.client.bookmarkList.bookmarkPreviewMode.value.DISABLED": "禁用",
+  "jei.config.client.bookmarkList.bookmarkPreviewMode.value.DISABLED.description": "不在配方书签上显示配方预览。",
+  "jei.config.client.bookmarkList.bookmarkPreviewMode.value.SHIFT": "按住 Shift 时显示",
+  "jei.config.client.bookmarkList.bookmarkPreviewMode.value.SHIFT.description": "按住书签详情按键（默认为 Shift）时显示配方预览和额外详情。",
+  "jei.config.client.bookmarkList.bookmarkPreviewMode.value.ALWAYS": "始终显示",
+  "jei.config.client.bookmarkList.bookmarkPreviewMode.value.ALWAYS.description": "无需按键即显示配方预览和额外详情。"
 }

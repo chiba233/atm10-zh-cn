@@ -63,5 +63,8 @@
   "filter.ftbfiltersystem.custom.tooltip": "供模组开发者和整合包制作者使用的高级过滤器。\n尝试匹配时会触发一个 CustomFilterEvent；设置事件结果以指示匹配成功或失败。\n使用文本字段提供自由格式的文本数据，该数据会作为“data”参数传递给事件。",
   "filter.ftbfiltersystem.expression.name": "表达式",
   "filter.ftbfiltersystem.expression.tooltip": "允许输入字面过滤表达式，或从你物品栏中的过滤物品加载。\n也可以选择指定一个自定义名称（但推荐这样做！），以便更清晰。",
-  "filter.ftbfiltersystem.root.name": "根目录（全部）"
+  "filter.ftbfiltersystem.root.name": "根目录（全部）",
+  "ftbfiltersystem.message.gave_or_filter": "已创建包含 %s 种物品的“任意”过滤器",
+  "ftbfiltersystem.message.or_filter": "这 %s 种物品中的任意一种",
+  "ftbfiltersystem.message.hold_shift": "按住 Shift 查看详细信息"
 }

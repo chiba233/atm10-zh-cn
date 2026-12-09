@@ -57,5 +57,8 @@
   "Technology Guide": "RF工具指导手册",
   "This manual is your guide to all things McJty, from the RFTools Suite to xNet, Deep Resonance, and (probably) beyond! $(br)If you find a bug, please report it $(l:rftoolsbase:basics/bugs)here.$()": "本手册将指引你了解 McJty 的一切内容，从 RF工具箱系列到 XNet、深度共振，甚至（大概）更多内容！$(br)如果你发现了漏洞，请在$(l:rftoolsbase:basics/bugs)这里$()进行反馈。",
   "block.rftoolsbase.machine_base": "机器底座",
-  "block.rftoolsbase.machine_frame": "机器框架"
+  "block.rftoolsbase.machine_frame": "机器框架",
+  "command.rftoolsbase.infuse.creative_required": "必须处于创造模式才能使用此命令。",
+  "command.rftoolsbase.infuse.no_target": "请看向触及范围内可注能的机器。",
+  "command.rftoolsbase.infuse.success": "%s 已完全注能。"
 }
