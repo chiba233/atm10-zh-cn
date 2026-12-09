@@ -573,6 +573,12 @@
     "value": "被阻挡的追踪实体（已弃用）",
     "why": "8.7 的 Reliquary 2.0.87 给这条旧设置加了 (Deprecated)，同名的新设置另用 *BlockList 键。公共树那份按旧英文译，不加的话两项设置显示同一个名字。"
    }
+  },
+  "herbsandharvest": {
+   "item.herbsandharvest.blueberry_pie_slice": {
+    "value": "蓝莓派切片",
+    "why": "8.7 的 Herbs and Harvest 26 把这条英文从 \" Cherry Pie Slice\" 改正为 \"Blueberry Pie Slice\"。译文照抄 atm10sky-zh-cn，那边是同一份 jar。公共树那份按旧英文译成「车厘子派切片」。"
+   }
   }
  }
 }
