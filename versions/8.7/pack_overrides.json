@@ -162,6 +162,130 @@
    "book.neovitae.guide.spiritus.spirit_accumulator.cost.text": {
     "value": "在炼金炉里装上共鸣器，放入魂结斑粒、常见灵质宝石、注灵石板、原生[#](8B0000)灵质结晶[#]()和气血储罐，再供给 2,000 mB 生命源质和[#](8B0000)45 点原生[#]()灵质。",
     "why": "8.7 的 Neo Vitae 1.1.55 把这一段改写成配方说明，材料与数量和 jar 里的 recipe/athanor/resonator/spirit_accumulator.json 一致。8.4–8.6 是「烧一块灵质结晶补足灵质」的旧段落，模组自带的中文也还是旧段落。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.alchemy_arrays.ender_sever_array.description": {
+    "value": "阻止附近的末影人和潜影贝传送。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.alchemy_arrays.ender_sever_array.intro.text": {
+    "value": "末影人和潜影贝无法传送进出法阵周围[#](8B0000)16 格[#]()内的保护区域。其他经由同一传送事件传送的生物也会被拦住。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.alchemy_arrays.ender_sever_array.usage.text": {
+    "value": "依次放入[#](8B0000)强固石板[#]()和[#](8B0000)末影之眼[#]()。阵列不需要维持。在它的范围内仍然可以使用[#](8B0000)末影珍珠[#]()和[#](8B0000)紫颂果[#]()。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.alchemy_arrays.liquified_experience_array.compat.text": {
+    "value": "阵列默认使用新血魔法的[#](4A0080)液化经验[#]()。服务端设置 liquified_experience.preferred_fluid 可以改用别的经验流体。同一配置节还设定每点经验对应多少 mB。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.alchemy_arrays.liquified_experience_array.description": {
+    "value": "在经验手册和储罐之间转移经验。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.alchemy_arrays.liquified_experience_array.intro.text": {
+    "value": "把经验手册放进箱子，在箱子上方画出阵列，依次放入紫水晶碎片和青金石。在箱子或阵列旁边放一个流体储罐。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.alchemy_arrays.liquified_experience_array.usage.text": {
+    "value": "阵列每秒把手册里存的经验转进储罐一次。给阵列通上红石信号，就会反过来把储罐里的经验灌回手册。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.alchemy_arrays.sentient_upgrades.aquatic.text": {
+    "value": "穿上整套才能用鳃和水生敏捷。鳃要在水下待 600 tick 学会，花 15 点，之后可以在水下一直呼吸。水生敏捷在游泳时训练，五级分别要 200、1,000、2,000、4,000、7,000 tick，花 3、7、13、26、42 点。每级加 20%% 游泳速度，最多 100%%。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.alchemy_arrays.sentient_upgrades.lava_strider.text": {
+    "value": "穿着整套并带着抗火效果，在熔岩里待 600 tick 就能训练出熔岩行者，花 20 点。抗火效果持续期间，可以在熔岩源方块上行走。潜行会沉下去。效果一结束就站不住了。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.alchemy_arrays.upgrade_deus_sanguinis.description": {
+    "value": "伤害敌人时获得 EV，再用 EV 吸收所受伤害。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.alchemy_arrays.upgrade_deus_sanguinis.effect.text": {
+    "value": "每级增加[#](8B0000)10 点血液虹吸[#]()和[#](8B0000)10 点气血护盾[#]()。两项属性在 10 级时都达到 100，但实际百分比默认最高[#](B8860B)95%%[#]()。[#](8B0000)气血护盾[#]()每吸收 1 点伤害消耗[#](4A0080)100 EV[#]()。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.alchemy_arrays.upgrade_deus_sanguinis.intro.text": {
+    "value": "把[#](8B0000)神圣血祭手册[#]()用在狱锻胸甲上。你打出造成伤害的一击时，血液虹吸会往你的本魂里加 EV。气血护盾会从本魂里花 EV 吸收受到的伤害。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.alchemy_arrays.upgrade_deus_sanguinis.severance.text": {
+    "value": "对其他玩家虹吸也会抽取对方的本魂，并让对方[#](8B0000)本魂断绝[#]()十秒。[#](8B0000)本魂断绝[#]()期间，对方无法获得 EV，本魂每次支付都要付双倍。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.alchemy_arrays.upgrade_deus_sanguinis.training.text": {
+    "value": "胸甲需要有[#](B8860B)700 点升级点数[#]()的容量。用过手册之后，花费 EV 就会训练这项升级。两次训练计数之间默认冷却十秒。最后一级花费[#](4A0080)200 点升级点数[#]()。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.alchemy_arrays.utility_arrays.light.text": {
+    "value": "[#](8B0000)光之阵列[#]()会在法阵上方一格的空气中放置 15 级光源，呈菱形分布，离中心最远三格。红石信号会关掉这些光源。对阵列使用一块荧石，破坏阵列时就会留下这些光源。之后要清掉它们，在同一位置放一个新阵列再破坏掉。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.alchemy_arrays.vortex_sigil.tabula_rasa.text": {
+    "value": "对运转中的阵列使用[#](8B0000)空白石板[#]()，它就不再吸引任何玩家，但仍会继续吸引生物。空手右击或破坏阵列可以取回石板。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.altar.ara_vitae.fluid_bottleneck.text": {
+    "value": "管道把 EV 送进祭坛的输入缓冲。没有符文时它装[#](8B0000)1,000 mB[#]()，每 20 tick 往液盆送[#](8B0000)20 mB[#]()。缓冲满了之后，再快的管道也得等下一次脉冲。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.altar.ara_vitae.fluid_runes.text": {
+    "value": "[#](8B0000)位移符文[#]()让每次转移更多，[#](8B0000)促速符文[#]()让脉冲更频繁，[#](8B0000)增容符文[#]()让缓冲更大。输入缓冲在两次脉冲之间就空了的话，再升级路由器。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.rituals.deus_rituals.deus_quarry_terrain.text": {
+    "value": "无尽矿场看的是刚毅灵质和残毁灵质，神圣无尽矿场则按[#](8B0000)仪式配置杖[#]()的设置工作，它提供三种地形模式。\\\n\\\n- [#](8B0000)回填[#]()（默认）把挖掉的矿石换成天然石头。\\\n- [#](8B0000)留洞[#]()只挖矿石，其他岩石留着。\\\n- [#](8B0000)清理岩石[#]()连常见的填充岩石一起清掉，每格 10 EV。\\\n\\\n这三种模式都不耗灵质，精准采集和时运都能用。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.rituals.ritual_diviner.tenebrae_crafting.text": {
+    "value": "搭建下一个法阵时，仪式占卜杖及其薄暮、神圣版本都可以重复使用。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.rituals.ritual_enchanted_vitae.closes.text": {
+    "value": "绑定成功后仪式就会关闭。要附魔第二件物品，再用激活水晶点一次主仪式石。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.rituals.ritual_hellforging.armor.text": {
+    "value": "狱锻的感知盔甲拥有下界合金级的护甲值、盔甲韧性和击退抗性，不会在火焰或熔岩中烧毁。\\\n\\\n狱锻一件 600 点的胸甲，容量会提高到[#](B8860B)700[#]()。它获得的训练经验[#](B8860B)多 50%%[#]()。手册和仪式给的量不变。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.rituals.ritual_hellforging.overcharge.text": {
+    "value": "狱锻工具或生命律法在超过[#](4A0080)4,000 灵质[#]()后还会继续变强。你的灵质每翻一倍，加成就增加同样的量，直到[#](4A0080)32,000[#]()。到那时，伤害、速度、掉落和触及距离的加成比平常的最高值强 50%%。注意每次挥动也会消耗更多灵质。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.rituals.ritual_hellforging.tools.text": {
+    "value": "狱锻的感知工具即使没有灵质，也保持下界合金级的挖掘能力和耐久。默认伤害提高 30%%，每次挥动少耗 25%% 灵质。\\\n\\\n生命律法获得同样的伤害和消耗加成，成长快 50%%。要在时运和精准采集之间切换，按住潜行再按循环模式键。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.rituals.ritual_magnetic.backfill.text": {
+    "value": "矿场默认在挖掉矿石的地方留下空洞。[#](8B0000)刚毅灵质[#]()会用附近天然石头的同种方块填上空洞。附近没有合适的方块时就用石头。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.spiritus.routing_nodes.fluid_bottleneck.text": {
+    "value": "管道把 EV 送进祭坛的输入缓冲。它默认装 1,000 mB，每秒往液盆送 20 mB。缓冲已经满了的话，再快的路由器也填不进去。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.spiritus.routing_nodes.fluid_runes.text": {
+    "value": "位移符文提高每次脉冲的转移量。促速符文缩短间隔。增容符文增加容量。缓冲一直是满的话，先升级祭坛，再提高路由器的吞吐量。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.spiritus.routing_nodes.spiritus_channel.text": {
+    "value": "在输出路由节点或万能路由节点的[#](8B0000)灵质[#]()标签页里，选一种[#](8B0000)要素[#]()并设定[#](8B0000)保留[#]()量。节点会从相连的积聚器取灵质，补满自己所在的区块。它不需要相邻的储罐。选「关」或把[#](8B0000)保留[#]()设为零即可停止。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.spiritus.sanguine_crafter.packing.text": {
+    "value": "压缩把四个或九个相同物品合成一个。解压按相反方向还原。两种模式都要求两个方向都有对应的合成配方，所以单向转换会被跳过。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.spiritus.spirit_accumulator.attunement.text": {
+    "value": "[#](8B0000)右键[#]()积聚器可以循环切换要素，再潜行右键锁定。也可以拿想要的那种要素的结晶使用一次，一步选定并锁定。结晶不会被消耗。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
+   },
+   "book.neovitae.guide.spiritus.spirit_accumulator.retuning.text": {
+    "value": "要换要素，潜行右键可以往区块里排出最多[#](8B0000)50[#]()。积聚器清空后，再潜行右键一次就会解锁。通过网络把它抽干不会解锁。破坏方块时，它存着的要素和灵质会随方块一起保留。",
+    "why": "8.7 的 Neo Vitae 1.1.55 改写了这一段英文。公共树那份按 8.6 及以前的英文译。物品名取 Neo Vitae 自带的中文。"
    }
   },
   "ftbquests": {
