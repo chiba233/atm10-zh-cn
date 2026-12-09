@@ -559,6 +559,20 @@
     "value": "用路由网络线缆连到路由器，线缆两端各接一个路由连接器。",
     "why": "8.7 的 XNet 7.0.10 改写了这条英文。公共树那份按 7.0.9 及以前的英文译。物品名取本包已有的译名。"
    }
+  },
+  "reliquary": {
+   "reliquary.configuration.pushableEntitiesBlacklist": {
+    "value": "被阻挡的推开实体（已弃用）",
+    "why": "8.7 的 Reliquary 2.0.87 给这条旧设置加了 (Deprecated)，同名的新设置另用 *BlockList 键。公共树那份按旧英文译，不加的话两项设置显示同一个名字。"
+   },
+   "reliquary.configuration.pushableProjectilesBlacklist": {
+    "value": "被阻挡的弹射物推开（已弃用）",
+    "why": "8.7 的 Reliquary 2.0.87 给这条旧设置加了 (Deprecated)，同名的新设置另用 *BlockList 键。公共树那份按旧英文译，不加的话两项设置显示同一个名字。"
+   },
+   "reliquary.configuration.huntableEntitiesBlacklist": {
+    "value": "被阻挡的追踪实体（已弃用）",
+    "why": "8.7 的 Reliquary 2.0.87 给这条旧设置加了 (Deprecated)，同名的新设置另用 *BlockList 键。公共树那份按旧英文译，不加的话两项设置显示同一个名字。"
+   }
   }
  }
 }
