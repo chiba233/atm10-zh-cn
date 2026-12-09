@@ -580,5 +580,6 @@
   "relics.description.relic.dismantle.reward.entry_1": "%1$s点等阶点数",
   "entity.relics.falling_star_shockwave": "冲击波片段",
   "entity.relics.springy_boot_shockwave": "冲击波片段",
-  "relics.message.astral_satchel.contents_too_large": "挎包装不下这么多物品数据"
+  "relics.message.astral_satchel.contents_too_large": "挎包装不下这么多物品数据",
+  "item.relics.astral_satchel": "星界挎包"
 }
