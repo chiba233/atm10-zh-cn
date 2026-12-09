@@ -242,5 +242,6 @@
   "message.rftoolsutility.tank.header": "一个支持过滤的储罐",
   "message.rftoolsutility.tank.contents": "存储：",
   "item.rftoolsutility.teleport_probe": "传送探测器",
-  "block.rftoolsutility.screen_hitblock": "屏幕碰撞块"
+  "block.rftoolsutility.screen_hitblock": "屏幕碰撞块",
+  "gui.rftoolsutility.spawner.no_recipe": "无配方"
 }
