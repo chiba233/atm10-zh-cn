@@ -578,8 +578,8 @@
   "relics.description.relic.dismantle.description": "计数达到 %1$s 时，遗物将被永久摧毁，并为同类遗物提供一点等阶点数。为提升其等阶花费的点数也会全部返还。",
   "relics.description.relic.dismantle.cost.entry_1": "一件此遗物",
   "relics.description.relic.dismantle.reward.entry_1": "%1$s点等阶点数",
-  "entity.relics.falling_star_shockwave": "冲击波片段",
-  "entity.relics.springy_boot_shockwave": "冲击波片段",
+  "entity.relics.falling_star_shockwave": "震荡波碎片",
+  "entity.relics.springy_boot_shockwave": "震荡波碎片",
   "relics.message.astral_satchel.contents_too_large": "挎包装不下这么多物品数据",
   "item.relics.astral_satchel": "星界挎包"
 }
