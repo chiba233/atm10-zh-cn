@@ -75,5 +75,9 @@
   "transmog.irons_lib.pumpkin_head": "南瓜头",
   "transmog.irons_lib.pumpkin_head_creeper": "南瓜头 - 苦力怕",
   "transmog.irons_lib.pumpkin_head_happy": "南瓜头 - 开心",
-  "transmog.irons_lib.pumpkin_head_sad": "南瓜头 - 难过"
+  "transmog.irons_lib.pumpkin_head_sad": "南瓜头 - 难过",
+  "block.irons_lib.player_statue.pose.scout_salute": "童军礼",
+  "block.irons_lib.player_statue.pose.mantis": "螳螂",
+  "block.irons_lib.player_statue.pose.perched": "栖坐",
+  "block.irons_lib.player_statue.pose.salute": "敬礼"
 }
