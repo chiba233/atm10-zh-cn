@@ -409,5 +409,15 @@
   "tooltip.neovitae.lexVitae.harvest": "采集：%s",
   "tooltip.neovitae.lexVitae.harvest.fortune": "时运",
   "tooltip.neovitae.lexVitae.harvest.silk_touch": "精准采集",
-  "tooltip.neovitae.spiritus.overcharge": "超载：灵质加成 +%s%%"
+  "tooltip.neovitae.spiritus.overcharge": "超载：灵质加成 +%s%%",
+  "book.neovitae.guide.alchemy_arrays.arcane_ash.intro_image.text": "刚刻好的[#](8B0000)炼金阵列[#]()，放入基底和催化剂之前不会起作用。",
+  "book.neovitae.guide.alchemy_arrays.sigil_divination.recipe_image.text": "认出[#](8B0000)红石粉[#]()基底后，阵列会显出占卜的符文。",
+  "book.neovitae.guide.dungeons.keys.mine_door_image.text": "[#](8B0000)矿井[#]()深处的一扇封死的门。只有[#](8B0000)矿井地城钥匙[#]()能打开它。",
+  "book.neovitae.guide.rituals.ritual_crystallum_fractura.how_to_generate.text": "把这个仪式变成灵质农场：\n\n1. 在范围内的[#](8B0000)灵质坩埚[#]()里焚烧灵质，给区块打底。\n2. 放置[#](8B0000)恶念结晶坛[#]()，让它从饱和的灵域中长出[#](8B0000)灵质结晶[#]()晶簇。\n3. 仪式的[#](B8860B)2 倍生长光环[#]()让晶簇以双倍速度长成。\n4. 长成后，仪式收割结晶，晶簇从中央的尖柱重新长出，进入下一轮。\n5. 在主仪式石上放一个箱子收集产物，没有箱子时结晶会掉在地上。[#](2E8B57)箱子满了仪式会暂停[#]()，腾出空间后继续。\n\n[#](2E8B57)手动在灵质坩埚里烧一块结晶只净得 5 点灵质；有了 +25%% 的注入加成和 2 倍生长，同样的结晶每轮能多净得不少。[#]()",
+  "book.neovitae.guide.rituals.ritual_crystallum_fractura.how_to_generate.title": "产出灵质",
+  "book.neovitae.guide.spiritus.crystallized_spiritus.farm_image.text": "一排排正在培育的[#](8B0000)恶念结晶坛[#]()，上方架着路由网络。",
+  "book.neovitae.guide.spiritus.crystallized_spiritus.farm_side_image.text": "同一座农场的侧视图，几种要素的尖柱从各自的结晶坛中长出。",
+  "book.neovitae.guide.spiritus.hellfire_forge.gui_image.text": "狱火锻炉的界面，右上角的槽位里放着[#](8B0000)灵质宝石[#]()。",
+  "book.neovitae.guide.spiritus.routing_nodes.energy_image.text": "在节点之间输送[#](8B0000)Forge 能量[#]()的路由网络。",
+  "book.neovitae.guide.tabula_vitae.tabula_vitae.gui_image.text": "台桌合成时，宝珠留在右侧的槽位里。"
 }
