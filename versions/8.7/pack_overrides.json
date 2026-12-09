@@ -549,6 +549,16 @@
     "value": "德普斯 - 轻快",
     "why": "8.7 的 Eternal Starlight 0.9.2 把这张唱片的作者从 Binke 改成 Depus。Depus 的译法与本包其他唱片一致。"
    }
+  },
+  "xnet": {
+   "message.xnet.router.header": {
+    "value": "控制器用彩色连接器接入，路由网络用路由连接器接入。",
+    "why": "8.7 的 XNet 7.0.10 改写了这条英文。公共树那份按 7.0.9 及以前的英文译。物品名取本包已有的译名。"
+   },
+   "message.xnet.wireless_router.header": {
+    "value": "用路由网络线缆连到路由器，线缆两端各接一个路由连接器。",
+    "why": "8.7 的 XNet 7.0.10 改写了这条英文。公共树那份按 7.0.9 及以前的英文译。物品名取本包已有的译名。"
+   }
   }
  }
 }
