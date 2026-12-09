@@ -288,5 +288,7 @@
   "book.modonomicon.demo.features.file_pages.appended.title": "追加的页面",
   "book.modonomicon.demo.features.file_pages.appended.text": "这一页由文件页 `50_append_extra.json` 加进来。 \\\n它没有指定目标页，所以追加在条目末尾。\n",
   "book.modonomicon.demo.features.file_pages.staying.title": "保留的页面",
-  "book.modonomicon.demo.features.file_pages.staying.text": "没有任何文件页指向这一页，所以它留着。\n它的 `load_condition` 通过（已加载模组：modonomicon）。\n"
+  "book.modonomicon.demo.features.file_pages.staying.text": "没有任何文件页指向这一页，所以它留着。\n它的 `load_condition` 通过（已加载模组：modonomicon）。\n",
+  "modonomicon.gui.book_build_failed": "这本书构建失败，无法打开。请将此问题报告给提供这本书的模组作者。",
+  "modonomicon.gui.book_not_found": "找不到书籍“%s”，或者它加载失败。请查看日志中的错误。"
 }
