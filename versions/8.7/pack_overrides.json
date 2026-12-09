@@ -579,6 +579,12 @@
     "value": "蓝莓派切片",
     "why": "8.7 的 Herbs and Harvest 26 把这条英文从 \" Cherry Pie Slice\" 改正为 \"Blueberry Pie Slice\"。译文照抄 atm10sky-zh-cn，那边是同一份 jar。公共树那份按旧英文译成「车厘子派切片」。"
    }
+  },
+  "modernfix": {
+   "modernfix.option.mixin.feature.registry_event_progress": {
+    "value": "在早期加载界面上显示当前正在注册内容的模组，并为每个注册表显示一个进度条。如果有模组在启动时注册方块或物品的过程中崩溃，请尝试禁用此选项。",
+    "why": "8.7 的 ModernFix 5.28.0 改写了这个选项的说明。译文照抄 atm10sky-zh-cn，那边是同一份 jar。公共树那份按旧英文译。"
+   }
   }
  }
 }
