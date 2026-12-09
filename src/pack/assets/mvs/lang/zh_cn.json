@@ -6,5 +6,22 @@
   "mvs.kofi": "Ko-fi",
   "mvs.curseforge": "CurseForge",
   "mvs.modrinth": "Modrinth页面",
-  "biome.mvs.dark_forest": "黑森林"
+  "biome.mvs.dark_forest": "黑森林",
+  "filled_map.mvs.cathedral_map": "大教堂地图",
+  "filled_map.mvs.crystal_map": "水晶地图",
+  "filled_map.mvs.jungle_tower_map": "丛林之塔地图",
+  "filled_map.mvs.red_tower_map": "红色塔楼地图",
+  "filled_map.mvs.floating_islands_map": "浮空群岛地图",
+  "filled_map.mvs.cartographer_s_tower_map": "制图师之塔地图",
+  "filled_map.mvs.treasure_hunter_s_map": "寻宝者地图",
+  "filled_map.mvs.pillager_map": "掠夺者地图",
+  "filled_map.mvs.fisherman_s_chart": "渔夫海图",
+  "filled_map.mvs.large_floating_island_map": "大型浮空岛地图",
+  "advancements.mvs.root.description": "发现一处 Moog's Voyager Structures 的结构",
+  "advancements.mvs.cartographer_tower.description": "登上制图师之塔",
+  "advancements.mvs.cathedral.description": "找到大教堂，它离出生点非常远",
+  "advancements.mvs.floating_islands.description": "发现浮空群岛或大型浮空岛",
+  "advancements.mvs.landmarks.description": "找到大教堂、水晶、丛林之塔、红色塔楼、海洋之塔、大型蘑菇和下界魔像",
+  "advancements.mvs.ocean_tower.description": "越过守卫者，抵达海洋之塔",
+  "advancements.mvs.duck.description": "找到鸭子雕像"
 }
