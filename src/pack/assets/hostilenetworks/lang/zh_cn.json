@@ -296,5 +296,10 @@
   "hostilenetworks.gui.mode.power": "能量消耗：%s%%",
   "hostilenetworks.gui.mode.speed": "模拟速度：%s%%",
   "hostilenetworks.fail.cannot_train": "无法开始模拟\n模型已无法继续训练",
-  "hostilenetworks.fail.buffering": "模型产出正在缓冲"
+  "hostilenetworks.fail.buffering": "模型产出正在缓冲",
+  "block.hostilenetworks.data_center_io_port.desc3": "Shift+右键锁定模式",
+  "hostilenetworks.jei.io_port.lock": "空手Shift+右键点击可锁定（或解锁）端口。锁定的端口无法切换模式。",
+  "hostilenetworks.io_port.mode_locked": "模式：%s（已锁定）",
+  "hostilenetworks.io_port.locked": "已锁定",
+  "hostilenetworks.io_port.unlocked": "未锁定"
 }
