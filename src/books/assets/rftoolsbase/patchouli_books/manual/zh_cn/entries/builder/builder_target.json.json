@@ -1,6 +1,6 @@
 {
  "src": "assets/rftoolsbase/patchouli_books/manual/en_us/entries/builder/builder_target.json",
- "sha1": "cb2123e04c361afed35e6d96b860f1294630b0ac",
+ "sha1": "a1be7135f1a8326ba61c88b39a25b53805c46b6b",
  "t": [
   [
    [
@@ -24,8 +24,8 @@
     1,
     "text"
    ],
-   "You can directly enter the size and offset in the Shape Card.$(br2)The offset is always relative to the Builder. An offset of 0,0,0 places the area with the Builder in the center.",
-   "你可直接在塑形卡片中输入尺寸与偏移量。$(br2)该偏移量始终相对于构建器。偏移量为0,0,0时，构建区域将以构建器为中心。"
+   "You can directly enter the size and offset in the Shape Card.$(br2)The offset is always relative to the Builder. An offset of 0,0,0 places the area with the Builder in the center.$(br2)The Builder reports an error and stops if any axis exceeds the server's configured offset limit.",
+   "你可直接在塑形卡片中输入尺寸与偏移量。$(br2)该偏移量始终相对于建造机。偏移量为0,0,0时，构建区域将以建造机为中心。$(br2)只要任一轴超出服务器配置的偏移上限，建造机就会报错并停止工作。"
   ],
   [
    [

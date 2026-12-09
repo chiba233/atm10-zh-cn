@@ -1,6 +1,6 @@
 {
  "src": "assets/rftoolsbase/patchouli_books/manual/en_us/entries/wireless/wireless_router.json",
- "sha1": "9f16c057b8161ef794dc37e312d81f3e515f3847",
+ "sha1": "7cf0ffe85e260d22d3378fa3e8ae8d588a7ebddb",
  "t": [
   [
    [
@@ -24,8 +24,8 @@
     1,
     "text"
    ],
-   "Wireless routers work with routing networks. Use routing cables and connectors on the local side, then publish or consume channels through the router GUI.",
-   "无线路由器需配合路由网络使用。本地端请使用路由网络线缆与路由连接器，再通过路由器GUI发布或订阅频道。"
+   "Place a Routing Connector against the Wireless Router and another against the regular Router. Join them with Routing Network Cable. Connect the Controller network to the regular Router and publish channels in its GUI.",
+   "在无线路由器旁贴放一个路由连接器，在普通路由器旁再放一个，用路由网络线缆把两者连起来。把控制器网络接到普通路由器上，再在它的界面里发布频道。"
   ]
  ]
 }

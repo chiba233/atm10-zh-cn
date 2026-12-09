@@ -1,6 +1,6 @@
 {
  "src": "assets/rftoolsbase/patchouli_books/manual/en_us/entries/simple/connector.json",
- "sha1": "806a7cc87a322046279c2513f869dbbaa177e23e",
+ "sha1": "088312447712600e26450e7fd5e2292f8fccd64a",
  "t": [
   [
    [
@@ -33,8 +33,8 @@
     2,
     "text"
    ],
-   "Routing Connectors are for routing networks. Use them with routing cables when linking networks through Routers or Wireless Routers.",
-   "路由连接器专用于路由网络。在通过路由器或无线路由器连接网络时，请配合路由网络线缆使用。"
+   "Place a Routing Connector directly against each Router or Wireless Router on the routing network. Join them with Routing Network Cable. Use a colored Connector where a Controller's local network meets a Router.",
+   "在路由网络上的每台路由器或无线路由器旁直接贴放一个路由连接器，再用路由网络线缆把它们连起来。控制器本地网络与路由器相接处使用彩色连接器。"
   ]
  ]
 }
