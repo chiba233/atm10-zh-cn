@@ -154,5 +154,15 @@
  "modernfix.option.mixin.perf.potential_spawns_alloc": "优化用于查找可生成的潜在生物的 Forge 事件。这会减少内存分配，并在没有模组修改潜在生成列表时，降低重建加权列表的开销。",
  "modernfix.option.mixin.perf.ticking_chunk_alloc": "优化原版中的区块刻，以减少内存分配。",
  "modernfix.option.mixin.perf.worldgen_allocation": "优化原版中的部分世界生成逻辑，以减少对象分配。",
- "modernfix.option.mixin.feature.suppress_narrator_stacktrace": "防止在 Linux 上旁白器加载失败时，游戏记录一长串堆栈跟踪（通常是因为未安装 libflite）。"
+ "modernfix.option.mixin.feature.suppress_narrator_stacktrace": "防止在 Linux 上旁白器加载失败时，游戏记录一长串堆栈跟踪（通常是因为未安装 libflite）。",
+ "modernfix.option.mixin.perf.climate_column_cache": "生成生物群系时，温度、植被这类不随高度变化的气候值每列只算一次，不再在每个高度都算一遍。生成的生物群系与原版完全相同。",
+ "modernfix.option.mixin.perf.flat_climate_search": "世界生成时改为在气候参数树的扁平副本中搜索，加快生物群系查找。返回的生物群系与原版完全相同。",
+ "modernfix.option.mixin.perf.compact_entity_models": "让生物等实体模型之间共享相同的部件，减少它们占用的内存。如果某个修改实体模型的模组让其他实体显示异常，请尝试禁用此选项。",
+ "modernfix.option.mixin.perf.faster_capabilities": "加快模组查找附加在物品、实体、方块实体和世界上的功能与数据（即「能力」）的速度。",
+ "modernfix.option.mixin.perf.faster_capabilities.bytecode_analysis": "预先判断哪些模组能响应能力查询，进一步加快查找。如果其他模组的某项功能失效（例如背包的功能，或者管道、漏斗再也连不上某个容器），请尝试禁用此选项。",
+ "modernfix.option.mixin.perf.ingredient_item_deduplication": "让相同的配方原料共用一份数据，不再每个配方各存一份，减少配方众多的整合包的内存占用。如果配方开始要求错误的物品或数量，请尝试禁用此选项。",
+ "modernfix.option.mixin.perf.faster_loot_loading": "加快进入世界或执行 /reload 时战利品表的加载，模组和数据包多的整合包尤其明显。",
+ "modernfix.option.mixin.perf.faster_biome_lookups": "加快服务端的生物群系检查，减少生物生成、天气以及频繁检查生物群系的模组造成的卡顿。如果已加载区域的生物群系看起来不对（例如生成了错误的生物或出现错误的天气），请尝试禁用此选项。",
+ "modernfix.option.mixin.perf.architectury_event_dispatch": "大幅降低基于 Architectury 的模组触发事件的开销。整合包里有这类模组每刻都对每个生物做出反应时，卡顿会明显减少。如果某个依赖 Architectury 的模组不再响应它平常会处理的事情，请尝试禁用此选项。",
+ "modernfix.option.mixin.perf.background_system_info": "在后台收集崩溃报告所需的硬件信息，并且只收集一次，以加快游戏和服务端的启动。在部分系统上能省下一秒或更多。如果启动卡住，或者崩溃报告缺少硬件信息，请尝试禁用此选项。"
 }
