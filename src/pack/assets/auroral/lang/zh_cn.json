@@ -70,6 +70,7 @@
   "auroral.config.aurora_chance": "极光出现几率",
   "auroral.config.aurora_repair_rate": "极光修复速率",
   "auroral.jei.basin_infusion.tooltip": "需要液态光环（在极光期间收集）",
+  "auroral.jei.basin_infusion.aura_cost": "光环消耗：%s",
   "auroral.jei.category.basin_infusion": "盆中灌注",
   "config.jade.plugin_auroral.glacial_basin": "冰川盆地",
   "config.jade.plugin_auroral.hearthwood_log": "炉心木原木",
