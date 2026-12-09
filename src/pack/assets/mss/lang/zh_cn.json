@@ -1,5 +1,5 @@
 {
-  "modmenu.nameTranslation.mss": "MSS - Moog 的远航者结构",
+  "modmenu.nameTranslation.mss": "MSS - Moog 的翱翔结构",
   "modmenu.summaryTranslation.mss": "大量精彩纷呈的原版风格浮岛，遍布战利品、生物与恐怖生物地牢，等你前来探索！",
   "modmenu.descriptionTranslation.mss": "更多雪球为你的 Minecraft 世界注入活力、乐趣与多样性，新增大量悬浮浮岛，岛上建有酷炫建筑，还有更多精彩内容等你探索！探索这些全部由原版方块与实体构建而成的全新结构，在旅途中发现战利品、敌人与村民。本模组兼容任意整合包，甚至可仅在服务端安装！",
   "mss.releases": "GitHub发行版",
@@ -19,11 +19,18 @@
   "filled_map.mss.nether_portal_island_map": "下界传送门岛地图",
   "filled_map.mss.taiga_island_map": "针叶林岛地图",
   "filled_map.mss.muddy_water_hole_map": "泥水坑地图",
-  "advancements.mss.root.description": "发现一处 Moog's Soaring Structures 的结构",
+  "advancements.mss.root.description": "发现一处 Moog 的翱翔结构",
   "advancements.mss.arena.description": "找到空中的竞技场",
   "advancements.mss.volcano.description": "找到浮空的火山",
   "advancements.mss.high_life.description": "找到大型塔楼、白色小屋或闪长岩小屋",
   "advancements.mss.castle_top.description": "搜刮城堡塔楼顶部的箱子",
   "advancements.mss.trees.description": "找到一棵浮空的树",
-  "advancements.mss.cloud_nine.description": "找到九座最稀有的空岛"
+  "advancements.mss.cloud_nine.description": "找到九座最稀有的空岛",
+  "advancements.mss.root.title": "Moog 的翱翔结构",
+  "advancements.mss.arena.title": "热血场面",
+  "advancements.mss.volcano.title": "大开岩界",
+  "advancements.mss.high_life.title": "高端生活",
+  "advancements.mss.castle_top.title": "登峰造极",
+  "advancements.mss.trees.title": "树一树二",
+  "advancements.mss.cloud_nine.title": "九霄云外"
 }
