@@ -1,3 +1,25 @@
 {
-  "commands.sophisticatedbackpacks.template.unsupported_host": "模板需要以背包为主的链接存储组"
+  "commands.sophisticatedbackpacks.template.unsupported_host": "模板需要以背包为主的链接存储组",
+  "gui.sophisticatedbackpacks.upgrades.sleeping.tooltip": "睡眠升级设置",
+  "item.sophisticatedbackpacks.sleeping_upgrade": "睡眠升级",
+  "item.sophisticatedbackpacks.sleeping_upgrade.tooltip": "为背包添加一个睡袋\n可以把它放在地上并睡在里面",
+  "jei.sophisticatedbackpacks.sleeping_upgrade.mixed_wool": "混合颜色的羊毛会得到默认颜色。",
+  "jei.sophisticatedbackpacks.sleeping_upgrade.matching_wool": "三块同色羊毛会得到该颜色。",
+  "item.sophisticatedbackpacks.sleeping_bag_preview": "睡袋预览",
+  "block.sophisticatedbackpacks.sleeping_bag": "睡袋",
+  "upgrade_group.sophisticatedbackpacks.sleeping": "睡眠",
+  "sleeping.sophisticatedbackpacks.deploy": "放置睡袋",
+  "sleeping.sophisticatedbackpacks.pick_up": "收起睡袋",
+  "sleeping.sophisticatedbackpacks.key_enabled": "用按键放置睡袋",
+  "sleeping.sophisticatedbackpacks.key_disabled": "不用按键放置睡袋",
+  "sleeping.sophisticatedbackpacks.key_detail": "%s 键",
+  "gui.sophisticatedbackpacks.status.sleeping_bag_occupied": "有人正在使用这个睡袋。",
+  "gui.sophisticatedbackpacks.status.sleeping_bag_unsafe_dimension": "睡袋无法在这个维度使用。",
+  "gui.sophisticatedbackpacks.status.sleeping_bag_unsafe_space": "这里没有可以安全入睡或醒来的空间。",
+  "gui.sophisticatedbackpacks.status.sleeping_bag_look_at_ground": "看向附近的地面来放置背包和睡袋。",
+  "gui.sophisticatedbackpacks.status.sleeping_bag_no_space": "找不到能安全放置背包和睡袋的空间。",
+  "gui.sophisticatedbackpacks.status.sleeping_bag_protected": "你不能在这里收起睡袋。",
+  "gui.sophisticatedbackpacks.status.sleeping_bag_physical_backpack_required": "要放置或收起睡袋，请直接使用背包本身。",
+  "gui.sophisticatedbackpacks.status.sleeping_bag_primary_backpack_required": "要放置或收起睡袋，请使用链接组里的主背包。",
+  "sleeping.sophisticatedbackpacks.remove_deployed": "移除睡眠升级前，请先收起睡袋。"
 }
