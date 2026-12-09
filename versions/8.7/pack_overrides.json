@@ -316,6 +316,118 @@
    "fancymenu.placeholders.video_background_paused_state.desc": {
     "value": "按标识符返回 Video 菜单背景的暂停状态。\n如果背景已暂停，则返回 'true'，否则返回 'false'。\n\n要获取背景的标识符，右键编辑器背景，\n然后点“复制背景标识符”。",
     "why": "沿用 8.6：8.6 的 FancyMenu 3.10.0 改了这条英文：把 element 改成 background。公共树那份是 8.5 及以前的说法。"
+   },
+   "fancymenu.actions.play_audio.edit.base_volume.desc": {
+    "value": "音频音量的倍率。100%% 表示满音量。",
+    "why": "8.7 的 FancyMenu 3.11.1 把这条英文里的 % 都写成了 %%，译文跟着写 %%。公共树那份按 3.10.0 及以前的英文写单个 %。"
+   },
+   "fancymenu.backgrounds.browser.media_volume.desc": {
+    "value": "设置音频和视频等媒体元素的基础音量。\n数值应在 0.0（0%%）到 1.0（100%%）之间。\n某些情况下这可能不会生效。",
+    "why": "8.7 的 FancyMenu 3.11.1 把这条英文里的 % 都写成了 %%，译文跟着写 %%。公共树那份按 3.10.0 及以前的英文写单个 %。"
+   },
+   "fancymenu.decoration_overlays.browser.media_volume.desc": {
+    "value": "设置音频和视频等媒体元素的基础音量。\n数值应在 0.0（0%%）到 1.0（100%%）之间。\n某些情况下这可能不会生效。",
+    "why": "8.7 的 FancyMenu 3.11.1 把这条英文里的 % 都写成了 %%，译文跟着写 %%。公共树那份按 3.10.0 及以前的英文写单个 %。"
+   },
+   "fancymenu.elements.browser.media_volume.desc": {
+    "value": "设置音频和视频等媒体元素的基础音量。\n值应在 0.0（0%%）到 1.0（100%%）之间。\n这个在某些情况下可能不会生效。",
+    "why": "8.7 的 FancyMenu 3.11.1 把这条英文里的 % 都写成了 %%，译文跟着写 %%。公共树那份按 3.10.0 及以前的英文写单个 %。"
+   },
+   "fancymenu.buddy.achievement.energizer.desc": {
+    "value": "在整个会话里让 Buddy 的能量保持在 80%% 以上",
+    "why": "8.7 的 FancyMenu 3.11.1 把这条英文里的 % 都写成了 %%，译文跟着写 %%。公共树那份按 3.10.0 及以前的英文写单个 %。"
+   },
+   "fancymenu.buddy.achievement.perfect_harmony.desc": {
+    "value": "在整个会话里让所有 Buddy 状态都保持在 90%% 以上",
+    "why": "8.7 的 FancyMenu 3.11.1 把这条英文里的 % 都写成了 %%，译文跟着写 %%。公共树那份按 3.10.0 及以前的英文写单个 %。"
+   },
+   "fancymenu.elements.animation_controller.keyframe_manager.pause_recording_to_drag_progress": {
+    "value": "把录制速度设为 0%%，这样就能手动拖动进度条了！",
+    "why": "8.7 的 FancyMenu 3.11.1 把这条英文里的 % 都写成了 %%，译文跟着写 %%。公共树那份按 3.10.0 及以前的英文写单个 %。"
+   },
+   "fancymenu.elements.animation_controller.keyframe_manager.pause_recording_to_edit_keyframe": {
+    "value": "把录制速度设为 0%%，这样才能编辑关键帧！",
+    "why": "8.7 的 FancyMenu 3.11.1 把这条英文里的 % 都写成了 %%，译文跟着写 %%。公共树那份按 3.10.0 及以前的英文写单个 %。"
+   },
+   "fancymenu.placeholders.world.player_item_use_progress_fm.desc": {
+    "value": "返回玩家当前的物品使用进度。\n比如吃食物、喝药水、拉弓之类的进度都会显示在这里。\n返回值是 0.0（0%%）到 1.0（100%%）之间的小数。",
+    "why": "8.7 的 FancyMenu 3.11.1 把这条英文里的 % 都写成了 %%，译文跟着写 %%。公共树那份按 3.10.0 及以前的英文写单个 %。"
+   },
+   "fancymenu.requirements.world.is_attack_strength_weakened.desc": {
+    "value": "玩家的攻击强度当前是否未达到 100%%。\n在原版中，这意味着攻击指示器可见。\n如果没有加载世界，则返回 false。",
+    "why": "8.7 的 FancyMenu 3.11.1 把这条英文里的 % 都写成了 %%，译文跟着写 %%。公共树那份按 3.10.0 及以前的英文写单个 %。"
+   },
+   "fancymenu.decoration_overlays.leaves.color_end.desc": {
+    "value": "自定义范围的结束颜色，使用以 # 开头的 HEX 颜色值。",
+    "why": "8.7 的 FancyMenu 3.11.1 改写了这条英文。译文照抄 atm10sky-zh-cn，那边 3.11.0 的这条英文与本版相同。公共树那份按旧英文译。"
+   },
+   "fancymenu.decoration_overlays.leaves.color_start.desc": {
+    "value": "自定义范围的起始颜色，使用以 # 开头的 HEX 颜色值。",
+    "why": "8.7 的 FancyMenu 3.11.1 改写了这条英文。译文照抄 atm10sky-zh-cn，那边 3.11.0 的这条英文与本版相同。公共树那份按旧英文译。"
+   },
+   "fancymenu.decoration_overlays.rain.puddles.desc": {
+    "value": "界面元素和屏幕底部是否会覆上一层薄薄的水膜，雨滴落下的地方会泛起涟漪。",
+    "why": "8.7 的 FancyMenu 3.11.1 改写了这条英文。译文照抄 atm10sky-zh-cn，那边 3.11.0 的这条英文与本版相同。公共树那份按旧英文译。"
+   },
+   "fancymenu.editor.shortcuts.cut": {
+    "value": "Ctrl + X",
+    "why": "8.7 的 FancyMenu 3.11.1 改写了这条英文。译文照抄 atm10sky-zh-cn，那边 3.11.0 的这条英文与本版相同。公共树那份按旧英文译。"
+   },
+   "fancymenu.placeholders.error.text_too_long": {
+    "value": "§c§l错误：§r这段文本太长，无法替换其中的占位符！最多只能有 %s 个字符。",
+    "why": "8.7 的 FancyMenu 3.11.1 改写了这条英文。译文照抄 atm10sky-zh-cn，那边 3.11.0 的这条英文与本版相同。公共树那份按旧英文译。"
+   },
+   "fancymenu.placeholders.nbt_data_get.client.desc": {
+    "value": "直接从客户端的世界状态读取 NBT。\n支持带有 type/name/tag/limit/sort/distance/x/y/z/dx/dy/dz 选项的实体选择器，\n以及绝对、相对（~）或局部（^）方块坐标，完全在客户端返回数值、\n字符串、SNBT 或 JSON 格式。",
+    "why": "8.7 的 FancyMenu 3.11.1 改写了这条英文：坐标多了局部（^），返回格式多了 JSON。公共树那份按旧英文译。"
+   },
+   "fancymenu.actions.variables.set.desc": {
+    "value": "把文本内容存进变量里，以便在\n占位符、条件需求等地方使用。\n\n列表变量仍是列表：像 [\"a\",\"b\"] 这样的 JSON 数组\n会成为它的各个条目，其他文本成为唯一的条目，\n空文本会清空列表。",
+    "why": "8.7 的 FancyMenu 3.11.1 改写了这条英文。公共树那份按 3.10.0 及以前的英文译。"
+   },
+   "fancymenu.decoration_overlays.confetti.particle_cap.desc": {
+    "value": "同时最多能有多少片落地的彩纸。\n超出时，最早落地的会闪一下消失。",
+    "why": "8.7 的 FancyMenu 3.11.1 改写了这条英文。公共树那份按 3.10.0 及以前的英文译。"
+   },
+   "fancymenu.decoration_overlays.fireflies.scale.desc": {
+    "value": "让萤火虫变大。数值会取整，让每个像素都保持方正。\n需要在 1.0 到 4.0 之间。",
+    "why": "8.7 的 FancyMenu 3.11.1 改写了这条英文。公共树那份按 3.10.0 及以前的英文译。"
+   },
+   "fancymenu.decoration_overlays.leaves.scale.desc": {
+    "value": "让树叶变大。数值会取整，让每个像素都保持方正。\n需要在 1.0 到 5.0 之间。",
+    "why": "8.7 的 FancyMenu 3.11.1 改写了这条英文。公共树那份按 3.10.0 及以前的英文译。"
+   },
+   "fancymenu.decoration_overlays.rain.thunder.desc": {
+    "value": "是否不时落下闪电，带有分叉的电光和柔和的闪光。\n\n§z警告：这会让屏幕闪烁！如果你对闪光敏感，请不要使用这个！",
+    "why": "8.7 的 FancyMenu 3.11.1 改写了这条英文。公共树那份按 3.10.0 及以前的英文译。"
+   },
+   "fancymenu.decoration_overlays.string_lights.flicker_speed.desc": {
+    "value": "灯光程序运行的速度。设为 0 时灯光保持不动。\n需要在 0.0 到 2.0 之间。",
+    "why": "8.7 的 FancyMenu 3.11.1 改写了这条英文。公共树那份按 3.10.0 及以前的英文译。"
+   },
+   "fancymenu.decoration_overlays.string_lights.scale.desc": {
+    "value": "调整灯泡大小和间距。大小按整档（1x、2x、3x）取值，让每个像素都保持方正。\n需要在 0.35 到 2.5 之间。",
+    "why": "8.7 的 FancyMenu 3.11.1 改写了这条英文。公共树那份按 3.10.0 及以前的英文译。"
+   },
+   "fancymenu.listeners.on_variable_updated.desc": {
+    "value": "当 FancyMenu 变量被更新/设置时，这个监听器就会触发。\n\n它会为动作和条件提供以下变量：\n\n- §z$$var_name §r= 变量名\n- §z$$old_value §r= 旧变量值\n- §z$$new_value §r= 新变量值\n\n对于列表变量，两个值都是整个列表的\nJSON 数组，例如 [\"a\",\"b\"]。",
+    "why": "8.7 的 FancyMenu 3.11.1 改写了这条英文。公共树那份按 3.10.0 及以前的英文译。"
+   },
+   "fancymenu.placeholders.get_variable.desc": {
+    "value": "获取已存变量的文本内容。\n这只能用于 FancyMenu 保存的变量，\n对模组变量或原版变量无效。\n\n只要把“some_variable”替换成实际变量名就行。\n\n列表变量会以 JSON 数组给出全部条目，例如 [\"apple\",\"banana\"]。要取单个条目，请用列表占位符，例如“获取列表条目”。",
+    "why": "8.7 的 FancyMenu 3.11.1 改写了这条英文。公共树那份按 3.10.0 及以前的英文译。"
+   },
+   "fancymenu.requirements.is_variable_value.desc": {
+    "value": "检查已存储变量的文本内容是否为 X。\n这只适用于通过 FancyMenu 存储的变量，\n对模组或原版变量无效。\n\n对于列表变量，比较的是全部条目组成的 JSON 数组，例如 [\"apple\",\"banana\"]。要检查单个条目，请用“列表包含条目”。",
+    "why": "8.7 的 FancyMenu 3.11.1 改写了这条英文。公共树那份按 3.10.0 及以前的英文译。"
+   },
+   "fancymenu.requirements.screens.manage_screen.add_group.desc": {
+    "value": "添加一个新的需求组。\n\n需求组可以包含多个需求，\n基本上可以把它们\n合成一个大需求。\n\n需求组有两种模式。\n在§zAND §r模式下，所有需求都必须\n返回 TRUE（也就是“行，加载！”），\n但在§zOR §r模式下，只需要一个需求\n返回 TRUE。\n\n组里还可以再放组，\n这样就能组合成\n§z(A AND B) OR (C AND D)§r。",
+    "why": "8.7 的 FancyMenu 3.11.1 改写了这条英文。公共树那份按 3.10.0 及以前的英文译。"
+   },
+   "fancymenu.requirements.screens.manage_screen.group_settings.edit_requirements.desc": {
+    "value": "管理所选组内的需求和组。",
+    "why": "8.7 的 FancyMenu 3.11.1 改写了这条英文。公共树那份按 3.10.0 及以前的英文译。"
    }
   },
   "logisticsnetworks": {
