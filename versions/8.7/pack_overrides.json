@@ -509,6 +509,24 @@
     "value": "该能力已达最高品质，执行此操作必然使其品质下降。使用前请按住[Shift]键确认您已充分了解可能后果！",
     "why": "8.7 的 Relics 0.12.13 把这条英文里的 [%1$s] 写死成 [Shift]，不再传参数。公共树那份带 %1$s，在 8.7 会因参数不足而报错。"
    }
+  },
+  "moogs_structures": {
+   "moogs_structures.config.reload_notice": {
+    "value": "退回标题界面再重新进入世界后，改动会对新区块生效。",
+    "why": "8.7 的 MoogsStructureLib 4.1.0 改写了这条英文。公共树那份按 8.6 及以前的英文译。"
+   },
+   "moogs_structures.config.universal_frequency.tooltip": {
+    "value": "这里所有结构的常见程度。2x 约为两倍数量。",
+    "why": "8.7 的 MoogsStructureLib 4.1.0 改写了这条英文。公共树那份按 8.6 及以前的英文译。"
+   },
+   "moogs_structures.config.mod_frequency.tooltip": {
+    "value": "这个模组的结构的常见程度。",
+    "why": "8.7 的 MoogsStructureLib 4.1.0 改写了这条英文，去掉了 %s 参数。公共树那份带 %s，在 8.7 会因参数不足而报错。"
+   },
+   "moogs_structures.config.preview.unavailable": {
+    "value": "这个模组没有预览。",
+    "why": "8.7 的 MoogsStructureLib 4.1.0 改写了这条英文。公共树那份按 8.6 及以前的英文译。"
+   }
   }
  }
 }
