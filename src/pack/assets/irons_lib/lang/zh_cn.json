@@ -79,5 +79,7 @@
   "block.irons_lib.player_statue.pose.scout_salute": "童军礼",
   "block.irons_lib.player_statue.pose.mantis": "螳螂",
   "block.irons_lib.player_statue.pose.perched": "栖坐",
-  "block.irons_lib.player_statue.pose.salute": "敬礼"
+  "block.irons_lib.player_statue.pose.salute": "敬礼",
+  "block.irons_lib.player_statue.pose.dafoe_i": "达福 I",
+  "block.irons_lib.player_statue.pose.dafoe_ii": "达福 II"
 }
