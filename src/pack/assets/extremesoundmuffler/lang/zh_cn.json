@@ -26,6 +26,7 @@
   "main_screen.btn.anchors.edit": "编辑锚点",
   "main_screen.main_title": "ESM - 主界面",
   "main_screen.empty": "这里暂时没有可显示的内容..",
+  "main_screen.tip": "提示：%s",
   "main_screen.side_screen.x": "X: %s",
   "main_screen.side_screen.y": "Y: %s",
   "main_screen.side_screen.z": "Z: %s",

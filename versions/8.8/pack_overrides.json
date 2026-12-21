@@ -637,7 +637,7 @@
   "extremesoundmuffler": {
    "main_screen.tip": {
     "value": "喜欢 ESM 吗？可以考虑请我喝杯 Ko-Fi！",
-    "why": "8.8 的 Extreme Sound Muffler 4.07 把这一条从「Tip: %s」改成了不带参数的赞助提示。占位符检查拿最新版英文比对各版译文，带参数的旧译文不能留在公共树，8.7 及以前显示模组自带的英文前缀「Tip:」。"
+    "why": "8.8 的 Extreme Sound Muffler 4.07 把这一条从「Tip: %s」改成了不带参数的赞助提示。公共树那份是 3.57 及以前的「提示：%s」，在 8.8 里会因为缺参数而显示不出来，本版必须覆盖。"
    },
    "extremesoundmuffler.configuration.showTip": {
     "value": "Ko-Fi 提示",
