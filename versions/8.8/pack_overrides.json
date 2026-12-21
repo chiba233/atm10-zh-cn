@@ -440,6 +440,50 @@
    "fancymenu.requirements.screens.manage_screen.group_settings.edit_requirements.desc": {
     "value": "管理所选组内的需求和组。",
     "why": "沿用 8.7：8.7 的 FancyMenu 3.11.1 改写了这条英文。公共树那份按 3.10.0 及以前的英文译。"
+   },
+   "fancymenu.actions.copy_file.desc": {
+    "value": "这个动作会在游戏目录中复制一个文件或文件夹，游戏目录从 Minecraft 实例目录的根目录开始。出于安全原因，这个动作只能在游戏目录内部使用。\n\n这个动作也可以访问默认的 \".minecraft\" 目录。只要把路径以 \".minecraft/\" 前缀开头就行。\n\n在源路径末尾追加 '*'，可以复制该文件夹内直接包含的所有文件。这个通配符会忽略子目录，并要求目标位置必须是一个目录。\n\n为了保护你的电脑，FancyMenu 不能在“mods”文件夹中添加或删除任何内容（重命名里面的文件仍然可以），不能修改游戏或启动器的文件，也不能创建程序和脚本。启动器和模组加载器的部分文件夹完全不能使用。",
+    "why": "8.8 的 FancyMenu 3.11.2 给这条说明末尾加了一段对 mods 文件夹与程序文件的限制。公共树那份是 3.11.1 及以前的说法。译文取 FancyMenu 3.11.2 自带的中文。"
+   },
+   "fancymenu.actions.create_file.desc": {
+    "value": "这个动作会在游戏目录中创建一个新的空文件，游戏目录从 Minecraft 实例目录的根目录开始。只有文件不存在时才会创建。出于安全原因，这个动作只能在游戏目录内部使用。\n\n这个动作也可以访问默认的 \".minecraft\" 目录。只要把路径以 \".minecraft/\" 前缀开头就行。\n\n为了保护你的电脑，FancyMenu 不能在“mods”文件夹中添加或删除任何内容（重命名里面的文件仍然可以），不能修改游戏或启动器的文件，也不能创建程序和脚本。启动器和模组加载器的部分文件夹完全不能使用。",
+    "why": "8.8 的 FancyMenu 3.11.2 给这条说明末尾加了一段对 mods 文件夹与程序文件的限制。公共树那份是 3.11.1 及以前的说法。译文取 FancyMenu 3.11.2 自带的中文。"
+   },
+   "fancymenu.actions.delete_file.desc": {
+    "value": "这个动作会在游戏目录中删除一个文件或文件夹，游戏目录从 Minecraft 实例目录的根目录开始。出于安全原因，这个动作只能在游戏目录内部使用。\n\n这个动作也可以访问默认的 \".minecraft\" 目录。只要把路径以 \".minecraft/\" 前缀开头就行。\n\n在目标路径末尾追加 '*'，可以删除该文件夹内直接包含的所有文件。这个通配符会忽略子目录，并保留文件夹本身。\n\n为了保护你的电脑，FancyMenu 不能在“mods”文件夹中添加或删除任何内容（重命名里面的文件仍然可以），不能修改游戏或启动器的文件，也不能创建程序和脚本。启动器和模组加载器的部分文件夹完全不能使用。",
+    "why": "8.8 的 FancyMenu 3.11.2 给这条说明末尾加了一段对 mods 文件夹与程序文件的限制。公共树那份是 3.11.1 及以前的说法。译文取 FancyMenu 3.11.2 自带的中文。"
+   },
+   "fancymenu.actions.download_file.desc": {
+    "value": "这个动作会从一个 URL 下载文件并保存到游戏目录，游戏目录从 Minecraft 实例目录的根目录开始。出于安全原因，这个动作只能在游戏目录内部使用。\n\n请提供下载文件夹，而不是文件名；FancyMenu 会自动根据 HTTP 响应头或 URL 推断保存的文件名。\n\n§l异步下载：§r这个动作会异步下载文件，也就是说下载会在后台进行，不会卡住或阻塞游戏。文件下载时游戏会正常继续运行。\n\n这个动作也可以访问默认的 \".minecraft\" 目录。只要把路径以 \".minecraft/\" 前缀开头就行。\n\n为了保护你的电脑，FancyMenu 不能在“mods”文件夹中添加或删除任何内容（重命名里面的文件仍然可以），不能修改游戏或启动器的文件，也不能创建程序和脚本。启动器和模组加载器的部分文件夹完全不能使用。",
+    "why": "8.8 的 FancyMenu 3.11.2 给这条说明末尾加了一段对 mods 文件夹与程序文件的限制。公共树那份是 3.11.1 及以前的说法。译文取 FancyMenu 3.11.2 自带的中文。"
+   },
+   "fancymenu.actions.extract_zip_file.desc": {
+    "value": "这个动作会把 ZIP 文件解压到游戏目录中的一个文件夹里，游戏目录从 Minecraft 实例目录的根目录开始。目标路径包含 ZIP 内容解压到的文件夹名，不会额外创建一个和 ZIP 文件同名的文件夹。\n\n出于安全原因，这个动作只能在游戏目录内部使用。\n\n这个动作也可以访问默认的 \".minecraft\" 目录。只要把路径以 \".minecraft/\" 前缀开头就行。\n\n这个动作会异步解压，完成后会触发 “通过动作解压 ZIP” 监听器。\n\n为了保护你的电脑，FancyMenu 不能在“mods”文件夹中添加或删除任何内容（重命名里面的文件仍然可以），不能修改游戏或启动器的文件，也不能创建程序和脚本。启动器和模组加载器的部分文件夹完全不能使用。",
+    "why": "8.8 的 FancyMenu 3.11.2 给这条说明末尾加了一段对 mods 文件夹与程序文件的限制。公共树那份是 3.11.1 及以前的说法。译文取 FancyMenu 3.11.2 自带的中文。"
+   },
+   "fancymenu.actions.move_file.desc": {
+    "value": "这个动作会在游戏目录中移动一个文件或文件夹，游戏目录从 Minecraft 实例目录的根目录开始。出于安全原因，这个动作只能在游戏目录内部使用。\n\n这个动作也可以访问默认的 \".minecraft\" 目录。只要把路径以 \".minecraft/\" 前缀开头就行。\n\n在源路径末尾追加 '*'，可以移动该文件夹内直接包含的所有文件。这个通配符会忽略子目录，并要求目标位置必须是一个目录。\n\n为了保护你的电脑，FancyMenu 不能在“mods”文件夹中添加或删除任何内容（重命名里面的文件仍然可以），不能修改游戏或启动器的文件，也不能创建程序和脚本。启动器和模组加载器的部分文件夹完全不能使用。",
+    "why": "8.8 的 FancyMenu 3.11.2 给这条说明末尾加了一段对 mods 文件夹与程序文件的限制。公共树那份是 3.11.1 及以前的说法。译文取 FancyMenu 3.11.2 自带的中文。"
+   },
+   "fancymenu.actions.open_file_folder.desc": {
+    "value": "这个动作会用系统中该文件类型的默认程序打开一个文件或文件夹。出于安全原因，这个动作只能在游戏目录内部使用，游戏目录从 Minecraft 实例目录的根目录开始。\n\n这个动作也可以访问默认的 \".minecraft\" 目录。只要把路径以 \".minecraft/\" 前缀开头就行。\n\n为了保护你的电脑，这个动作只会打开文件夹、图片、音频、视频和文本文件。",
+    "why": "8.8 的 FancyMenu 3.11.2 给这条说明末尾加了一段文件类型的限制。公共树那份是 3.11.1 及以前的说法。译文取 FancyMenu 3.11.2 自带的中文。"
+   },
+   "fancymenu.actions.openlink.desc": {
+    "value": "用你的默认浏览器打开一个链接。只有以“http://”或“https://”开头的网页链接和以“mailto:”开头的邮件链接才有效。",
+    "why": "8.8 的 FancyMenu 3.11.2 给这条说明加了可用的链接类型。公共树那份是 3.11.1 及以前的说法。译文取 FancyMenu 3.11.2 自带的中文。"
+   },
+   "fancymenu.actions.rename_file.desc": {
+    "value": "这个动作会在游戏目录中重命名一个文件或文件夹，游戏目录从 Minecraft 实例目录的根目录开始。出于安全原因，这个动作只能在游戏目录内部使用。\n\n这个动作也可以访问默认的 \".minecraft\" 目录。只要把路径以 \".minecraft/\" 前缀开头就行。\n\n重命名文件夹时，会保留其内容不变，只更新名称。\n\n为了保护你的电脑，FancyMenu 不能在“mods”文件夹中添加或删除任何内容（重命名里面的文件仍然可以），不能修改游戏或启动器的文件，也不能创建程序和脚本。启动器和模组加载器的部分文件夹完全不能使用。",
+    "why": "8.8 的 FancyMenu 3.11.2 给这条说明末尾加了一段对 mods 文件夹与程序文件的限制。公共树那份是 3.11.1 及以前的说法。译文取 FancyMenu 3.11.2 自带的中文。"
+   },
+   "fancymenu.actions.select_file.desc": {
+    "value": "这个动作会打开原生文件选择对话框，这样你就可以从电脑上的任意位置选择文件。\n当文件被选中后，它会被复制到 Minecraft 实例目录中配置好的目标路径（如果使用了前缀，也可以是默认的 \".minecraft\" 目录）。\n\nFancyMenu 还会通过选择结果触发一个监听器，所以你可以在文件复制完成、对话框被取消或者发生错误时触发后续动作。\n\n为了保护你的电脑，FancyMenu 不能在“mods”文件夹中添加或删除任何内容（重命名里面的文件仍然可以），不能修改游戏或启动器的文件，也不能创建程序和脚本。启动器和模组加载器的部分文件夹完全不能使用。",
+    "why": "8.8 的 FancyMenu 3.11.2 给这条说明末尾加了一段对 mods 文件夹与程序文件的限制。公共树那份是 3.11.1 及以前的说法。译文取 FancyMenu 3.11.2 自带的中文。"
+   },
+   "fancymenu.actions.write_file.desc": {
+    "value": "这个动作会把内容写入游戏目录中的一个文件，游戏目录从 Minecraft 实例目录的根目录开始。如果文件不存在，就会创建它。出于安全原因，这个动作只能在游戏目录内部使用。\n\n这个动作也可以访问默认的 \".minecraft\" 目录。只要把路径以 \".minecraft/\" 前缀开头就行。\n\n为了保护你的电脑，FancyMenu 不能在“mods”文件夹中添加或删除任何内容（重命名里面的文件仍然可以），不能修改游戏或启动器的文件，也不能创建程序和脚本。启动器和模组加载器的部分文件夹完全不能使用。",
+    "why": "8.8 的 FancyMenu 3.11.2 给这条说明末尾加了一段对 mods 文件夹与程序文件的限制。公共树那份是 3.11.1 及以前的说法。译文取 FancyMenu 3.11.2 自带的中文。"
    }
   },
   "logisticsnetworks": {
@@ -512,6 +556,10 @@
    "relics.description.relic.rankup.description": {
     "value": "提升遗物等阶，从而提高其最高等级，并改变某些能力的行为模式。",
     "why": "沿用 8.7：8.7 的 Relics 0.12.13 改写了这条英文。公共树那份按 8.6 及以前的英文译。"
+   },
+   "relics.message.astral_satchel.contents_too_large": {
+    "value": "已超出挎包的物品数据上限",
+    "why": "8.8 的 Relics 0.12.14 把这条从「The satchel cannot hold that much item data」改成「The satchel's item data limit has been exceeded」。公共树那份按 0.12.13 的英文译。"
    }
   },
   "moogs_structures": {
@@ -576,6 +624,34 @@
    "modernfix.option.mixin.feature.registry_event_progress": {
     "value": "在早期加载界面上显示当前正在注册内容的模组，并为每个注册表显示一个进度条。如果有模组在启动时注册方块或物品的过程中崩溃，请尝试禁用此选项。",
     "why": "沿用 8.7：8.7 的 ModernFix 5.28.0 改写了这个选项的说明。译文照抄 atm10sky-zh-cn，那边是同一份 jar。公共树那份按旧英文译。"
+   }
+  },
+  "extremesoundmuffler": {
+   "main_screen.tip": {
+    "value": "喜欢 ESM 吗？可以考虑请我喝杯 Ko-Fi！",
+    "why": "8.8 的 Extreme Sound Muffler 4.07 把这一条从「Tip: %s」改成了不带参数的赞助提示。占位符检查拿最新版英文比对各版译文，带参数的旧译文不能留在公共树，8.7 及以前显示模组自带的英文前缀「Tip:」。"
+   },
+   "extremesoundmuffler.configuration.showTip": {
+    "value": "Ko-Fi 提示",
+    "why": "8.8 的 Extreme Sound Muffler 4.07 把这个选项从「Show tips」改成「Ko-Fi tip」。公共树那份是 3.57 及以前的「显示提示」。"
+   }
+  },
+  "railcraft": {
+   "manual.railcraft.routing_table.page.8": {
+    "value": "条件关键字：\n  Loco=<string>\n    匹配对应机车类型\n    接受字符串: electric (电力机车), steam (蒸汽机车),\n    diesel (内燃机车),\n    creative (创造模式机车), none (非机车)。\n",
+    "why": "8.8 的 Railcraft Reborn 1.2.19 新加内燃机车，路由表的机车条件多了 diesel。公共树那份是 1.2.18 及以前的四种。"
+   }
+  },
+  "silentgear": {
+   "item.silentgear.blueprint.katana.desc": {
+    "value": "沉重而有力的剑",
+    "why": "8.8 的 Silent Gear 4.2.7 把武士刀蓝图的说明从「Swift sword」改成「Heavy, hard-hitting sword」。公共树那份是 4.2.6 及以前的「迅捷剑」。"
+   }
+  },
+  "not_enough_glyphs": {
+   "ars_elemental.glyph_desc.glyph_homing_projectile": {
+    "value": "此弹射物会搜寻并追踪最近的实体，若无有效目标则与经典的弹射物无异。仅能在“敏感”增强下搜寻玩家。可使用伙伴之书避免误伤友军。",
+    "why": "8.8 的 Ars Elemental 0.7.12.4 在末尾加了用伙伴之书（Book of Friends）避免误伤的说明。公共树那份是 0.7.12.1 及以前的说法。"
    }
   }
  }
