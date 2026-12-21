@@ -585,7 +585,7 @@
   "relics.description.astral_satchel.description": "这件遗物的内部空间比外表大上许多倍。主人可以亲自进入它的亚空间，在群星之间自由移动，并把物品存放在那里。",
   "relics.description.astral_satchel.ability.subspace": "亚空间",
   "relics.description.astral_satchel.ability.subspace.description": "按下右键可让遗物持有者进入半径为 %1$s 格的亚空间。丢在其中的物品会一直保存在挎包里。对物品按下左键会将其推开，按下右键会将其收回物品栏。再次使用挎包可离开亚空间。",
-  "relics.description.astral_satchel.ability.subspace.rank_modifier.emergency_exit": "遗物持有者在亚空间中受到致命伤害时，挎包会将其送回世界，使其免于死亡，并获得 %4$s 秒无敌状态。触发后，挎包进入 %2$s 秒冷却，期间无法与它进行任何交互。",
+  "relics.description.astral_satchel.ability.subspace.rank_modifier.emergency_exit": "遗物持有者在亚空间中受到致命伤害时，挎包会将其送回世界，使其免于死亡，并获得 %4$s 秒的不朽效果。触发后，挎包进入 %2$s 秒冷却，期间无法与它进行任何交互。",
   "relics.description.astral_satchel.ability.subspace.rank_modifier.storage_management": "在物品栏中对挎包按下右键会打开一个窗口，遗物持有者无需进入亚空间即可存放、移动和取回物品。窗口的宽度和高度都可以调整，最多可在互不重叠的情况下放下 %3$s 个物品。",
   "relics.description.astral_satchel.ability.subspace.rank_modifier.infinite_stacks": "亚空间中的最大堆叠数量提高至 1000000000。按住 Shift 并按下右键，会从这一组中取出物品栏能放下的全部数量。",
   "relics.description.astral_satchel.ability.subspace.experience_source.storing": "每向亚空间放入一个物品，+0.1 经验值。",
