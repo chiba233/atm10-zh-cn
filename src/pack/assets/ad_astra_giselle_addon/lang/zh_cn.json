@@ -50,5 +50,9 @@
   "rocket_sensing_type.ad_astra_giselle_addon.lander_found.desc": "找到着陆器时输出 %2$s",
   "rocket_sensing_type.ad_astra_giselle_addon.launch_countdown": "发射倒计时",
   "rocket_sensing_type.ad_astra_giselle_addon.launch_countdown.desc1": "按发射倒计时输出模拟信号",
-  "rocket_sensing_type.ad_astra_giselle_addon.launch_countdown.desc2": "起初输出 0，倒计时越接近结束输出越大"
+  "rocket_sensing_type.ad_astra_giselle_addon.launch_countdown.desc2": "起初输出 0，倒计时越接近结束输出越大",
+  "item.ad_astra_giselle_addon.spbackbacks_oxygen_can_upgrade": "氧气罐升级",
+  "item.ad_astra_giselle_addon.spbackbacks_oxygen_can_upgrade.tooltip": "利用背包储罐升级中的氧气提供太空呼吸。",
+  "item.ad_astra_giselle_addon.spbackbacks_netherite_oxygen_can_upgrade": "下界合金氧气罐升级",
+  "item.ad_astra_giselle_addon.spbackbacks_netherite_oxygen_can_upgrade.tooltip": "利用背包储罐升级中的氧气提供太空呼吸，在高温星球上同样有效。"
 }
