@@ -440,5 +440,8 @@
   "sophisticatedstorage.configuration.goldTank": "金储罐",
   "sophisticatedstorage.configuration.diamondTank": "钻石储罐",
   "sophisticatedstorage.configuration.netheriteTank": "下界合金储罐",
-  "sophisticatedstorage.configuration.capacity": "容量（mB）"
+  "sophisticatedstorage.configuration.capacity": "容量（mB）",
+  "gui.sophisticatedstorage.status.tier_upgrade_open_storage": "升级容器等级前，请先关闭容器",
+  "gui.sophisticatedstorage.status.tier_upgrade_packed_storage": "升级容器等级前，请先拆开打包的容器",
+  "gui.sophisticatedstorage.status.tier_upgrade_access_denied": "无法升级你打不开的容器"
 }

@@ -140,6 +140,10 @@
       {
         "key": "Wrote to ",
         "value": "已写入 "
+      },
+      {
+        "key": "Wrote parts info to ",
+        "value": "已将部件信息写入"
       }
     ]
   },

@@ -238,5 +238,13 @@
   "tooltip.ars_additions.memory_crystal.radial.unlock": "解锁",
   "tooltip.ars_additions.memory_crystal.selected_slot": "所选槽位：%s",
   "tooltip.ars_additions.memory_crystal.slot_has_data": "有数据",
-  "tooltip.ars_additions.memory_crystal.usage": "Shift右击以保存/加载"
+  "tooltip.ars_additions.memory_crystal.usage": "Shift右击以保存/加载",
+  "ars_additions.page.magic_carpet": "放置魔毯后对其使用即可骑乘。前进时抬头可上升，低头可下降。按住跳跃键可上升，按住潜行键可下降。快速按两次潜行键可在空中离开魔毯。",
+  "ars_additions.page.wixie_stacking": "薇克精叠加",
+  "ars_additions.page1.wixie_stacking": "对工作中的薇克精使用薇克精护符，可增加一名帮手。每名帮手会让每批次多合成一次。每次合成仍需消耗50点魔源和对应的原料。酿造药水与施加附魔只由一名厨师负责。空手潜行右击可取回最后一名帮手的护符，破坏炼药锅可取回所有帮手的护符。",
+  "chat.ars_additions.magic_carpet.dismount_confirm": "再次按下%s以离开魔毯",
+  "chat.ars_additions.wixie_stack.full": "厨子太多啦！这口炼药锅只容得下%s只薇克精。",
+  "entity.ars_additions.magic_carpet": "魔毯",
+  "item.ars_additions.magic_carpet": "魔毯",
+  "tooltip.ars_additions.arcane_permanence.relay_out_of_range": "此火盆位于仪式的永载半径之外。如果火盆停止刻更新，仪式就会暂停。"
 }

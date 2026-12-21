@@ -419,5 +419,10 @@
   "book.neovitae.guide.spiritus.crystallized_spiritus.farm_side_image.text": "同一座农场的侧视图，几种要素的尖柱从各自的结晶坛中长出。",
   "book.neovitae.guide.spiritus.hellfire_forge.gui_image.text": "狱火锻炉的界面，右上角的槽位里放着[#](8B0000)灵质宝石[#]()。",
   "book.neovitae.guide.spiritus.routing_nodes.energy_image.text": "在节点之间输送[#](8B0000)Forge 能量[#]()的路由网络。",
-  "book.neovitae.guide.tabula_vitae.tabula_vitae.gui_image.text": "台桌合成时，宝珠留在右侧的槽位里。"
+  "book.neovitae.guide.tabula_vitae.tabula_vitae.gui_image.text": "台桌合成时，宝珠留在右侧的槽位里。",
+  "block.neovitae.revenant_plate_block": "亡魂之板方块",
+  "block.neovitae.revenant_plating_block": "亡魂衬板方块",
+  "book.neovitae.guide.dungeons.demon_drops.revenant_blocks.text": "两种方块都能抵御爆炸。凋灵和末影龙无法破坏[#](8B0000)亡魂衬板方块[#]()。",
+  "tooltip.neovitae.revenant_plate_block": "能抵御爆炸",
+  "tooltip.neovitae.revenant_plating_block": "能抵御爆炸。凋灵和末影龙无法将其破坏。"
 }

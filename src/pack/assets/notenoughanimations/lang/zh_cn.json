@@ -108,5 +108,7 @@
   "text.nea.maxNormalAngle.tooltip": "设置你的常规旋转锁定角度。仅在“无”模式下有效。",
   "text.nea.maxBlockingAngle": "格挡角度：",
   "text.nea.maxBlockingAngle.tooltip": "设置你的格挡旋转锁定角度。仅在“无”模式下生效。",
-  "text.nea.line.legacy": "未完成/已弃用"
+  "text.nea.line.legacy": "未完成/已弃用",
+  "text.nea.enable.holdupLockToFP": "举起效果仅限第一人称",
+  "text.nea.enable.holdupLockToFP.tooltip": "举起效果只在第一人称视角中生效，所有第三人称视角都不生效。"
 }

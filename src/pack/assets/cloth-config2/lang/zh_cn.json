@@ -47,5 +47,7 @@
  "option.cloth-config.disableSmoothScroll": "禁用平滑滚动",
  "text.cloth-config.testing.1": "模组开发者，你想使用%1$s吗？可以点击%2$s入门。还可以%3$s。",
  "text.cloth-config.testing.2": "Cloth Config Wiki",
- "text.cloth-config.testing.3": "点击这里打开Minecraft选项文件，没什么特别的原因"
+ "text.cloth-config.testing.3": "点击这里打开Minecraft选项文件，没什么特别的原因",
+ "text.cloth-config.search": "搜索……",
+ "text.cloth-config.value": "值：%s"
 }

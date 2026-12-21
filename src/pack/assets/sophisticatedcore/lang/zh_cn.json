@@ -5,5 +5,7 @@
   "gui.sophisticatedcore.upgrades.battery.contents_tooltip": "%s FE / 共 %s FE",
   "item.sophisticatedcore.storage.tooltip.fluid_xp": "%s级经验 %s",
   "item.sophisticatedcore.storage.tooltip.fluid_with_capacity": "%s / %s mB %s",
-  "item.sophisticatedcore.storage.tooltip.fluid_xp_with_capacity": "%s / %s级经验 %s"
+  "item.sophisticatedcore.storage.tooltip.fluid_xp_with_capacity": "%s / %s级经验 %s",
+  "sophisticatedcore.configuration.disabledItems": "禁用的模组物品",
+  "sophisticatedcore.configuration.disabledItems.tooltip": "填写要禁用的物品注册 ID：这些物品的配方会停用，并从创造模式标签页中隐藏。未列出的物品保持启用。\n示例：sophisticatedbackpacks:smelting_upgrade"
 }

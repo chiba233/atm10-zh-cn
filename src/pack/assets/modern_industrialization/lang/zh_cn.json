@@ -1909,5 +1909,7 @@
   "block.modern_industrialization.atomic_storage_unit": "原子储能单元",
   "cable_tier_long.modern_industrialization.atomic": "原子",
   "cable_tier_short.modern_industrialization.atomic": "原子",
-  "machine_casing.modern_industrialization.atomic": "原子"
+  "machine_casing.modern_industrialization.atomic": "原子",
+  "block.modern_industrialization.runic_enchantment_printer": "符文附魔打印机",
+  "rei_categories.modern_industrialization.runic_enchantment_printer": "符文附魔打印机"
 }
