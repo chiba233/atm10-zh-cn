@@ -843,5 +843,12 @@
   "structure.mes.bloody_mary": "血腥玛丽",
   "structure.mes.royalty_mega_ship": "皇家巨型船",
   "structure.mes.royalty_mega_ship_3": "皇家巨型船·3号",
-  "structure.mes.royalty_mega_ship_crashed": "皇家巨型船坠毁的"
+  "structure.mes.royalty_mega_ship_crashed": "皇家巨型船坠毁的",
+  "structure.mns.bridges": "桥梁",
+  "structure.mns.crimson_library": "绯红图书馆",
+  "structure.mns.crimson_manor": "绯红庄园",
+  "structure.mns.giant_ribcage": "巨型肋骨",
+  "structure.mns.hanging_spire": "倒悬尖塔",
+  "structure.mns.warped_citadel": "诡异堡垒",
+  "structure.mns.warped_tower": "诡异之塔"
 }
