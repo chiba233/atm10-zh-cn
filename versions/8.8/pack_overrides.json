@@ -637,7 +637,7 @@
   "extremesoundmuffler": {
    "main_screen.tip": {
     "value": "喜欢 ESM 吗？可以考虑请我喝杯 Ko-Fi！",
-    "why": "8.8 的 Extreme Sound Muffler 4.07 把这一条从「Tip: %s」改成了不带参数的赞助提示。公共树那份是 3.57 及以前的「提示：%s」，在 8.8 里会因为缺参数而显示不出来，本版必须覆盖。"
+    "why": "8.8 的 Extreme Sound Muffler 4.07 把这一条从「Tip: %s」改成了不带参数的赞助提示。公共树那份是 3.57 及以前的「提示：%s」，在 8.8 里会原样显示出 %s，本版必须覆盖。"
    },
    "extremesoundmuffler.configuration.showTip": {
     "value": "Ko-Fi 提示",
@@ -722,6 +722,10 @@
    "tooltip.wraith_shards": {
     "value": "对低血量的野生游魂施放解除魔法获得。",
     "why": "8.8 的 Ars Elemental 0.7.12.4 自带中文把这种生物叫「游魂」，本版跟着叫。整句不取自带中文：它写「生命值低于一半」，WraithEntity.onDispel 里的门槛是四分之一。"
+   },
+   "ars_elemental.glyph_desc.glyph_homing_projectile": {
+    "value": "此弹射物会搜寻并追踪最近的实体，若无有效目标则与经典的弹射物无异。仅能在“敏感”增强下搜寻玩家。可使用伙伴之书避免误伤友军。",
+    "why": "8.8 的 Ars Elemental 0.7.12.4 在末尾加了用伙伴之书（Book of Friends）避免误伤的说明。公共树那份是 0.7.12.1 及以前的说法。模组自带的同名键在 ars_elemental 命名空间，这里也写一份，不依赖命名空间的加载顺序。"
    }
   },
   "sauce": {

@@ -65,7 +65,7 @@
     "allow": {
       "death.attack.freeze.item": "上游把 %3$s 打成了 %3$（缺转换符），模组实际传 3 个参数，我们的译文才是对的",
       "item.occultism.book_of_calling_djinni.tooltip.deposit": "上游把 %s 打成了 % s（多一个空格），英文版根本不替换",
-      "main_screen.tip": "Extreme Sound Muffler 3.57（8.7 及以前）的英文是「Tip: %s」，4.07（8.8）改成了不带参数的句子。快照取最新版英文，旧版译文带 %s 是对的。8.8 的译文写在 versions/8.8/pack_overrides.json"
+      "main_screen.tip": "Extreme Sound Muffler 3.56、3.57（8.7 及以前）的英文是「Tip: %s」，4.07（8.8）改成了不带参数的句子。快照取最新版英文，旧版译文带 %s 是对的。8.8 的译文写在 versions/8.8/pack_overrides.json"
     }
   },
   {
