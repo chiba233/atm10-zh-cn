@@ -40,6 +40,14 @@
    "lootr.configuration.notification_delay": {
     "value": "通知延迟",
     "why": "沿用 8.7：8.7 的 Lootr 1.11.38.127 里这条英文是「Notification Delay」。8.2 及以前是「Delay」，公共树那份按旧英文译。译文照抄 atm10sky-zh-cn，那边是同一份 jar。"
+   },
+   "lootr.toast.decay.message": {
+    "value": "剩余%s秒。",
+    "why": "8.8 的 Lootr 1.11.38.128 改了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "lootr.toast.refresh.message": {
+    "value": "剩余%s秒。",
+    "why": "8.8 的 Lootr 1.11.38.128 改了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
    }
   },
   "integratedscripting": {
@@ -652,6 +660,390 @@
    "ars_elemental.glyph_desc.glyph_homing_projectile": {
     "value": "此弹射物会搜寻并追踪最近的实体，若无有效目标则与经典的弹射物无异。仅能在“敏感”增强下搜寻玩家。可使用伙伴之书避免误伤友军。",
     "why": "8.8 的 Ars Elemental 0.7.12.4 在末尾加了用伙伴之书（Book of Friends）避免误伤的说明。公共树那份是 0.7.12.1 及以前的说法。"
+   }
+  },
+  "ars_elemental": {
+   "ars_elemental.familiar_desc.wraith_familiar": {
+    "value": "游魂使魔能令灵魂法术的伤害增加2点。给予它不死图腾可让其佩戴为面具，所有者身处危难之时即会触发。在游魂旁施展绑定仪式获得。",
+    "why": "8.8 的 Ars Elemental 0.7.12.4 补上了自带中文，本版取它的译文。8.7 的 jar 没有这条自带中文，公共树那份不动。"
+   },
+   "ars_elemental.familiar_name.wraith_familiar": {
+    "value": "游魂",
+    "why": "8.8 的 Ars Elemental 0.7.12.4 补上了自带中文，本版取它的译文。8.7 的 jar 没有这条自带中文，公共树那份不动。"
+   },
+   "ars_elemental.page1.wraith_charm": {
+    "value": "游魂出现于灵魂沙峡谷，通常与玩家敌对，会以追踪的头颅攻击。对生命值较低的游魂使用“解除魔法”可获取它们的信物。在天然的经验绿色之外，还可用染料把它们染为红色、蓝色、紫色。",
+    "why": "8.8 的 Ars Elemental 0.7.12.4 补上了自带中文，本版取它的译文。8.7 的 jar 没有这条自带中文，公共树那份不动。"
+   },
+   "ars_elemental.page2.wraith_charm": {
+    "value": "对附魔台使用游魂护符可将其转化成祛魔祭坛，继续增加游魂可加快祛魔操作。每次祛魔尝试都需消耗魔源和附近箱子中的高等经验宝石，若成功还需要一本书，并在物品上留下一道灵魂裂痕。裂痕越多，损失的耐久度越多，提取失败、造成损伤乃至损毁、在所得书中加上诅咒等的概率就越高。",
+    "why": "8.8 的 Ars Elemental 0.7.12.4 补上了自带中文，本版取它的译文。8.7 的 jar 没有这条自带中文，公共树那份不动。"
+   },
+   "block.ars_elemental.wraith_altar": {
+    "value": "游魂祭坛",
+    "why": "8.8 的 Ars Elemental 0.7.12.4 补上了自带中文，本版取它的译文。8.7 的 jar 没有这条自带中文，公共树那份不动。"
+   },
+   "enchantment.ars_elemental.curse_mana.description": {
+    "value": "穿戴时将使用者的最大魔力封印四分之一。",
+    "why": "8.8 的 Ars Elemental 0.7.12.4 补上了自带中文，本版取它的译文。8.7 的 jar 没有这条自带中文，公共树那份不动。"
+   },
+   "entity.ars_elemental.wraith_entity": {
+    "value": "游魂",
+    "why": "8.8 的 Ars Elemental 0.7.12.4 补上了自带中文，本版取它的译文。8.7 的 jar 没有这条自带中文，公共树那份不动。"
+   },
+   "entity.ars_elemental.wraith_familiar": {
+    "value": "游魂使魔",
+    "why": "8.8 的 Ars Elemental 0.7.12.4 补上了自带中文，本版取它的译文。8.7 的 jar 没有这条自带中文，公共树那份不动。"
+   },
+   "item.ars_elemental.spawn_egg_wraith": {
+    "value": "游魂刷怪蛋",
+    "why": "8.8 的 Ars Elemental 0.7.12.4 补上了自带中文，本版取它的译文。8.7 的 jar 没有这条自带中文，公共树那份不动。"
+   },
+   "item.ars_elemental.wraith_charm": {
+    "value": "游魂护符",
+    "why": "8.8 的 Ars Elemental 0.7.12.4 补上了自带中文，本版取它的译文。8.7 的 jar 没有这条自带中文，公共树那份不动。"
+   },
+   "item.ars_elemental.wraith_familiar": {
+    "value": "游魂",
+    "why": "8.8 的 Ars Elemental 0.7.12.4 补上了自带中文，本版取它的译文。8.7 的 jar 没有这条自带中文，公共树那份不动。"
+   },
+   "item.ars_elemental.wraith_shards": {
+    "value": "游魂信物",
+    "why": "8.8 的 Ars Elemental 0.7.12.4 补上了自带中文，本版取它的译文。8.7 的 jar 没有这条自带中文，公共树那份不动。"
+   },
+   "tooltip.ars_elemental.collected_essence": {
+    "value": "所收集的精华：%s",
+    "why": "8.8 的 Ars Elemental 0.7.12.4 补上了自带中文，本版取它的译文。8.7 的 jar 没有这条自带中文，公共树那份不动。"
+   },
+   "tooltip.ars_elemental.soul_extraction": {
+    "value": "灵魂提取概率：%.0f",
+    "why": "8.8 的 Ars Elemental 0.7.12.4 补上了自带中文，本版取它的译文。8.7 的 jar 没有这条自带中文，公共树那份不动。"
+   },
+   "tooltip.wraith_shards": {
+    "value": "对低血量的野生游魂施放解除魔法获得。",
+    "why": "8.8 的 Ars Elemental 0.7.12.4 自带中文把这种生物叫「游魂」，本版跟着叫。整句不取自带中文：它写「生命值低于一半」，WraithEntity.onDispel 里的门槛是四分之一。"
+   }
+  },
+  "sauce": {
+   "item.sauce.grand_experience_gem": {
+    "value": "宏伟经验宝石",
+    "why": "8.8 的 Ars Elemental 0.7.12.4（内含的 Sauce） 补上了自带中文，本版取它的译文。8.7 的 jar 没有这条自带中文，公共树那份不动。"
+   },
+   "item.sauce.supreme_experience_gem": {
+    "value": "至尊经验宝石",
+    "why": "8.8 的 Ars Elemental 0.7.12.4（内含的 Sauce） 补上了自带中文，本版取它的译文。8.7 的 jar 没有这条自带中文，公共树那份不动。"
+   }
+  },
+  "amendments": {
+   "amendments.configuration.misc.disable_experimental_warning.description": {
+    "value": "跳过创建和加载世界时的实验性设置警告界面",
+    "why": "8.8 的 Amendments 2.3.7 补上了自带中文，本版取它的译文。8.7 的 jar 没有这条自带中文，公共树那份不动。"
+   },
+   "amendments.configuration.projectiles.extra_particles.description": {
+    "value": "雪球飞行会留下雪花尾迹，命中时产生更多雪花",
+    "why": "8.8 的 Amendments 2.3.7 补上了自带中文，本版取它的译文。8.7 的 jar 没有这条自带中文，公共树那份不动。"
+   },
+   "amendments.configuration.smart_pickup_persistence": {
+    "value": "智能拾取清除",
+    "why": "8.8 的 Amendments 2.3.7 补上了自带中文，本版取它的译文。8.7 的 jar 没有这条自带中文，公共树那份不动。"
+   },
+   "amendments.configuration.smart_pickup_persistence.enabled.description": {
+    "value": "拾取了物品的生物可在一段时间后被自然清除，清除会掉落它们拾取的物品。持有已附魔、受损、经过重命名物品的生物仍不会被自然清除",
+    "why": "8.8 的 Amendments 2.3.7 补上了自带中文，本版取它的译文。8.7 的 jar 没有这条自带中文，公共树那份不动。"
+   },
+   "amendments.configuration.smart_pickup_persistence.timer.description": {
+    "value": "生物拾取物品后无法被清除的时间，以秒计。只会在生物被加载时计时",
+    "why": "8.8 的 Amendments 2.3.7 补上了自带中文，本版取它的译文。8.7 的 jar 没有这条自带中文，公共树那份不动。"
+   },
+   "amendments.configuration.treading_water_swim.surface_swimming.description": {
+    "value": "在水中按住跳跃键可保持在仅将头部露出水面的姿势，而不会上下来回跳动",
+    "why": "8.8 的 Amendments 2.3.7 补上了自带中文，本版取它的译文。8.7 的 jar 没有这条自带中文，公共树那份不动。"
+   },
+   "amendments.configuration.treading_water_swim.surface_auto_float": {
+    "value": "自动浮出水面",
+    "why": "8.8 的 Amendments 2.3.7 补上了自带中文，本版取它的译文。8.7 的 jar 没有这条自带中文，公共树那份不动。"
+   },
+   "amendments.configuration.treading_water_swim.surface_auto_float.description": {
+    "value": "自动保持头部露出水面，无需按住跳跃键。潜行可下潜",
+    "why": "8.8 的 Amendments 2.3.7 补上了自带中文，本版取它的译文。8.7 的 jar 没有这条自带中文，公共树那份不动。"
+   },
+   "amendments.configuration.treading_water_swim.water_jump_needs_depth": {
+    "value": "水中跳跃需要水深足够",
+    "why": "8.8 的 Amendments 2.3.7 补上了自带中文，本版取它的译文。8.7 的 jar 没有这条自带中文，公共树那份不动。"
+   },
+   "amendments.configuration.treading_water_swim.leg_splay": {
+    "value": "腿部伸展",
+    "why": "8.8 的 Amendments 2.3.7 补上了自带中文，本版取它的译文。8.7 的 jar 没有这条自带中文，公共树那份不动。"
+   },
+   "amendments.configuration.treading_water_swim.leg_splay.description": {
+    "value": "直立游泳时让腿部稍稍向侧面伸展",
+    "why": "8.8 的 Amendments 2.3.7 补上了自带中文，本版取它的译文。8.7 的 jar 没有这条自带中文，公共树那份不动。"
+   }
+  },
+  "mysticalagradditions": {
+   "block.mysticalagradditions.molten_imperium": {
+    "value": "熔融高级精华",
+    "why": "8.8 的 Mystical Agradditions 8.0.16 补上了自带中文，本版取它的译文。8.7 及以前的 jar 没有这个键的英文与中文，公共树那份不动。"
+   },
+   "block.mysticalagradditions.molten_inferium": {
+    "value": "熔融下级精华",
+    "why": "8.8 的 Mystical Agradditions 8.0.16 补上了自带中文，本版取它的译文。8.7 及以前的 jar 没有这个键的英文与中文，公共树那份不动。"
+   },
+   "block.mysticalagradditions.molten_prudentium": {
+    "value": "熔融初级精华",
+    "why": "8.8 的 Mystical Agradditions 8.0.16 补上了自带中文，本版取它的译文。8.7 及以前的 jar 没有这个键的英文与中文，公共树那份不动。"
+   },
+   "block.mysticalagradditions.molten_soulium": {
+    "value": "熔融离魂精华",
+    "why": "8.8 的 Mystical Agradditions 8.0.16 补上了自带中文，本版取它的译文。8.7 及以前的 jar 没有这个键的英文与中文，公共树那份不动。"
+   },
+   "block.mysticalagradditions.molten_supremium": {
+    "value": "熔融终极精华",
+    "why": "8.8 的 Mystical Agradditions 8.0.16 补上了自带中文，本版取它的译文。8.7 及以前的 jar 没有这个键的英文与中文，公共树那份不动。"
+   },
+   "block.mysticalagradditions.molten_tertium": {
+    "value": "熔融中级精华",
+    "why": "8.8 的 Mystical Agradditions 8.0.16 补上了自带中文，本版取它的译文。8.7 及以前的 jar 没有这个键的英文与中文，公共树那份不动。"
+   }
+  },
+  "ars_additions": {
+   "ars_additions.page.wixie_enchanting_apparatus": {
+    "value": "附魔装置自动化",
+    "why": "8.8 的 Ars Additions 21.4.0 改了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   }
+  },
+  "supplementaries": {
+   "advancements.adventure.cannon.description": {
+    "value": "用大炮发射你自己",
+    "why": "8.8 的 Supplementaries 4.1.7 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "enchantment.supplementaries.whimsy": {
+    "value": "随性",
+    "why": "8.8 的 Supplementaries 4.1.7 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "enchantment.supplementaries.whimsy.desc": {
+    "value": "箭袋每次发射后随机选箭。切换至午餐篮时随机选食物。",
+    "why": "8.8 的 Supplementaries 4.1.7 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "enchantment.supplementaries.carousel": {
+    "value": "轮换",
+    "why": "8.8 的 Supplementaries 4.1.7 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "enchantment.supplementaries.carousel.desc": {
+    "value": "箭袋每次发射后换至下一个槽中的箭。切换至午餐篮时换至下一个槽中的食物。",
+    "why": "8.8 的 Supplementaries 4.1.7 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "subtitles.supplementaries.cannon.enter": {
+    "value": "某人：爬进大炮",
+    "why": "8.8 的 Supplementaries 4.1.7 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "tag.item.supplementaries.enchantable.selectable_container": {
+    "value": "可选槽的容器",
+    "why": "8.8 的 Supplementaries 4.1.7 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "supplementaries.configuration.enchantments.whimsy": {
+    "value": "随性",
+    "why": "8.8 的 Supplementaries 4.1.7 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "supplementaries.configuration.enchantments.whimsy.description": {
+    "value": "箭袋和午餐篮随机选槽位",
+    "why": "8.8 的 Supplementaries 4.1.7 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "supplementaries.configuration.enchantments.carousel": {
+    "value": "轮换",
+    "why": "8.8 的 Supplementaries 4.1.7 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "supplementaries.configuration.enchantments.carousel.description": {
+    "value": "箭袋和午餐篮循环切换至下一个槽位",
+    "why": "8.8 的 Supplementaries 4.1.7 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "supplementaries.configuration.slimed_effect.environmental_mud_ball_compat": {
+    "value": "Environmental泥巴球兼容",
+    "why": "8.8 的 Supplementaries 4.1.7 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "supplementaries.configuration.slimed_effect.environmental_mud_ball_compat.description": {
+    "value": "让Environmental泥巴球产生泥巴版本的黏滞效果（仅限Environmental）",
+    "why": "8.8 的 Supplementaries 4.1.7 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "supplementaries.configuration.slimed_effect.mud_ball_duration": {
+    "value": "泥巴球持续时间",
+    "why": "8.8 的 Supplementaries 4.1.7 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "supplementaries.configuration.slimed_effect.mud_ball_duration.description": {
+    "value": "裹泥效果的持续时间，以刻计。由于泥巴球的飞行距离短，裹泥效果的持续时间比黏滞长",
+    "why": "8.8 的 Supplementaries 4.1.7 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   }
+  },
+  "ftbultimine": {
+   "sidebar_button.ftbultimine.config": {
+    "value": "FTB连锁破坏配置",
+    "why": "8.8 的 FTB Ultimine 2101.1.16 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "ftbultimine.info.no_valid_block": {
+    "value": "无效方块",
+    "why": "8.8 的 FTB Ultimine 2101.1.16 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "ftbultimine.info.no_block_targeted": {
+    "value": "未指向任何方块",
+    "why": "8.8 的 FTB Ultimine 2101.1.16 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "ftbultimine.info.no_food": {
+    "value": "过于饥饿",
+    "why": "8.8 的 FTB Ultimine 2101.1.16 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "ftbultimine.info.denied_tool": {
+    "value": "该工具不允许使用",
+    "why": "8.8 的 FTB Ultimine 2101.1.16 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "ftbultimine.info.cooldown": {
+    "value": "冷却中",
+    "why": "8.8 的 FTB Ultimine 2101.1.16 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "ftbultimine.change_shape.next": {
+    "value": "切换至下一个形状",
+    "why": "8.8 的 FTB Ultimine 2101.1.16 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "ftbultimine.change_shape.prev": {
+    "value": "切换至上一个形状",
+    "why": "8.8 的 FTB Ultimine 2101.1.16 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "ftbultimine.change_shape.short": {
+    "value": "按住Shift打开菜单",
+    "why": "8.8 的 FTB Ultimine 2101.1.16 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "ftbultimine.client_settings.general.require_ultimine_key_for_cycling": {
+    "value": "切换形状需按住连锁破坏键",
+    "why": "8.8 的 FTB Ultimine 2101.1.16 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "ftbultimine.client_settings.general.require_ultimine_key_for_cycling.tooltip": {
+    "value": "开启时，必须按住连锁破坏键（默认`）才能用键盘（上下方向键）切换形状；关闭时可随时切换形状",
+    "why": "8.8 的 FTB Ultimine 2101.1.16 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "ftbultimine.client_settings.general.shape_feedback_hotbar_message": {
+    "value": "切换形状时在快捷栏显示提示",
+    "why": "8.8 的 FTB Ultimine 2101.1.16 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "ftbultimine.client_settings.general.shape_feedback_hotbar_message.tooltip": {
+    "value": "开启时，更改连锁破坏形状后，会在快捷栏显示新形状提示信息",
+    "why": "8.8 的 FTB Ultimine 2101.1.16 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "ftbultimine.client_settings.rendering.preview_line_alpha": {
+    "value": "预览轮廓透明度",
+    "why": "8.8 的 FTB Ultimine 2101.1.16 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "ftbultimine.client_settings.rendering.preview_line_alpha.tooltip": {
+    "value": "方块内部预览线条的不透明度",
+    "why": "8.8 的 FTB Ultimine 2101.1.16 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "ftbultimine.client_settings.overlay": {
+    "value": "悬浮面板",
+    "why": "8.8 的 FTB Ultimine 2101.1.16 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "ftbultimine.client_settings.overlay.overlay_pos": {
+    "value": "悬浮面板位置",
+    "why": "8.8 的 FTB Ultimine 2101.1.16 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "ftbultimine.client_settings.overlay.overlay_inset_x": {
+    "value": "悬浮面板X轴偏移",
+    "why": "8.8 的 FTB Ultimine 2101.1.16 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "ftbultimine.client_settings.overlay.overlay_inset_x.tooltip": {
+    "value": "向屏幕中心偏移；X位置设为居中时无效",
+    "why": "8.8 的 FTB Ultimine 2101.1.16 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "ftbultimine.client_settings.overlay.overlay_inset_y": {
+    "value": "悬浮面板Y轴偏移",
+    "why": "8.8 的 FTB Ultimine 2101.1.16 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "ftbultimine.client_settings.overlay.overlay_inset_y.tooltip": {
+    "value": "向屏幕中心偏移；Y位置设为居中时无效",
+    "why": "8.8 的 FTB Ultimine 2101.1.16 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "ftbultimine.client_settings.overlay.overlay_scale": {
+    "value": "悬浮面板缩放",
+    "why": "8.8 的 FTB Ultimine 2101.1.16 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "ftbultimine.client_settings.overlay.overlay_scale.tooltip": {
+    "value": "为保证字体显示效果，建议使用0.25的倍数",
+    "why": "8.8 的 FTB Ultimine 2101.1.16 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "ftbultimine.server_settings.features.right_click_crystals": {
+    "value": "允许连锁采集水晶",
+    "why": "8.8 的 FTB Ultimine 2101.1.16 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "ftbultimine.server_settings.features.right_click_crystals.tooltip": {
+    "value": "需安装FTB Ez Crystals模组（仅NeoForge）；可采集原版紫水晶及其他模组水晶",
+    "why": "8.8 的 FTB Ultimine 2101.1.16 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "ftbultimine.server_settings.features.single_crop_harvesting": {
+    "value": "单株作物收割",
+    "why": "8.8 的 FTB Ultimine 2101.1.16 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "ftbultimine.server_settings.features.single_crop_harvesting.tooltip": {
+    "value": "开启时，不按连锁破坏键直接右键作物可单独收割",
+    "why": "8.8 的 FTB Ultimine 2101.1.16 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "ftbultimine.server_settings.costs_limits": {
+    "value": "消耗与限制",
+    "why": "8.8 的 FTB Ultimine 2101.1.16 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "ftbultimine.server_settings.costs_limits.max_blocks.tooltip": {
+    "value": "单次操作可破坏/修改的最大方块数量；若安装FTB Ranks，优先使用ftbultimine.max_blocks节点配置",
+    "why": "8.8 的 FTB Ultimine 2101.1.16 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "ftbultimine.server_settings.costs_limits.exhaustion_per_block.tooltip": {
+    "value": "可设置小数；若安装FTB Ranks，优先使用ftbultimine.exhaustion_per_block节点配置",
+    "why": "8.8 的 FTB Ultimine 2101.1.16 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "ftbultimine.server_settings.costs_limits.require_valid_tool_for_block": {
+    "value": "连锁破坏需要对应工具",
+    "why": "8.8 的 FTB Ultimine 2101.1.16 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "ftbultimine.server_settings.costs_limits.require_valid_tool_for_block.tooltip": {
+    "value": "开启时，手持工具必须能有效采集目标方块（即能掉落物品）；详见“连锁破坏需要工具”",
+    "why": "8.8 的 FTB Ultimine 2101.1.16 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "ftbultimine.server_settings.costs_limits.experience_per_block": {
+    "value": "每方块经验消耗",
+    "why": "8.8 的 FTB Ultimine 2101.1.16 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "ftbultimine.server_settings.costs_limits.experience_per_block.tooltip": {
+    "value": "可设置小数；若安装FTB Ranks，优先使用ftbultimine.experience_per_block节点配置",
+    "why": "8.8 的 FTB Ultimine 2101.1.16 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "ftbultimine.server_settings.costs_limits.ultimine_cooldown": {
+    "value": "连锁破坏冷却（刻）",
+    "why": "8.8 的 FTB Ultimine 2101.1.16 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "ftbultimine.server_settings.costs_limits.ultimine_cooldown.tooltip": {
+    "value": "连续使用连锁破坏的间隔时间（刻）；20刻=1秒；若安装FTB Ranks，优先使用ftbultimine.ultimine_cooldown节点配置",
+    "why": "8.8 的 FTB Ultimine 2101.1.16 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "ftbultimine.modifier.max_blocks": {
+    "value": "FTB连锁破坏最大方块数",
+    "why": "8.8 的 FTB Ultimine 2101.1.16 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "ftbultimine.modifier.cooldown": {
+    "value": "FTB连锁破坏冷却刻数",
+    "why": "8.8 的 FTB Ultimine 2101.1.16 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "ftbultimine.modifier.exhaustion": {
+    "value": "FTB连锁破坏饥饿消耗",
+    "why": "8.8 的 FTB Ultimine 2101.1.16 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "ftbultimine.modifier.experience": {
+    "value": "FTB连锁破坏经验消耗",
+    "why": "8.8 的 FTB Ultimine 2101.1.16 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   }
+  },
+  "trender": {
+   "text.trender.style.tooltip": {
+    "value": "更改 tr7zw 旗下所有模组的界面样式。",
+    "why": "8.8 的 Not Enough Animations 1.12.8（内含的 TRender） 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
+   },
+   "text.trender.sendstacktraces.tooltip": {
+    "value": "启用后，日志或游戏崩溃中包含 tr7zw 旗下模组引用的堆栈跟踪信息，将通过 Sentry（Sentry.io）发送给模组作者，以便更快地修复问题。不会收集或发送任何个人信息。（开启后需重启游戏）",
+    "why": "8.8 的 Not Enough Animations 1.12.8（内含的 TRender） 补上了这一条自带中文，本版取它的译文。公共树那份给 8.7 及以前用，保持不变。"
    }
   }
  }
