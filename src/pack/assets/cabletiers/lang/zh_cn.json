@@ -210,5 +210,11 @@
   "text.autoconfig.cabletiers.option.tieredInterfaces.megaTransferQuotaMultiplier": "究极物流配额倍率",
   "text.autoconfig.cabletiers.option.tieredInterfaces.megaTransferQuotaMultiplier.tooltip": "究极接口的物流配额倍率。",
   "text.autoconfig.cabletiers.option.tieredInterfaces.creativeTransferQuotaMultiplier": "创造物流配额倍率",
-  "text.autoconfig.cabletiers.option.tieredInterfaces.creativeTransferQuotaMultiplier.tooltip": "创造接口的物流配额倍率。"
+  "text.autoconfig.cabletiers.option.tieredInterfaces.creativeTransferQuotaMultiplier.tooltip": "创造接口的物流配额倍率。",
+  "text.autoconfig.cabletiers.option.tieredAutocrafters.ultraPatternSlotCount": "终极样板槽位数量",
+  "text.autoconfig.cabletiers.option.tieredAutocrafters.ultraPatternSlotCount.tooltip": "终极自动合成仓的样板槽位数量。",
+  "text.autoconfig.cabletiers.option.tieredAutocrafters.megaPatternSlotCount": "极巨样板槽位数量",
+  "text.autoconfig.cabletiers.option.tieredAutocrafters.megaPatternSlotCount.tooltip": "极巨自动合成仓的样板槽位数量。",
+  "text.autoconfig.cabletiers.option.tieredAutocrafters.creativePatternSlotCount": "创造样板槽位数量",
+  "text.autoconfig.cabletiers.option.tieredAutocrafters.creativePatternSlotCount.tooltip": "创造自动合成仓的样板槽位数量。"
 }
