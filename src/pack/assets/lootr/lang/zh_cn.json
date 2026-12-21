@@ -239,5 +239,6 @@
   "text.autoconfig.lootr.option.client.display_toasts": "弹窗通知",
   "text.autoconfig.lootr.option.client.notification_delay": "通知延迟",
   "text.autoconfig.lootr.option.client.refresh_particles": "刷新粒子",
-  "text.autoconfig.lootr.option.client.unopened_particles": "未开启粒子"
+  "text.autoconfig.lootr.option.client.unopened_particles": "未开启粒子",
+  "lootr.message.refresh_close": "你打开的容器已刷新！"
 }
