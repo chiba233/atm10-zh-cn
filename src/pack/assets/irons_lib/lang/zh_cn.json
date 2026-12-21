@@ -81,5 +81,7 @@
   "block.irons_lib.player_statue.pose.perched": "栖坐",
   "block.irons_lib.player_statue.pose.salute": "敬礼",
   "block.irons_lib.player_statue.pose.dafoe_i": "达福 I",
-  "block.irons_lib.player_statue.pose.dafoe_ii": "达福 II"
+  "block.irons_lib.player_statue.pose.dafoe_ii": "达福 II",
+  "transmog.irons_lib.merrymancer": "欢庆术士",
+  "transmog.irons_lib.merrymancer_hat": "欢庆术士帽"
 }
